@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SinReels · Frena el scroll</title>
+<meta name="description" content="SinReels bloquea Reels de Instagram, Shorts de YouTube y TikTok en Android, con pausas, límite diario y resumen semanal. Sin internet, sin datos recopilados.">
+<link rel="icon" type="image/png" href="img/icon-512.png">
+<style>
+  :root { --bg:#101418; --card:#1b2128; --text:#f2f4f7; --muted:#9aa4b2; --accent:#ff5c5c; --ok:#3ddc97; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  main { max-width: 960px; margin: 0 auto; padding: 32px 16px 64px; }
+  header { display:flex; gap:20px; align-items:center; flex-wrap:wrap; }
+  header img { width:88px; height:88px; border-radius:20px; }
+  h1 { font-size: 2.4rem; margin:0; line-height:1.1; }
+  .tag { color:var(--muted); margin:4px 0 0; font-size:1.1rem; }
+  .pill { display:inline-block; color:var(--accent); font-weight:700; }
+  h2 { margin-top: 2.6rem; font-size:1.4rem; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:16px; }
+  .card { background:var(--card); border-radius:16px; padding:18px 20px; }
+  .card h3 { margin:0 0 6px; font-size:1.05rem; }
+  .card ul { margin:0; padding-left:1.1rem; color:#d6dbe2; }
+  .shots { display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:14px; }
+  .shots figure { margin:0; }
+  .shots img { width:100%; border-radius:14px; border:1px solid #2a323c; display:block; }
+  .shots figcaption { color:var(--muted); font-size:.9rem; text-align:center; margin-top:6px; }
+  .note { background:var(--card); border-left:4px solid var(--ok); padding:14px 18px; border-radius:10px; }
+  a { color:#7cc4ff; }
+  footer { margin-top:3rem; color:var(--muted); font-size:.9rem; border-top:1px solid #2a323c; padding-top:16px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="img/icon-512.png" alt="Icono de SinReels">
+    <div>
+      <h1>SinReels</h1>
+      <p class="tag">Frena el scroll infinito. <span class="pill">Reels · Shorts · TikTok</span></p>
+    </div>
+  </header>
+
+  <p style="margin-top:1.6rem;font-size:1.1rem">¿Entras a Instagram a contestar un mensaje y acabas media hora viendo Reels?
+  SinReels te saca de los vídeos cortos sin quitarte el resto de la app: el feed, las historias y los
+  mensajes siguen funcionando.</p>
+
+  <p class="note">📱 App para Android. Muy pronto en Google Play.</p>
+
+  <h2>Qué hace</h2>
+  <div class="grid">
+    <div class="card"><h3>🚫 Bloquea (tú eliges)</h3><ul>
+      <li>Reels de Instagram</li>
+      <li>Shorts de YouTube (los vídeos normales, sí)</li>
+      <li>TikTok</li>
+      <li>Vídeos cortos en el navegador</li>
+      <li>Reels de Facebook y Spotlight de Snapchat</li>
+    </ul></div>
+    <div class="card"><h3>⚙️ Tú decides cómo</h3><ul>
+      <li>Bloqueo total o límite diario (p. ej. 10 min al día)</li>
+      <li>Pausas de 5, 10 o 15 min; si pides otra enseguida, escribes una frase</li>
+      <li>Horario: en clase, en el trabajo o por la noche</li>
+      <li>Excepciones: el Reel que te mandan por mensaje, o los de cuentas que sigues</li>
+      <li>Bloquear también Explorar (buscar sigue funcionando)</li>
+    </ul></div>
+    <div class="card"><h3>📊 Tu tiempo, claro</h3><ul>
+      <li>Resumen semanal: tiempo en Instagram y si mejoraste frente a la semana anterior</li>
+      <li>Racha de días sin pausas</li>
+      <li>Widget y botón en los ajustes rápidos</li>
+    </ul></div>
+    <div class="card"><h3>🔒 Sin trampas, sin datos</h3><ul>
+      <li>Hacer el bloqueo más estricto es inmediato; aflojarlo, solo durante una pausa</li>
+      <li>Cambiar la hora del móvil no da más minutos</li>
+      <li>Sin permiso de internet: no recopila ni envía nada</li>
+    </ul></div>
+  </div>
+
+  <h2>Pantallas</h2>
+  <div class="shots">
+    <figure><img src="img/screenshots/1-inicio.png" alt="Pantalla de inicio" loading="lazy"><figcaption>Inicio y pausas</figcaption></figure>
+    <figure><img src="img/screenshots/2-que-bloquear.png" alt="Qué bloquear" loading="lazy"><figcaption>Qué bloquear</figcaption></figure>
+    <figure><img src="img/screenshots/3-limite-y-pausas.png" alt="Límite diario y pausas" loading="lazy"><figcaption>Límite diario</figcaption></figure>
+    <figure><img src="img/screenshots/4-tiempo-semanal.png" alt="Tiempo semanal" loading="lazy"><figcaption>Tu tiempo semanal</figcaption></figure>
+  </div>
+
+  <h2>Privacidad</h2>
+  <p>SinReels usa el servicio de accesibilidad de Android solo para detectar cuándo aparece un vídeo
+  corto en las apps que eliges bloquear y sacarte de ahí. Todo ocurre en tu teléfono: no tiene acceso
+  a internet, no hay cuentas, anuncios ni analítica.</p>
+  <p>👉 <a href="privacy-policy.html">Política de privacidad completa</a> (español / English)</p>
+
+  <footer>
+    Contacto: <a href="mailto:nimbolabs.app@gmail.com">nimbolabs.app@gmail.com</a><br>
+    SinReels no está afiliada a Instagram, Meta, YouTube, Google ni TikTok.
+  </footer>
+</main>
+</body>
+</html>
