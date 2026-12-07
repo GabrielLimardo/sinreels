@@ -19,6 +19,7 @@ sin quitarte el resto de la app: el feed, las historias y los mensajes siguen fu
 ## Tú decides cómo
 - **Bloqueo total o límite diario**: por ejemplo, 10 minutos de vídeos cortos al día.
 - **Pausas** de 5, 10 o 15 minutos. La primera es inmediata; si pides otra enseguida, tendrás que escribir una frase.
+- **Dificultad de la pausa:** la frase fija "elijo distraerme" o un texto al azar de 5, 10, 20 o 40 palabras (sin copiar y pegar).
 - **Horario**: solo en clase, en el trabajo o por la noche.
 - **Excepciones de Instagram**: ver el Reel que te mandan por mensaje o los Reels de cuentas que sigues.
 - **Bloquear también Explorar** de Instagram (buscar cuentas sigue funcionando).
@@ -34,9 +35,9 @@ sin quitarte el resto de la app: el feed, las historias y los mensajes siguen fu
 - Cambiar la hora del móvil no salta la espera ni da más minutos.
 
 ## Pantallas
-| Inicio | Qué bloquear | Límite diario | Tiempo semanal |
-|---|---|---|---|
-| <img src="img/screenshots/1-inicio.png" width="200"> | <img src="img/screenshots/2-que-bloquear.png" width="200"> | <img src="img/screenshots/3-limite-y-pausas.png" width="200"> | <img src="img/screenshots/4-tiempo-semanal.png" width="200"> |
+| Inicio | Qué bloquear | Límite y pausas | Dificultad | Tiempo semanal |
+|---|---|---|---|---|
+| <img src="img/screenshots/1-inicio.png" width="160"> | <img src="img/screenshots/2-ajustes.png" width="160"> | <img src="img/screenshots/3-limite-pausas.png" width="160"> | <img src="img/screenshots/4-dificultad.png" width="160"> | <img src="img/screenshots/5-estadisticas.png" width="160"> |
 
 ## Cómo empezar
 1. **Activa el bloqueador:** abre SinReels → *Activar bloqueador* → *Acepto, ir a Accesibilidad* →
@@ -54,12 +55,13 @@ sin quitarte el resto de la app: el feed, las historias y los mensajes siguen fu
 
 ### Pausas
 Elige 5, 10 o 15 minutos en la pantalla principal: empieza al instante. Si pides otra durante las 2 horas
-siguientes, tendrás que escribir *“elijo distraerme”*. La duración y la espera se cambian en Ajustes.
+siguientes, tendrás que escribir *“elijo distraerme”*. En *Ajustes → Pausas → Dificultad* puedes cambiarla por un texto
+al azar de 5, 10, 20 o 40 palabras. La duración y la espera también se cambian en Ajustes.
 
 ## Preguntas frecuentes
 **No me bloquea nada.** Abre SinReels:
 - Si pone *Bloqueador desactivado*, actívalo en Accesibilidad.
-- Si pone *activo* pero no bloquea, desactívalo y actívalo otra vez, o reinicia el móvil.
+- Si pone *activado pero desconectado* (o *activo* pero no bloquea), toca *Reconectar bloqueador*: desactívalo y actívalo otra vez, o reinicia el móvil.
 - Comprueba también que no estás en pausa ni fuera de horario.
 
 **No puedo aflojar un ajuste.** Es a propósito: hacer el bloqueo más estricto es inmediato; aflojarlo,
