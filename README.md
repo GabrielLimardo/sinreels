@@ -84,7 +84,7 @@ aparece un vídeo corto en las apps que eliges bloquear y sacarte de ahí.
 Detalles en la [política de privacidad](privacy-policy.html).
 
 ## Contacto
-nimbolabs.app@gmail.com
+nimbolabs.apps@gmail.com
 
 ---
 SinReels no está afiliada a Instagram, Meta, YouTube, Google ni TikTok.
