@@ -38,6 +38,43 @@ sin quitarte el resto de la app: el feed, las historias y los mensajes siguen fu
 |---|---|---|---|
 | <img src="img/screenshots/1-inicio.png" width="200"> | <img src="img/screenshots/2-que-bloquear.png" width="200"> | <img src="img/screenshots/3-limite-y-pausas.png" width="200"> | <img src="img/screenshots/4-tiempo-semanal.png" width="200"> |
 
+## Cómo empezar
+1. **Activa el bloqueador:** abre SinReels → *Activar bloqueador* → *Acepto, ir a Accesibilidad* →
+   busca *SinReels* (a veces dentro de *Apps instaladas* o *Servicios descargados*) y actívalo.
+2. **Permite los avisos** (fin de pausa, desactivación): botón *Permitir avisos*.
+3. **Elige qué bloquear** en *Ajustes → Qué bloquear*.
+4. *(Opcional)* En *Ajustes*:
+   - *Límite diario*.
+   - *Horario*.
+   - Excepciones de Instagram.
+   - *Bloquear también Explorar*.
+   - *Cuando se bloquea algo*.
+5. *(Opcional)* **Mide tu tiempo:** *Estadísticas → Permitir medir el tiempo* → activa SinReels en *Acceso a uso*.
+6. *(Opcional)* **Widget** (mantén pulsado el escritorio → Widgets) y botón en los **ajustes rápidos**.
+
+### Pausas
+Elige 5, 10 o 15 minutos en la pantalla principal: empieza al instante. Si pides otra durante las 2 horas
+siguientes, tendrás que escribir *“elijo distraerme”*. La duración y la espera se cambian en Ajustes.
+
+## Preguntas frecuentes
+**No me bloquea nada.** Abre SinReels:
+- Si pone *Bloqueador desactivado*, actívalo en Accesibilidad.
+- Si pone *activo* pero no bloquea, desactívalo y actívalo otra vez, o reinicia el móvil.
+- Comprueba también que no estás en pausa ni fuera de horario.
+
+**No puedo aflojar un ajuste.** Es a propósito: hacer el bloqueo más estricto es inmediato; aflojarlo,
+solo durante una pausa.
+
+**Mi app del banco me pide cerrar SinReels.** Algunas apps avisan cuando hay cualquier servicio de
+accesibilidad activo. Revisa en Accesibilidad si hay otros servicios activos (por ejemplo, de enlace
+con el ordenador), que a menudo provocan el aviso.
+
+**¿Gasta batería?** Muy poca: solo recibe avisos de las apps que bloqueas.
+
+**Cambio de móvil.** *Ajustes → Copia de seguridad → Exportar copia*, y en el nuevo, *Importar copia*.
+
+**Vuelvo a ver Reels tras una actualización de Instagram.** Escríbenos y actualizamos SinReels.
+
 ## Privacidad
 SinReels **no tiene permiso de internet**: no recopila, no envía y no comparte ningún dato. Todo se
 procesa en tu teléfono. Usa el servicio de accesibilidad de Android solo para detectar cuándo

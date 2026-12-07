@@ -27,6 +27,12 @@
   .shots figcaption { color:var(--muted); font-size:.9rem; text-align:center; margin-top:6px; }
   .note { background:var(--card); border-left:4px solid var(--ok); padding:14px 18px; border-radius:10px; }
   a { color:#7cc4ff; }
+  .steps > li { margin-bottom: 12px; }
+  .steps ul { margin-top: 6px; color:#d6dbe2; }
+  em { color:#ffd27c; font-style: normal; }
+  details { background:var(--card); border-radius:12px; padding:12px 18px; margin-bottom:10px; }
+  summary { cursor:pointer; font-weight:600; }
+  details p { color:#d6dbe2; margin:10px 0 2px; }
   footer { margin-top:3rem; color:var(--muted); font-size:.9rem; border-top:1px solid #2a323c; padding-top:16px; }
 </style>
 </head>
@@ -81,6 +87,62 @@
     <figure><img src="img/screenshots/3-limite-y-pausas.png" alt="Límite diario y pausas" loading="lazy"><figcaption>Límite diario</figcaption></figure>
     <figure><img src="img/screenshots/4-tiempo-semanal.png" alt="Tiempo semanal" loading="lazy"><figcaption>Tu tiempo semanal</figcaption></figure>
   </div>
+
+  <h2 id="empezar">Cómo empezar</h2>
+  <ol class="steps">
+    <li><strong>Activa el bloqueador.</strong> Abre SinReels y toca <em>Activar bloqueador</em>.
+      Lee el aviso y toca <em>Acepto, ir a Accesibilidad</em>. En los ajustes de Android busca
+      <em>SinReels</em> (a veces está dentro de <em>Apps instaladas</em> o <em>Servicios descargados</em>)
+      y actívalo. Al volver verás <em>✅ Bloqueador activo</em>.</li>
+    <li><strong>Permite los avisos.</strong> Toca <em>Permitir avisos</em>: así sabrás cuándo acaba
+      una pausa o si el bloqueador se desactiva.</li>
+    <li><strong>Elige qué bloquear.</strong> En <em>Ajustes → Qué bloquear</em> marca Instagram,
+      YouTube, TikTok, el navegador, Facebook o Snapchat.</li>
+    <li><strong>(Opcional) Ajusta a tu medida</strong> en <em>Ajustes</em>:
+      <ul>
+        <li><em>Límite diario</em>: minutos al día de vídeos cortos, sumando todas las apps. Si no pones ninguno, el bloqueo es total.</li>
+        <li><em>Horario</em>: bloquear solo en unas franjas (por ejemplo, de lunes a viernes de 9 a 18).</li>
+        <li>Excepciones de Instagram y <em>Bloquear también Explorar</em>.</li>
+        <li><em>Cuando se bloquea algo</em>: volver atrás con un aviso pequeño, con una tarjeta o con pantalla completa.</li>
+      </ul></li>
+    <li><strong>(Opcional) Mide tu tiempo.</strong> En <em>Estadísticas</em> toca
+      <em>Permitir medir el tiempo</em> y activa SinReels en <em>Acceso a uso</em>. Cada domingo por la
+      tarde recibirás tu resumen semanal.</li>
+    <li><strong>(Opcional) Atajos.</strong> Mantén pulsado el escritorio → <em>Widgets</em> → SinReels.
+      También puedes añadir el botón <em>SinReels</em> a los ajustes rápidos (desliza desde arriba → editar).</li>
+  </ol>
+
+  <h2>Pausas</h2>
+  <p>¿Necesitas ver un vídeo de verdad? En la pantalla principal elige una pausa de 5, 10 o 15 minutos:
+  empieza al instante. Si pides otra durante las 2 horas siguientes, tendrás que escribir
+  <em>“elijo distraerme”</em>: no es un castigo, solo un segundo para pensarlo. Puedes cambiar la
+  duración y la espera en Ajustes.</p>
+
+  <h2>Preguntas frecuentes</h2>
+  <details><summary>No me bloquea nada</summary>
+    <p>Abre SinReels: si pone <em>❌ Bloqueador desactivado</em>, vuelve a activarlo en Accesibilidad.
+    Si pone <em>activo</em> pero no bloquea, desactívalo y actívalo otra vez en Ajustes → Accesibilidad,
+    o reinicia el móvil (a veces Android lo desconecta tras una actualización). Comprueba también que
+    no estás en pausa ni fuera de tu horario.</p></details>
+  <details><summary>No puedo aflojar un ajuste</summary>
+    <p>A propósito: hacer el bloqueo más estricto es inmediato, pero aflojarlo (quitar una app, subir el
+    límite, ampliar el horario) solo se puede durante una pausa. Así no se convierte en una forma de
+    saltarse la espera.</p></details>
+  <details><summary>Mi app del banco me pide cerrar SinReels</summary>
+    <p>Algunas apps de bancos y pagos avisan cuando hay cualquier servicio de accesibilidad activo.
+    SinReels solo mira las apps que eliges bloquear y no tiene internet. Revisa también en Ajustes →
+    Accesibilidad si tienes otros servicios activos (por ejemplo, de enlace con el ordenador), que a
+    menudo son los que provocan el aviso.</p></details>
+  <details><summary>¿Gasta batería?</summary>
+    <p>Muy poca: solo recibe avisos de las apps que bloqueas y no funciona en segundo plano el resto
+    del tiempo.</p></details>
+  <details><summary>¿Cómo guardo mis ajustes si cambio de móvil?</summary>
+    <p>En <em>Ajustes → Copia de seguridad</em> toca <em>Exportar copia</em> y guárdala (por ejemplo, en
+    Drive). En el móvil nuevo, <em>Importar copia</em>. Si tienes activada la copia de seguridad de
+    Google, Android también la hace solo.</p></details>
+  <details><summary>Instagram cambió y vuelvo a ver Reels</summary>
+    <p>Las apps cambian a menudo. Escríbenos a
+    <a href="mailto:nimbolabs.app@gmail.com">nimbolabs.app@gmail.com</a> y actualizamos SinReels.</p></details>
 
   <h2>Privacidad</h2>
   <p>SinReels usa el servicio de accesibilidad de Android solo para detectar cuándo aparece un vídeo
