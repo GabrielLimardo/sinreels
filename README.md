@@ -175,7 +175,7 @@ Muy poca: solo recibe avisos de las apps que bloqueas.
 <details>
 <summary><b>¿En qué idiomas está?</b></summary>
 
-Por ahora, solo en español.
+En español, inglés, alemán, italiano, francés y portugués. Usa el idioma de tu móvil (si no es ninguno de esos, español). En Android 13 o superior también puedes elegirlo en Ajustes → Apps → SinReels → Idioma. La frase para pedir otra pausa también está en tu idioma.
 </details>
 
 <details>
