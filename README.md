@@ -9,6 +9,10 @@ sin quitarte el resto de la app: el feed, las historias y los mensajes siguen fu
 🔒 **Política de privacidad:** https://gabriellimardo.github.io/sinreels/privacy-policy.html
 📱 **Google Play:** muy pronto
 
+### ⬇️ [Descargar APK (última versión)](https://github.com/GabrielLimardo/sinreels/releases/latest/download/SinReels.apk)
+
+Android 8 o superior. Todas las versiones: [Releases](https://github.com/GabrielLimardo/sinreels/releases).
+
 ## Qué bloquea (tú eliges)
 - Reels de Instagram
 - Shorts de YouTube (los vídeos normales, sí)
@@ -38,6 +42,14 @@ sin quitarte el resto de la app: el feed, las historias y los mensajes siguen fu
 | Inicio | Qué bloquear | Límite y pausas | Dificultad | Tiempo semanal |
 |---|---|---|---|---|
 | <img src="img/screenshots/1-inicio.png" width="160"> | <img src="img/screenshots/2-ajustes.png" width="160"> | <img src="img/screenshots/3-limite-pausas.png" width="160"> | <img src="img/screenshots/4-dificultad.png" width="160"> | <img src="img/screenshots/5-estadisticas.png" width="160"> |
+
+## Instalar el APK
+1. En el móvil, abre [Descargar APK](https://github.com/GabrielLimardo/sinreels/releases/latest/download/SinReels.apk) y abre el archivo descargado.
+2. Si Android lo pide, permite *Instalar apps desconocidas* para tu navegador y toca *Instalar*.
+3. Si al activar el bloqueador sale *Ajuste restringido*: *Ajustes → Aplicaciones → SinReels* →
+   *⋮* → *Permitir ajustes restringidos*, y vuelve a intentarlo.
+
+Si más adelante la instalas desde Google Play, desinstala antes esta versión.
 
 ## Cómo empezar
 1. **Activa el bloqueador:** abre SinReels → *Activar bloqueador* → *Acepto, ir a Accesibilidad* →
