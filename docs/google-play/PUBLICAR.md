@@ -65,7 +65,6 @@ QUÉ BLOQUEA (tú eliges)
 • Shorts de YouTube: los vídeos normales, sí.
 • TikTok.
 • Vídeos cortos en el navegador (Chrome, Samsung Internet, Firefox, Edge, Brave…).
-• Reels de Facebook y Spotlight de Snapchat (experimental).
 
 TÚ DECIDES CÓMO
 • Bloqueo total o límite diario: por ejemplo, 10 minutos de vídeos cortos al día.
@@ -120,7 +119,7 @@ Play Console → Contenido de la app → **Accessibility API**:
 - Función que usa la API: **bienestar digital / bloqueo de contenido**.
 - Descripción (puedes pegarla):
 ```
-SinReels es una app de bienestar digital. Usa la API AccessibilityService para su función principal: detectar cuándo aparece un vídeo corto (Reels de Instagram, Shorts de YouTube, TikTok, Reels de Facebook, Spotlight de Snapchat o URLs de vídeos cortos en el navegador) en las apps que el usuario elige bloquear, y sacarle de ahí con GLOBAL_ACTION_BACK o GLOBAL_ACTION_HOME. El servicio solo recibe eventos de esas apps (filtro packageNames) y lee identificadores de vista, la pestaña seleccionada, la URL del navegador y, si el usuario activa las excepciones de Instagram, el nombre de la cuenta del Reel y si se muestra el botón Seguir. Toda la información se procesa en el dispositivo; la app no tiene permiso de internet y no almacena ni transmite nada de lo leído. Antes de activar el servicio se muestra un aviso destacado con consentimiento explícito.
+SinReels es una app de bienestar digital. Usa la API AccessibilityService para su función principal: detectar cuándo aparece un vídeo corto (Reels de Instagram, Shorts de YouTube, TikTok o URLs de vídeos cortos en el navegador) en las apps que el usuario elige bloquear, y sacarle de ahí con GLOBAL_ACTION_BACK o GLOBAL_ACTION_HOME. El servicio solo recibe eventos de esas apps (filtro packageNames) y lee identificadores de vista, la pestaña seleccionada, la URL del navegador y, si el usuario activa las excepciones de Instagram, el nombre de la cuenta del Reel y si se muestra el botón Seguir. Toda la información se procesa en el dispositivo; la app no tiene permiso de internet y no almacena ni transmite nada de lo leído. Antes de activar el servicio se muestra un aviso destacado con consentimiento explícito.
 ```
 - **Vídeo** (obligatorio, sube a YouTube como "no listado" y pega el enlace). Graba la pantalla del móvil (Ajustes rápidos → Grabar pantalla) mostrando, en este orden:
   1. Abrir SinReels → tocar **Activar bloqueador** → se ve el aviso "Permiso de accesibilidad" completo → tocar **Acepto, ir a Accesibilidad**.

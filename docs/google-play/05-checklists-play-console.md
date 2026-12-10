@@ -51,4 +51,4 @@ Marca lo que ya está decidido; "Gabriel" = lo hace él en la web de Play Consol
 1. Que el revisor interprete leer la URL del navegador y el nombre de cuenta de Instagram como "datos sensibles accedidos". Mitigación: aviso claro, declaración honesta y coherente en los 4 sitios, sin internet.
 2. Uso de marcas de terceros en la descripción. Mitigación: uso descriptivo, descargo de afiliación (ya incluido), nunca en el título.
 3. "Acción autónoma": explicar que es automatización determinista con reglas definidas por el usuario (doc 1).
-4. Funciones experimentales sin probar (Facebook, Snapchat): si no se prueban, quitarlas de la ficha.
+4. Facebook y Snapchat (experimentales, sin probar): ya no se mencionan en la ficha ni en la declaración de Play.

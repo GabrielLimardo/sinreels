@@ -26,7 +26,7 @@ SinReels is a digital-wellbeing app. With the user's explicit consent it uses Ac
 
 ### Descripción completa
 ```
-SinReels helps people stop doomscrolling short videos. Its single core feature is blocking short-video screens (Instagram Reels, YouTube Shorts, TikTok, and short-video pages in web browsers; Facebook Reels and Snapchat Spotlight as an experimental option) in the apps the user chooses.
+SinReels helps people stop doomscrolling short videos. Its single core feature is blocking short-video screens (Instagram Reels, YouTube Shorts, TikTok, and short-video pages in web browsers) in the apps the user chooses.
 
 Why AccessibilityService is necessary: Android offers no other API to know that a specific screen inside another app (for example the Reels tab inside Instagram) is showing. UsageStats only tells which app is in the foreground, not which screen, so blocking only the short-video part while keeping the rest of the app usable (feed, stories, messages, normal videos) is impossible without it.
 

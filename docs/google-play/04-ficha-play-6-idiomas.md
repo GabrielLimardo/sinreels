@@ -3,7 +3,7 @@
 Límites: título ≤ 30, descripción corta ≤ 80, completa ≤ 4000 caracteres. Los recuentos están al final (comprobados con script).
 Idiomas de Play: `es-ES` (predeterminado; si quieres, añade `es-419` copiando el mismo texto), `en-US`, `de-DE`, `it-IT`, `fr-FR`, `pt-BR`.
 
-Avisos de política de metadatos: sin emojis, sin MAYÚSCULAS abusivas fuera de cabeceras, sin repetir palabras clave, sin afirmaciones médicas ("cura la adicción"). Las marcas (Instagram, YouTube, TikTok…) solo aparecen de forma descriptiva y nunca en el título. Las funciones de Facebook y Snapchat siguen sin probar (pendiente de Gabriel): dejarlas como "experimental" o quitar esa línea si no se prueban antes de enviar.
+Avisos de política de metadatos: sin emojis, sin MAYÚSCULAS abusivas fuera de cabeceras, sin repetir palabras clave, sin afirmaciones médicas ("cura la adicción"). Las marcas (Instagram, YouTube, TikTok…) solo aparecen de forma descriptiva y nunca en el título. Facebook y Snapchat no se mencionan en la ficha (decisión de Gabriel); la app los mantiene como función experimental.
 
 ---
 ## es-ES
@@ -18,7 +18,6 @@ QUÉ BLOQUEA (tú eliges)
 • Shorts de YouTube: los vídeos normales, sí.
 • TikTok.
 • Vídeos cortos en el navegador (Chrome, Samsung Internet, Firefox, Edge, Brave…).
-• Reels de Facebook y Spotlight de Snapchat (experimental).
 
 TÚ DECIDES CÓMO
 • Bloqueo total o límite diario: por ejemplo, 10 minutos de vídeos cortos al día.
@@ -59,7 +58,6 @@ WHAT IT BLOCKS (you choose)
 • YouTube Shorts: regular videos stay available.
 • TikTok.
 • Short videos in your browser (Chrome, Samsung Internet, Firefox, Edge, Brave…).
-• Facebook Reels and Snapchat Spotlight (experimental).
 
 YOU DECIDE HOW
 • Full block or a daily limit: for example, 10 minutes of short videos a day.
@@ -100,7 +98,6 @@ WAS ES BLOCKIERT (du wählst)
 • YouTube Shorts: normale Videos bleiben verfügbar.
 • TikTok.
 • Kurzvideos im Browser (Chrome, Samsung Internet, Firefox, Edge, Brave …).
-• Facebook-Reels und Snapchat Spotlight (experimentell).
 
 DU ENTSCHEIDEST, WIE
 • Komplettsperre oder Tageslimit: zum Beispiel 10 Minuten Kurzvideos pro Tag.
@@ -141,7 +138,6 @@ COSA BLOCCA (scegli tu)
 • Shorts di YouTube: i video normali restano disponibili.
 • TikTok.
 • Video brevi nel browser (Chrome, Samsung Internet, Firefox, Edge, Brave…).
-• Reels di Facebook e Spotlight di Snapchat (sperimentale).
 
 DECIDI TU COME
 • Blocco totale o limite giornaliero: per esempio 10 minuti di video brevi al giorno.
@@ -182,7 +178,6 @@ CE QU'IL BLOQUE (tu choisis)
 • Shorts YouTube : les vidéos normales restent disponibles.
 • TikTok.
 • Vidéos courtes dans le navigateur (Chrome, Samsung Internet, Firefox, Edge, Brave…).
-• Reels Facebook et Spotlight de Snapchat (expérimental).
 
 TU DÉCIDES COMMENT
 • Blocage total ou limite quotidienne : par exemple 10 minutes de vidéos courtes par jour.
@@ -223,7 +218,6 @@ O QUE ELE BLOQUEIA (você escolhe)
 • Shorts do YouTube: os vídeos normais continuam disponíveis.
 • TikTok.
 • Vídeos curtos no navegador (Chrome, Samsung Internet, Firefox, Edge, Brave…).
-• Reels do Facebook e Spotlight do Snapchat (experimental).
 
 VOCÊ DECIDE COMO
 • Bloqueio total ou limite diário: por exemplo, 10 minutos de vídeos curtos por dia.
@@ -253,6 +247,6 @@ O SinReels não é afiliado ao Instagram, à Meta, ao YouTube, ao Google nem ao 
 
 ---
 ## Recuentos (título / corta / completa)
-es 25/75/1985 · en 28/79/1960 · de 26/78/2199 · it 25/79/2043 · fr 25/80/2171 · pt 24/75/2041. Todos dentro de los límites (30/80/4000).
+es 25/75/1924 · en 28/79/1903 · de 26/78/2141 · it 25/79/1982 · fr 25/80/2112 · pt 24/75/1979. Todos dentro de los límites (30/80/4000).
 
 Los textos de de/it/fr/pt siguen el tono de los `strings.xml` de la app; conviene que un nativo los repase. Capturas: las 5 actuales están en español; para en/de/it/fr/pt Play las acepta, pero es mejor subir al menos capturas en inglés (la app cambia de idioma con el del móvil).
