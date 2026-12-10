@@ -73,10 +73,10 @@
     <string name="stats_line">Distractions évitées aujourd\'hui : %1$d</string>
     <string name="acc_disclosure_title">Autorisation d\'accessibilité</string>
     <string name="acc_disclosure_1">SinReels utilise le service d\'accessibilité d\'Android pour détecter quand tu ouvres des vidéos courtes (Reels Instagram, Shorts YouTube, TikTok et les autres que tu choisis de bloquer) et t\'en faire sortir.</string>
-    <string name="acc_disclosure_2">Ce qu\'il lit, uniquement dans ces apps et dans les navigateurs : les identifiants des écrans, l\'onglet ouvert et l\'adresse web. Si tu actives les exceptions Instagram, aussi le nom du compte du Reel et si tu le suis.</string>
+    <string name="acc_disclosure_2">Ce qu\'il lit, uniquement dans ces apps, dans les navigateurs et sur l\'écran d\'accueil (là, seulement le nom de l\'app, pour savoir que tu es parti) : les identifiants des écrans, l\'onglet ouvert et l\'adresse web. Si tu actives les exceptions Instagram, aussi le nom du compte du Reel et si tu le suis.</string>
     <string name="acc_disclosure_3">Ce qu\'il fait : il revient en arrière ou te ramène à l\'accueil quand une vidéo courte apparaît.</string>
     <string name="acc_disclosure_3_full">Il te fait aussi sortir des écrans pour désinstaller ou désactiver SinReels, sauf pendant une pause.</string>
-    <string name="acc_disclosure_4">Ce qu\'il ne fait PAS : il n\'enregistre ni n\'envoie rien de ce qu\'il voit, ne lit pas tes messages et n\'utilise pas internet. Tout se passe sur ton téléphone.</string>
+    <string name="acc_disclosure_4">Ce qu\'il ne fait PAS : il n\'enregistre ni n\'envoie rien de ce qu\'il voit, ne lit pas tes messages et n\'utilise pas internet. Tout se passe sur ton téléphone. Tu peux le désactiver à tout moment dans Paramètres > Accessibilité.</string>
     <string name="acc_disclosure_5">Sur l\'écran suivant, cherche « SinReels » (parfois dans « Applications installées » ou « Services téléchargés ») et active-le.</string>
     <string name="acc_disclosure_accept">J\'accepte, aller à Accessibilité</string>
     <string name="acc_disclosure_decline">Non, merci</string>

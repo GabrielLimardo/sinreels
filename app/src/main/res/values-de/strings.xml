@@ -73,10 +73,10 @@
     <string name="stats_line">Heute vermiedene Ablenkungen: %1$d</string>
     <string name="acc_disclosure_title">Bedienungshilfen-Berechtigung</string>
     <string name="acc_disclosure_1">SinReels nutzt den Bedienungshilfen-Dienst von Android, um zu erkennen, wann du Kurzvideos öffnest (Instagram-Reels, YouTube Shorts, TikTok und die anderen, die du blockieren willst), und dich dort herauszuholen.</string>
-    <string name="acc_disclosure_2">Was es liest, nur in diesen Apps und in Browsern: die Kennungen der Bildschirme, welcher Tab offen ist und die Webadresse. Wenn du die Instagram-Ausnahmen aktivierst, auch den Kontonamen des Reels und ob du ihm folgst.</string>
+    <string name="acc_disclosure_2">Was es liest, nur in diesen Apps, in Browsern und auf dem Startbildschirm (dort nur den App-Namen, um zu erkennen, dass du gegangen bist): die Kennungen der Bildschirme, welcher Tab offen ist und die Webadresse. Wenn du die Instagram-Ausnahmen aktivierst, auch den Kontonamen des Reels und ob du ihm folgst.</string>
     <string name="acc_disclosure_3">Was es tut: Es geht zurück oder bringt dich zum Startbildschirm, wenn ein Kurzvideo erscheint.</string>
     <string name="acc_disclosure_3_full">Außerdem holt es dich aus den Bildschirmen zum Deinstallieren oder Deaktivieren von SinReels heraus, außer während einer Pause.</string>
-    <string name="acc_disclosure_4">Was es NICHT tut: Es speichert oder sendet nichts von dem, was es sieht, liest deine Nachrichten nicht und nutzt kein Internet. Alles passiert auf deinem Handy.</string>
+    <string name="acc_disclosure_4">Was es NICHT tut: Es speichert und sendet nichts von dem, was es sieht, liest deine Nachrichten nicht und nutzt kein Internet. Alles passiert auf deinem Handy. Du kannst es jederzeit unter Einstellungen > Bedienungshilfen ausschalten.</string>
     <string name="acc_disclosure_5">Suche auf dem nächsten Bildschirm „SinReels“ (manchmal unter „Installierte Apps“ oder „Heruntergeladene Dienste“) und aktiviere es.</string>
     <string name="acc_disclosure_accept">Einverstanden, zu den Bedienungshilfen</string>
     <string name="acc_disclosure_decline">Nein, danke</string>

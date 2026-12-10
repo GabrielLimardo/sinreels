@@ -77,6 +77,7 @@ class MainActivity : Activity() {
         AlertDialog.Builder(this)
             .setTitle(R.string.acc_disclosure_title)
             .setMessage(msg)
+            .setCancelable(false)
             .setPositiveButton(R.string.acc_disclosure_accept) { _, _ ->
                 startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
             }

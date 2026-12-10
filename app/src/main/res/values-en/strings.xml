@@ -73,10 +73,10 @@
     <string name="stats_line">Distractions avoided today: %1$d</string>
     <string name="acc_disclosure_title">Accessibility permission</string>
     <string name="acc_disclosure_1">SinReels uses Android\'s accessibility service to detect when you open short videos (Instagram Reels, YouTube Shorts, TikTok and the others you choose to block) and get you out of there.</string>
-    <string name="acc_disclosure_2">What it reads, only in those apps and in browsers: screen identifiers, which tab is open and the web address. If you turn on the Instagram exceptions, also the Reel\'s account name and whether you follow it.</string>
+    <string name="acc_disclosure_2">What it reads, only in those apps, in browsers and on the home screen (there, only the app name, to know you left): screen identifiers, which tab is open and the web address. If you turn on the Instagram exceptions, also the Reel\'s account name and whether you follow it.</string>
     <string name="acc_disclosure_3">What it does: goes back or takes you to the home screen when a short video shows up.</string>
     <string name="acc_disclosure_3_full">It also takes you out of the screens for uninstalling or turning off SinReels, except during a break.</string>
-    <string name="acc_disclosure_4">What it does NOT do: it doesn\'t store or send anything it sees, doesn\'t read your messages and doesn\'t use the internet. Everything happens on your phone.</string>
+    <string name="acc_disclosure_4">What it does NOT do: it doesn\'t store or send anything it sees, doesn\'t read your messages and doesn\'t use the internet. Everything happens on your phone. You can turn it off any time in Settings > Accessibility.</string>
     <string name="acc_disclosure_5">On the next screen, find \"SinReels\" (sometimes under \"Installed apps\" or \"Downloaded services\") and turn it on.</string>
     <string name="acc_disclosure_accept">I agree, go to Accessibility</string>
     <string name="acc_disclosure_decline">No, thanks</string>
