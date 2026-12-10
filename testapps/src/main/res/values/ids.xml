@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="feed_recycler" type="id" />
+    <item name="reel_viewer_root" type="id" />
+    <item name="clips_viewer_view_pager" type="id" />
+    <item name="reel_recycler" type="id" />
+    <item name="reel_shelf_header" type="id" />
+    <item name="btn_short" type="id" />
+    <item name="btn_story" type="id" />
+    <item name="feed_tab" type="id" />
+    <item name="clips_tab" type="id" />
+    <item name="btn_suggested" type="id" />
+    <item name="btn_dm" type="id" />
+    <item name="btn_dm_reel" type="id" />
+    <item name="btn_next" type="id" />
+    <item name="row_thread_composer_edittext" type="id" />
+    <item name="clips_author_username" type="id" />
+    <item name="search_tab" type="id" />
+    <item name="action_bar_search_edit_text" type="id" />
+    <item name="explore_grid" type="id" />
+</resources>

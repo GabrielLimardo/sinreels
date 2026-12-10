@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+: copia automática de ajustes, estadísticas y límite diario. El estado de
+     pausa/espera (sinreels_state) no se copia: restaurarlo daría pausas gratis. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="device_sharedpref" path="sinreels_settings.xml" />
+        <include domain="device_sharedpref" path="sinreels_stats.xml" />
+        <include domain="device_sharedpref" path="sinreels_budget.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="device_sharedpref" path="sinreels_settings.xml" />
+        <include domain="device_sharedpref" path="sinreels_stats.xml" />
+        <include domain="device_sharedpref" path="sinreels_budget.xml" />
+    </device-transfer>
+</data-extraction-rules>

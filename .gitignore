@@ -1,0 +1,25 @@
+# Compilación
+.gradle/
+.kotlin/
+build/
+*.apk
+*.aab
+local.properties
+.idea/
+*.iml
+build.log
+e2e.log
+
+# Secretos y firma (nunca al repo)
+keystore/
+keystore.properties
+upload.properties
+*.jks
+*.keystore
+*.p12
+*.pem
+
+# Capturas, respaldos y notas de traspaso (fuera de git)
+_shots/
+_respaldo*/
+traspaso-*.md

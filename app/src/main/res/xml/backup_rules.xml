@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 y anteriores (mismo contenido que data_extraction_rules). -->
+<full-backup-content>
+    <include domain="device_sharedpref" path="sinreels_settings.xml" />
+    <include domain="device_sharedpref" path="sinreels_stats.xml" />
+    <include domain="device_sharedpref" path="sinreels_budget.xml" />
+</full-backup-content>
