@@ -38,7 +38,7 @@ Ya está publicada en https://gabriellimardo.github.io/sinreels/privacy-policy.h
 
 <!-- Cómo se hizo: -->
 Necesita una URL pública. Lo más fácil:
-- **Google Sites** (gratis): crea un sitio, pega el texto de `docs/privacy-policy.html`, publícalo.
+- **Google Sites** (gratis): crea un sitio, pega el texto de `privacy-policy.html`, publícalo.
 - o **GitHub Pages**: sube `privacy-policy.html` a un repositorio público y activa Pages.
 
 El email de contacto ya está puesto: nimbolabs.apps@gmail.com (úsalo también como email de contacto de la ficha).
