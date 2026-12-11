@@ -53,11 +53,15 @@ android {
         create("full") {
             dimension = "dist"
             buildConfigField("boolean", "ANTI_TAMPER", "true")
+            // Compilada por uno mismo o descargada de GitHub: premium incluido (GPL; se apoya con donaciones).
+            buildConfigField("boolean", "PREMIUM_FREE", "true")
             signingConfig = signingConfigs.findByName("phone")
         }
         create("play") {
             dimension = "dist"
             buildConfigField("boolean", "ANTI_TAMPER", "false")
+            // En Google Play premium es una compra única opcional (Play Billing, pendiente).
+            buildConfigField("boolean", "PREMIUM_FREE", "false")
             signingConfig = signingConfigs.findByName("upload")
         }
     }

@@ -101,6 +101,7 @@ class MainActivity : Activity() {
         super.onResume()
         handler.removeCallbacks(tick)
         handler.post(tick)
+        SensitiveApps.publishShortcuts(this)
     }
 
     override fun onPause() {

@@ -12,7 +12,10 @@ import android.provider.Settings
 class WatchdogJob : JobService() {
     override fun onStartJob(params: JobParameters?): Boolean {
         PauseManager.get(this).checkpoint()
+        // Apagado a propósito por una app sensible (Klarna): comprobar si ya saliste de ella.
+        val sensitiveOff = SensitiveApps.active(this) && SensitiveApps.check(this)
         when {
+            sensitiveOff -> Unit
             !isAccessibilityEnabled(this) -> Notifier.showDisabledWarning(this)
             // Activado en Ajustes pero Android no lo ha conectado (pasa tras actualizar la app):
             // no bloquea nada aunque parezca activo.

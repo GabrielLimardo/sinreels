@@ -1,0 +1,60 @@
+package com.sinreels.app
+
+import com.sinreels.app.SensitiveRules.Action.KEEP_OFF
+import com.sinreels.app.SensitiveRules.Action.REENABLE
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+class SensitiveRulesTest {
+    private val klarna = "com.myklarnamobile"
+    private val own = "com.sinreels.app"
+    private fun d(ms: Long, pkg: String?, cls: String? = null) = SensitiveRules.decide(ms, klarna, pkg, cls, own)
+
+    @Test fun klarnaDelanteSigueApagado() {
+        assertEquals(KEEP_OFF, d(5_000, klarna))
+        assertEquals(KEEP_OFF, d(10 * 60_000, klarna))
+    }
+
+    @Test fun topeDeQuinceMinutos() {
+        assertEquals(REENABLE, d(SensitiveRules.MAX_MS, klarna))
+        assertEquals(REENABLE, d(-1, klarna)) // reloj raro: mejor encender
+    }
+
+    @Test fun graciaMientrasArranca() {
+        assertEquals(KEEP_OFF, d(1_000, null))
+        assertEquals(KEEP_OFF, d(1_000, own))
+        assertEquals(REENABLE, d(SensitiveRules.GRACE_MS, null))
+        assertEquals(REENABLE, d(SensitiveRules.GRACE_MS + 1, own))
+    }
+
+    @Test fun salirAlInicioOAVideosCortosReactiva() {
+        assertEquals(REENABLE, d(20_000, "com.sec.android.app.launcher"))
+        assertEquals(REENABLE, d(20_000, Detector.INSTAGRAM))
+        assertEquals(REENABLE, d(3_000, Detector.INSTAGRAM)) // sin esperar a la gracia
+        assertEquals(REENABLE, d(20_000, "com.zhiliaoapp.musically"))
+        assertEquals(REENABLE, d(20_000, "com.google.android.youtube"))
+        assertEquals(REENABLE, d(20_000, "com.android.settings"))
+    }
+
+    @Test fun navegadorSoloCuentaSiNoEsPestanaDeLaApp() {
+        assertEquals(REENABLE, d(20_000, "com.android.chrome", "org.chromium.chrome.browser.ChromeTabbedActivity"))
+        assertEquals(KEEP_OFF, d(20_000, "com.android.chrome", "org.chromium.chrome.browser.customtabs.CustomTabActivity"))
+    }
+
+    @Test fun otrasAppsNoCuentanComoSalir() {
+        assertEquals(KEEP_OFF, d(20_000, "com.google.android.permissioncontroller"))
+        assertEquals(KEEP_OFF, d(20_000, "es.bancosantander.apps"))
+    }
+
+    @Test fun listaDeServicios() {
+        val me = "com.sinreels.app/com.sinreels.app.BlockerService"
+        val ms = "com.microsoft.appmanager/com.microsoft.mmx.A11yService"
+        assertEquals(ms, SensitiveRules.withoutService("$ms:$me", me))
+        assertEquals(ms, SensitiveRules.withoutService("com.sinreels.app/.BlockerService:$ms", me))
+        assertEquals("$ms:$me", SensitiveRules.withService(ms, me))
+        assertEquals("$ms:$me", SensitiveRules.withService("$ms:$me", me))
+        assertEquals("com.sinreels.app/.BlockerService", SensitiveRules.withService("com.sinreels.app/.BlockerService", me))
+        assertEquals(me, SensitiveRules.withService(null, me))
+        assertEquals("", SensitiveRules.withoutService(null, me))
+    }
+}

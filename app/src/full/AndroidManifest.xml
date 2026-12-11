@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Solo en la versión "full": atajo "Abrir Klarna" (apps que piden cerrar los servicios de
+  accesibilidad). SinReels se apaga y se vuelve a encender solo al salir de la app.
+  WRITE_SECURE_SETTINGS no lo puede conceder el usuario desde el móvil; se da una vez por adb:
+    adb shell pm grant com.sinreels.app android.permission.WRITE_SECURE_SETTINGS
+  Sin ese permiso no aparece el atajo.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS"
+        tools:ignore="ProtectedPermissions" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+
+    <queries>
+        <package android:name="com.myklarnamobile" />
+    </queries>
+
+    <application>
+        <activity
+            android:name=".SensitiveLaunchActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:noHistory="true"
+            android:taskAffinity=".sensitive"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <service
+            android:name=".SensitiveWatchService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Mantiene apagado el bloqueador mientras el usuario usa una app que exige cerrar los servicios de accesibilidad, y lo reactiva al salir." />
+        </service>
+    </application>
+</manifest>

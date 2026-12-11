@@ -365,7 +365,9 @@ class BlockerService : AccessibilityService() {
         // no hay ningún servicio vivo y de verdad está desactivado.
         val app = applicationContext
         android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
-            if (live == null && !WatchdogJob.isAccessibilityEnabled(app)) Notifier.showDisabledWarning(app)
+            if (live == null && !WatchdogJob.isAccessibilityEnabled(app) && !SensitiveApps.active(app)) {
+                Notifier.showDisabledWarning(app)
+            }
         }, 5_000)
         return super.onUnbind(intent)
     }

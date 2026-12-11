@@ -183,4 +183,13 @@
         <item quantity="many">🔥 %d jours d\'affilée sans pause</item>
         <item quantity="other">🔥 %d jours d\'affilée sans pause</item>
     </plurals>
+
+    <!-- Apps que piden cerrar la accesibilidad (Klarna) -->
+    <string name="sensitive_open">Ouvrir %1$s</string>
+    <string name="sensitive_open_long">Ouvrir %1$s sans SinReels</string>
+    <string name="sensitive_unavailable">Indisponible : une autorisation manque ou l\'app n\'est pas installée.</string>
+    <string name="sensitive_started">SinReels s\'éteint pendant que tu utilises %1$s</string>
+    <string name="sensitive_channel">Apps qui demandent de fermer l\'accessibilité</string>
+    <string name="sensitive_notice_title">SinReels éteint un instant</string>
+    <string name="sensitive_notice_text">Il se rallume tout seul quand tu quittes l\'app.</string>
 </resources>

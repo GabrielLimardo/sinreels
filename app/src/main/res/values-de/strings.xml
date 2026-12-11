@@ -181,4 +181,13 @@
         <item quantity="one">🔥 %d Tag in Folge ohne Pause</item>
         <item quantity="other">🔥 %d Tage in Folge ohne Pause</item>
     </plurals>
+
+    <!-- Apps que piden cerrar la accesibilidad (Klarna) -->
+    <string name="sensitive_open">%1$s öffnen</string>
+    <string name="sensitive_open_long">%1$s ohne SinReels öffnen</string>
+    <string name="sensitive_unavailable">Nicht verfügbar: Eine Berechtigung fehlt oder die App ist nicht installiert.</string>
+    <string name="sensitive_started">SinReels ist aus, während du %1$s nutzt</string>
+    <string name="sensitive_channel">Apps, die das Schließen der Bedienungshilfen verlangen</string>
+    <string name="sensitive_notice_title">SinReels kurz aus</string>
+    <string name="sensitive_notice_text">Schaltet sich von selbst wieder ein, wenn du die App verlässt.</string>
 </resources>

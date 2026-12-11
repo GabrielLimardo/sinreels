@@ -181,4 +181,13 @@
         <item quantity="one">🔥 %d day in a row without a break</item>
         <item quantity="other">🔥 %d days in a row without a break</item>
     </plurals>
+
+    <!-- Apps que piden cerrar la accesibilidad (Klarna) -->
+    <string name="sensitive_open">Open %1$s</string>
+    <string name="sensitive_open_long">Open %1$s without SinReels</string>
+    <string name="sensitive_unavailable">Not available: a permission is missing or the app is not installed.</string>
+    <string name="sensitive_started">SinReels turns off while you use %1$s</string>
+    <string name="sensitive_channel">Apps that ask to close accessibility</string>
+    <string name="sensitive_notice_title">SinReels briefly off</string>
+    <string name="sensitive_notice_text">It turns back on by itself when you leave the app.</string>
 </resources>
