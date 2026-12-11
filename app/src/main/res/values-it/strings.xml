@@ -284,6 +284,7 @@
     <string name="report_armed_title">Segnala un problema: pronto</string>
     <string name="report_armed_text">Apri la schermata che non funziona e tocca \"Salva riepilogo\".</string>
     <string name="report_capture">Salva riepilogo</string>
+    <string name="report_done">Termina</string>
     <string name="report_nothing">Nessuna app controllata sullo schermo (SinReels è attivo?).</string>
     <string name="report_subject">SinReels: problema di rilevamento</string>
     <string name="report_intro">Riepilogo di una schermata senza dati personali. Puoi incollarlo su https://github.com/GabrielLimardo/sinreels/issues</string>

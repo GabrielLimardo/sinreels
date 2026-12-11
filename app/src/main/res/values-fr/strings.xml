@@ -284,6 +284,7 @@
     <string name="report_armed_title">Signaler un problème : prêt</string>
     <string name="report_armed_text">Ouvre l\'écran qui pose problème et touche « Enregistrer le résumé ».</string>
     <string name="report_capture">Enregistrer le résumé</string>
+    <string name="report_done">Terminer</string>
     <string name="report_nothing">Aucune app surveillée à l\'écran (SinReels est-il activé ?).</string>
     <string name="report_subject">SinReels : problème de détection</string>
     <string name="report_intro">Résumé d\'un écran sans données personnelles. Tu peux le coller sur https://github.com/GabrielLimardo/sinreels/issues</string>

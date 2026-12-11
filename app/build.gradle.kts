@@ -13,8 +13,8 @@ android {
         applicationId = "com.sinreels.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 8
-        versionName = "2.5"
+        versionCode = 9
+        versionName = "2.5.1"
     }
 
     // Firmas (no se comparten; ver README):

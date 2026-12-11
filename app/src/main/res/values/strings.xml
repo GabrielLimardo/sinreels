@@ -285,6 +285,7 @@
     <string name="report_armed_title">Informar de un fallo: listo</string>
     <string name="report_armed_text">Abre la pantalla que falla y pulsa \"Guardar resumen\".</string>
     <string name="report_capture">Guardar resumen</string>
+    <string name="report_done">Terminar</string>
     <string name="report_nothing">No hay ninguna app vigilada en pantalla (¿está activo SinReels?).</string>
     <string name="report_subject">SinReels: fallo de detección</string>
     <string name="report_intro">Resumen sin datos personales de una pantalla. Puedes pegarlo en https://github.com/GabrielLimardo/sinreels/issues</string>

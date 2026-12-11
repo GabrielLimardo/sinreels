@@ -19,6 +19,7 @@ import android.widget.Toast
 object Report {
     private const val CHANNEL = "report"
     private const val ID = 9
+    const val EXTRA_DONE = "done"
 
     fun arm(ctx: Context) {
         val nm = ctx.getSystemService(NotificationManager::class.java)
@@ -29,13 +30,19 @@ object Report {
             ctx, 20, Intent(ctx, ReportActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
+        val done = PendingIntent.getActivity(
+            ctx, 21, Intent(ctx, ReportActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK).putExtra(EXTRA_DONE, true),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
         nm.notify(ID, Notification.Builder(ctx, CHANNEL)
             .setSmallIcon(R.drawable.ic_shield)
             .setContentTitle(ctx.getString(R.string.report_armed_title))
             .setContentText(ctx.getString(R.string.report_armed_text))
             .setStyle(Notification.BigTextStyle().bigText(ctx.getString(R.string.report_armed_text)))
             .setOngoing(true)
+            .setTimeoutAfter(30 * 60 * 1000L)
             .addAction(Notification.Action.Builder(null, ctx.getString(R.string.report_capture), capture).build())
+            .addAction(Notification.Action.Builder(null, ctx.getString(R.string.report_done), done).build())
             .build())
     }
 
@@ -46,6 +53,11 @@ object Report {
 class ReportActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (intent.getBooleanExtra(Report.EXTRA_DONE, false)) {
+            Report.disarm(this)
+            finish()
+            return
+        }
         val version = runCatching { packageManager.getPackageInfo(packageName, 0).versionName }.getOrNull() ?: "?"
         val json = BlockerService.captureReport(version)
         if (json == null) {

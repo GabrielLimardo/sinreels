@@ -281,6 +281,7 @@
     <string name="report_armed_title">Fehler melden: bereit</string>
     <string name="report_armed_text">Öffne den Bildschirm mit dem Fehler und tippe auf „Zusammenfassung speichern“.</string>
     <string name="report_capture">Zusammenfassung speichern</string>
+    <string name="report_done">Beenden</string>
     <string name="report_nothing">Keine überwachte App auf dem Bildschirm (ist SinReels aktiv?).</string>
     <string name="report_subject">SinReels: Erkennungsfehler</string>
     <string name="report_intro">Zusammenfassung eines Bildschirms ohne persönliche Daten. Du kannst sie hier einfügen: https://github.com/GabrielLimardo/sinreels/issues</string>

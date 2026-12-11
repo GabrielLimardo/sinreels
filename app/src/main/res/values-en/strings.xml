@@ -281,6 +281,7 @@
     <string name="report_armed_title">Report a problem: ready</string>
     <string name="report_armed_text">Open the screen that fails and tap \"Save summary\".</string>
     <string name="report_capture">Save summary</string>
+    <string name="report_done">Done</string>
     <string name="report_nothing">No watched app on screen (is SinReels on?).</string>
     <string name="report_subject">SinReels: detection problem</string>
     <string name="report_intro">Summary of a screen with no personal data. You can paste it at https://github.com/GabrielLimardo/sinreels/issues</string>

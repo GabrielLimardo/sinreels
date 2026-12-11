@@ -284,6 +284,7 @@
     <string name="report_armed_title">Informar um problema: pronto</string>
     <string name="report_armed_text">Abra a tela que falha e toque em \"Salvar resumo\".</string>
     <string name="report_capture">Salvar resumo</string>
+    <string name="report_done">Terminar</string>
     <string name="report_nothing">Nenhum app vigiado na tela (o SinReels está ativo?).</string>
     <string name="report_subject">SinReels: problema de detecção</string>
     <string name="report_intro">Resumo de uma tela sem dados pessoais. Você pode colá-lo em https://github.com/GabrielLimardo/sinreels/issues</string>
