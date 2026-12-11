@@ -319,6 +319,9 @@ class SettingsActivity : Activity() {
             else -> getString(R.string.plus_locked)
         }
         addView(text(status, 14f, muted = true))
+        addView(text(getString(R.string.plus_coming_title), 15f, bold = true).apply { setPadding(0, dp(10), 0, dp(2)) })
+        addView(text(getString(R.string.plus_coming_list), 14f))
+        addView(text(getString(R.string.plus_coming_note), 13f, muted = true).apply { setPadding(0, dp(6), 0, 0) })
         val offer = Store.plusOffer()
         if (offer != null && !st.owned && st.active == true) {
             addView(Button(this@SettingsActivity).apply {

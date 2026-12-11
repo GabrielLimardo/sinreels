@@ -205,4 +205,9 @@
         <item quantity="one">You already used Plus for free: %d day left.</item>
         <item quantity="other">You already used Plus for free: %d days left.</item>
     </plurals>
+    <string name="plus_coming_title">What Plus will include</string>
+    <string name="plus_coming_list">• Profiles with their own schedule (work, study, night)\n• Block your own websites and apps\n• Months of statistics and CSV export\n• Monthly summary\n• Automatic backup\n• Your own phrase for pauses\n• Focus session: everything blocked for a while, no pauses\n• Extra themes and widgets</string>
+    <string name="plus_coming_note">Coming in future versions. While Plus is free, you get them at no cost. What you already use (blocking, pauses, schedule, daily limit, statistics, widget…) stays free forever.</string>
+    <string name="plus_intro_title">New: SinReels Plus</string>
+    <string name="plus_intro_text">Optional extra features are coming soon in SinReels Plus. For now they are free for everyone and, if it ever becomes paid, existing users will get 30 days of grace.</string>
 </resources>

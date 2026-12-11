@@ -209,4 +209,9 @@
         <item quantity="many">Ya usabas Plus gratis: te quedan %d días.</item>
         <item quantity="other">Ya usabas Plus gratis: te quedan %d días.</item>
     </plurals>
+    <string name="plus_coming_title">Qué incluirá Plus</string>
+    <string name="plus_coming_list">• Perfiles con su propio horario (trabajo, estudio, noche)\n• Bloquear tus propias webs y apps\n• Estadísticas de meses y exportar a CSV\n• Resumen mensual\n• Copia de seguridad automática\n• Tu propia frase para las pausas\n• Sesión de enfoque: todo bloqueado un rato, sin pausas\n• Temas y widgets extra</string>
+    <string name="plus_coming_note">Llegarán en próximas versiones. Mientras Plus sea gratis, las tendrás sin pagar. Lo que ya usas (bloqueos, pausas, horario, límite diario, estadísticas, widget…) sigue gratis para siempre.</string>
+    <string name="plus_intro_title">Novedad: SinReels Plus</string>
+    <string name="plus_intro_text">Pronto habrá funciones extra opcionales en SinReels Plus. Por ahora son gratis para todos y, si algún día pasa a ser de pago, quien ya lo usaba tendrá 30 días de margen.</string>
 </resources>

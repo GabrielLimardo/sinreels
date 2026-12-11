@@ -85,6 +85,23 @@ class MainActivity : Activity() {
             .show()
     }
 
+    /**
+     * Una sola vez (versión play): avisa de que llega SinReels Plus, qué incluirá y que todo
+     * lo que ya existe sigue gratis. En la versión full Plus va incluido, así que no se muestra.
+     */
+    private fun maybeShowPlusIntro() {
+        if (BuildConfig.PREMIUM_FREE) return
+        val prefs = createDeviceProtectedStorageContext().getSharedPreferences("sinreels_premium", MODE_PRIVATE)
+        if (prefs.getBoolean("intro_seen", false)) return
+        prefs.edit().putBoolean("intro_seen", true).apply()
+        AlertDialog.Builder(this)
+            .setTitle(R.string.plus_intro_title)
+            .setMessage(getString(R.string.plus_intro_text) + "\n\n" + getString(R.string.plus_coming_list) +
+                "\n\n" + getString(R.string.plus_coming_note))
+            .setPositiveButton(R.string.ok_got_it, null)
+            .show()
+    }
+
     /** Activado pero desconectado: Android no reconecta el servicio tras algunas actualizaciones. */
     private fun showReconnectHelp() {
         AlertDialog.Builder(this)
@@ -103,6 +120,7 @@ class MainActivity : Activity() {
         handler.post(tick)
         SensitiveApps.publishShortcuts(this)
         Store.refresh(this)
+        maybeShowPlusIntro()
     }
 
     override fun onPause() {
