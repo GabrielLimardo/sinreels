@@ -71,6 +71,9 @@ object BlockSettings {
             .putBoolean("ig_block_explore", c.igBlockExplore)
             .putInt("daily_limit_min", c.dailyLimitMin)
             .putInt("phrase_words", c.phraseWords)
+            .putString("custom_phrase", c.customPhrase)
+            .putStringSet("custom_sites", c.customSites)
+            .putString("profiles", Profile.serializeAll(c.profiles))
             .apply()
     }
 
@@ -82,9 +85,27 @@ object BlockSettings {
     /** ¿Hay que bloquear esto ahora mismo? (interruptor de la categoría + horario). */
     fun shouldBlock(ctx: Context, hit: Detector.Hit): Boolean {
         val cat = hit.category ?: return true // protección de ajustes: siempre
-        val c = config(ctx)
-        return cat in c.categories && scheduleActive(ctx, c.schedule)
+        if (Focus.active(ctx)) return true     // sesión de enfoque: todo, sin horario
+        val c = effective(ctx)
+        // Un perfil en marcha bloquea aunque el horario general no lo haga.
+        return cat in c.categories && (scheduleActive(ctx, c.schedule) || activeProfiles(ctx).isNotEmpty())
     }
+
+    /** Plus: perfiles en su franja ahora (vacío sin Plus o si la hora se tocó: entonces manda "siempre"). */
+    fun activeProfiles(ctx: Context): List<Profile> {
+        val c = config(ctx)
+        if (c.profiles.isEmpty() || !Premium.isUnlocked(ctx)) return emptyList()
+        if (clockTampered(ctx)) return c.profiles
+        val now = LocalDateTime.now()
+        return Profile.activeAt(c.profiles, now.dayOfWeek.value - 1, now.hour * 60 + now.minute)
+    }
+
+    /** La configuración que manda ahora (la base endurecida por los perfiles activos). */
+    fun effective(ctx: Context): Config = Profile.effective(config(ctx), activeProfiles(ctx))
+
+    /** No se pueden pedir pausas: sesión de enfoque o un perfil "sin pausas" en marcha. */
+    fun pausesBlocked(ctx: Context): Boolean =
+        Focus.active(ctx) || Profile.pausesBlocked(activeProfiles(ctx))
 
     /** ¿El horario está en marcha ahora? (para la pantalla principal) */
     fun activeNow(ctx: Context): Boolean = scheduleActive(ctx, config(ctx).schedule)

@@ -106,6 +106,7 @@ class BlockerService : AccessibilityService() {
         }
 
         val cfg = BlockSettings.config(this)
+        Detector.customSites = if (cfg.customSites.isNotEmpty() && Premium.isUnlocked(this)) cfg.customSites else emptySet()
         if (roots.none { it.packageName == Detector.INSTAGRAM }) {
             if (diagOn) Log.i(TAG, "DIAG fuera de Instagram: " + roots.map { it.packageName })
             igGate.onLeft()
@@ -170,7 +171,8 @@ class BlockerService : AccessibilityService() {
 
     /** Excepciones de Ajustes: Reel de un mensaje directo o de una cuenta que sigues. */
     private fun igAllowed(root: ScreenNode): Boolean {
-        val c = BlockSettings.config(this)
+        if (Focus.active(this)) return false // sesión de enfoque: sin excepciones
+        val c = BlockSettings.effective(this)
         if (!c.igAllowDirect && !c.igAllowFollowedHome) return false
         val before = igGate.toString()
         return igGate.allows(
@@ -219,14 +221,14 @@ class BlockerService : AccessibilityService() {
     /** Los vídeos cortos cuentan para el límite; Explorar y los ajustes protegidos no. */
     private fun isBudgeted(hit: Detector.Hit) =
         hit.category != null && hit != Detector.Hit.INSTAGRAM_EXPLORE &&
-            BlockSettings.config(this).dailyLimitMin > 0
+            BlockSettings.effective(this).dailyLimitMin > 0
 
     private fun limitMessage() =
         getString(R.string.limit_reached, BlockSettings.config(this).dailyLimitMin)
 
     /** true = queda tiempo hoy: se deja ver y empieza a contar. */
     private fun budgetAllows(hit: Detector.Hit): Boolean {
-        if (!isBudgeted(hit)) return false
+        if (!isBudgeted(hit) || Focus.active(this)) return false
         val left = DailyBudget.remainingMs(this)
         if (left <= 0) return false
         if (!watching) {

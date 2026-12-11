@@ -53,6 +53,8 @@ object Detector {
         YOUTUBE_SHORTS(R.string.hit_youtube_shorts, Category.YOUTUBE),
         TIKTOK(R.string.hit_tiktok, Category.TIKTOK),
         BROWSER(R.string.hit_browser, Category.BROWSER),
+        /** Plus: una web de tu lista (va con el interruptor del navegador). */
+        CUSTOM_SITE(R.string.hit_custom_site, Category.BROWSER),
         FACEBOOK_REELS(R.string.hit_facebook_reels, Category.FACEBOOK),
         SNAPCHAT_SPOTLIGHT(R.string.hit_snapchat_spotlight, Category.SNAPCHAT),
         PROTECTION(R.string.hit_protection, null),
@@ -160,6 +162,9 @@ object Detector {
      */
     @Volatile var protectSettings = true
 
+    /** Plus: webs propias (las fija el servicio desde Ajustes; vacío sin Plus). */
+    @Volatile var customSites: Set<String> = emptySet()
+
     /**
      * Pantallas de inicio: no se lee nada en ellas; solo sirven para saber que saliste de
      * Instagram (y olvidar de dónde venías para las excepciones).
@@ -199,8 +204,11 @@ object Detector {
                 if (selectedTab(root, FACEBOOK_TAB_WORDS)) Hit.FACEBOOK_REELS else null
             pkg == SNAPCHAT ->
                 if (selectedTab(root, SNAPCHAT_TAB_WORDS)) Hit.SNAPCHAT_SPOTLIGHT else null
-            pkg in BROWSER_PACKAGES ->
-                if (browserShowsBlockedUrl(pkg, root)) Hit.BROWSER else null
+            pkg in BROWSER_PACKAGES -> when {
+                browserShowsBlockedUrl(pkg, root) -> Hit.BROWSER
+                customSites.isNotEmpty() && browserShowsCustomSite(pkg, root) -> Hit.CUSTOM_SITE
+                else -> null
+            }
             pkg in SETTINGS_PACKAGES ->
                 if (protectSettings && isTamperScreen(root)) Hit.PROTECTION else null
             else -> null
@@ -406,6 +414,23 @@ object Detector {
             if (isUrlBar) {
                 if (isBlockedUrl(node.text)) found = true
             }
+            !found
+        }
+        return found
+    }
+
+    private fun browserShowsCustomSite(pkg: String, root: ScreenNode): Boolean {
+        val sites = customSites
+        root.findById("$pkg:id/url_bar")?.firstOrNull()?.let { bar ->
+            return Sites.matches(bar.text?.toString(), sites)
+        }
+        var found = false
+        walk(root) { node ->
+            val id = node.id.orEmpty()
+            val isUrlBar = id.contains("url_bar") || id.contains("url_field") ||
+                id.contains("location_bar") || id.contains("mozac_browser_toolbar_url_view") ||
+                id.contains("search_box") || id.contains("omnibox")
+            if (isUrlBar && Sites.matches(node.text?.toString(), sites)) found = true
             !found
         }
         return found

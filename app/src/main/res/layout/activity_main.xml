@@ -159,6 +159,14 @@
                 android:visibility="gone" />
         </LinearLayout>
 
+        <!-- Plus: sesión de enfoque (todo bloqueado un rato, sin pausas) -->
+        <Button
+            android:id="@+id/btnFocus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="@string/focus_btn" />
+
         <!-- Aviso de salud de la detección -->
         <TextView
             android:id="@+id/tvHealth"

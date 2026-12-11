@@ -208,9 +208,64 @@
         <item quantity="many">Você já usava o Plus grátis: faltam %d dias.</item>
         <item quantity="other">Você já usava o Plus grátis: faltam %d dias.</item>
     </plurals>
-    <string name="plus_coming_title">O que o Plus vai incluir</string>
-    <string name="plus_coming_list">• Perfis com horário próprio (trabalho, estudo, noite)\n• Bloquear seus próprios sites e apps\n• Estatísticas de meses e exportação em CSV\n• Resumo mensal\n• Backup automático\n• Sua própria frase para as pausas\n• Sessão de foco: tudo bloqueado por um tempo, sem pausas\n• Temas e widgets extras</string>
-    <string name="plus_coming_note">Chegam nas próximas versões. Enquanto o Plus for grátis, você terá tudo sem pagar. O que você já usa (bloqueios, pausas, horário, limite diário, estatísticas, widget…) continua grátis para sempre.</string>
+    <string name="plus_coming_title">O que o Plus inclui</string>
+    <string name="plus_coming_list">• Perfis com horário próprio (trabalho, estudo, noite)\n• Bloquear seus próprios sites\n• Estatísticas de meses e exportação em CSV\n• Resumo mensal\n• Backup automático diário\n• Sua própria frase para as pausas\n• Sessão de foco: tudo bloqueado por um tempo, sem pausas\n• Em breve: temas e widgets extras</string>
+    <string name="plus_coming_note">Enquanto o Plus for grátis, você tem tudo sem pagar. O que você já usava (bloqueios, pausas, horário, limite diário, estatísticas, widget…) continua grátis para sempre.</string>
     <string name="plus_intro_title">Novidade: SinReels Plus</string>
-    <string name="plus_intro_text">Em breve haverá funções extras opcionais no SinReels Plus. Por enquanto são grátis para todos e, se um dia passar a ser pago, quem já usava terá 30 dias de carência.</string>
+    <string name="plus_intro_text">O SinReels Plus tem funções extras opcionais (Configurações e Estatísticas). Por enquanto são grátis para todos e, se um dia passar a ser pago, quem já usava terá 30 dias de carência.</string>
+
+    <!-- Plus: enfoque, frase propia y webs propias -->
+    <string name="hit_custom_site">Um site da sua lista</string>
+    <string name="focus_btn">Sessão de foco</string>
+    <string name="focus_no_pause">Sessão de foco em andamento: sem pausas até terminar.</string>
+    <string name="focus_not_in_pause">Termine a pausa antes de começar uma sessão de foco.</string>
+    <string name="focus_title">Sessão de foco</string>
+    <string name="focus_confirm">Durante %1$s tudo será bloqueado (inclusive o que você desativou), sem pausas, sem limite diário e sem exceções. Não dá para parar antes.</string>
+    <string name="focus_start">Começar</string>
+    <string name="focus_status">Foco: %1$s</string>
+    <string name="focus_status_detail">Tudo bloqueado, sem pausas.</string>
+    <string name="plus_needed">Disponível com o SinReels Plus.</string>
+    <string name="plus_features_title">Funções Plus</string>
+    <string name="custom_phrase_title">Sua frase para as pausas</string>
+    <string name="custom_phrase_none">Você usa a frase fixa.</string>
+    <string name="custom_phrase_only_fixed">Só é pedida com a dificuldade \"frase fixa\".</string>
+    <string name="custom_phrase_edit">Escrever minha frase</string>
+    <string name="custom_phrase_remove">Voltar à frase fixa</string>
+    <string name="custom_phrase_hint">Pelo menos %1$d letras</string>
+    <string name="custom_phrase_help">O que você terá que digitar para pedir outra pausa durante a espera. Pelo menos %1$d letras. Trocar por uma mais curta conta como afrouxar.</string>
+    <string name="custom_phrase_short">A frase precisa ter pelo menos %1$d letras.</string>
+    <string name="sites_title">Seus sites</string>
+    <string name="sites_detail">São bloqueados no navegador (com o interruptor dele), incluindo subdomínios. Remover um conta como afrouxar.</string>
+    <string name="sites_add">Adicionar site</string>
+    <string name="sites_invalid">Isso não parece um site (por exemplo: reddit.com).</string>
+    <string name="ok_save">Salvar</string>
+
+    <!-- Plus: resumen mensual, copia automática, meses, perfiles -->
+    <string name="cmpm_no_data">Sem dados do mês anterior para comparar.</string>
+    <string name="cmpm_less">📉 %1$d %% a menos que o mês anterior (%2$s). Você está melhorando!</string>
+    <string name="cmpm_more">📈 %1$d %% a mais que o mês anterior (%2$s).</string>
+    <string name="cmpm_same">➡️ Quase igual ao mês anterior (%1$s).</string>
+    <string name="monthly_title">Seu mês no Instagram: %1$s</string>
+    <string name="monthly_blocks">Distrações evitadas: %1$d</string>
+    <string name="autobackup_title">Backup automático diário</string>
+    <string name="autobackup_off">Desativado.</string>
+    <string name="autobackup_on">Todo dia em “%1$s”. Último: %2$s</string>
+    <string name="autobackup_choose">Escolher pasta</string>
+    <string name="autobackup_change">Trocar pasta</string>
+    <string name="autobackup_disable">Desativar</string>
+    <string name="stats_months">Últimos meses</string>
+    <string name="stats_month_line">Instagram: %1$s · %2$d bloqueios · %3$d dias com pausa</string>
+    <string name="stats_export_csv">Exportar para CSV</string>
+    <string name="profiles_title">Perfis</string>
+    <string name="profiles_detail">No horário deles, só deixam o bloqueio mais rígido: adicionam apps, tiram o limite diário ou proíbem pausas. Remover um perfil conta como afrouxar.</string>
+    <string name="profile_now">agora</string>
+    <string name="profile_opt_total">bloqueio total</string>
+    <string name="profile_opt_no_pauses">sem pausas</string>
+    <string name="profile_add">Adicionar perfil</string>
+    <string name="profile_name_hint">Nome (por exemplo: Trabalho)</string>
+    <string name="profile_default_name">Perfil</string>
+    <string name="profile_what">O que bloquear neste perfil?</string>
+    <string name="profile_opt_total_long">Bloqueio total (sem limite diário nem exceções)</string>
+    <string name="profile_opt_no_pauses_long">Sem pausas</string>
+    <string name="profile_no_pause">Um perfil sem pausas está ativo.</string>
 </resources>

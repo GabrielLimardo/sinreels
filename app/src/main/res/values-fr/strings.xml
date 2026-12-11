@@ -208,9 +208,64 @@
         <item quantity="many">Tu utilisais déjà Plus gratuitement : il te reste %d jours.</item>
         <item quantity="other">Tu utilisais déjà Plus gratuitement : il te reste %d jours.</item>
     </plurals>
-    <string name="plus_coming_title">Ce qu\'inclura Plus</string>
-    <string name="plus_coming_list">• Profils avec leur propre horaire (travail, études, nuit)\n• Bloquer tes propres sites et apps\n• Statistiques sur plusieurs mois et export CSV\n• Résumé mensuel\n• Sauvegarde automatique\n• Ta propre phrase pour les pauses\n• Session de concentration : tout bloqué un moment, sans pause\n• Thèmes et widgets en plus</string>
-    <string name="plus_coming_note">Ça arrive dans les prochaines versions. Tant que Plus est gratuit, tu les auras sans payer. Ce que tu utilises déjà (blocages, pauses, horaire, limite quotidienne, statistiques, widget…) reste gratuit pour toujours.</string>
+    <string name="plus_coming_title">Ce qu\'inclut Plus</string>
+    <string name="plus_coming_list">• Profils avec leur propre horaire (travail, études, nuit)\n• Bloquer tes propres sites\n• Statistiques sur plusieurs mois et export CSV\n• Résumé mensuel\n• Sauvegarde automatique quotidienne\n• Ta propre phrase pour les pauses\n• Session de concentration : tout bloqué un moment, sans pause\n• Bientôt : thèmes et widgets en plus</string>
+    <string name="plus_coming_note">Tant que Plus est gratuit, tu as tout sans payer. Ce que tu utilisais déjà (blocages, pauses, horaire, limite quotidienne, statistiques, widget…) reste gratuit pour toujours.</string>
     <string name="plus_intro_title">Nouveau : SinReels Plus</string>
-    <string name="plus_intro_text">Des fonctions supplémentaires facultatives arrivent bientôt dans SinReels Plus. Pour l\'instant, elles sont gratuites pour tout le monde et, si un jour cela devient payant, ceux qui l\'utilisaient déjà auront 30 jours de délai.</string>
+    <string name="plus_intro_text">SinReels Plus propose des fonctions supplémentaires facultatives (Réglages et Statistiques). Pour l\'instant, elles sont gratuites pour tout le monde et, si un jour cela devient payant, ceux qui l\'utilisaient déjà auront 30 jours de délai.</string>
+
+    <!-- Plus: enfoque, frase propia y webs propias -->
+    <string name="hit_custom_site">Un site de ta liste</string>
+    <string name="focus_btn">Session de concentration</string>
+    <string name="focus_no_pause">Session de concentration en cours : pas de pause jusqu\'à la fin.</string>
+    <string name="focus_not_in_pause">Termine la pause avant de lancer une session de concentration.</string>
+    <string name="focus_title">Session de concentration</string>
+    <string name="focus_confirm">Pendant %1$s, tout sera bloqué (même ce que tu as désactivé), sans pause, sans limite quotidienne et sans exception. Impossible de l\'arrêter avant.</string>
+    <string name="focus_start">Commencer</string>
+    <string name="focus_status">Concentration : %1$s</string>
+    <string name="focus_status_detail">Tout est bloqué, sans pause.</string>
+    <string name="plus_needed">Disponible avec SinReels Plus.</string>
+    <string name="plus_features_title">Fonctions Plus</string>
+    <string name="custom_phrase_title">Ta phrase pour les pauses</string>
+    <string name="custom_phrase_none">Tu utilises la phrase fixe.</string>
+    <string name="custom_phrase_only_fixed">Demandée seulement avec la difficulté « phrase fixe ».</string>
+    <string name="custom_phrase_edit">Écrire ma phrase</string>
+    <string name="custom_phrase_remove">Revenir à la phrase fixe</string>
+    <string name="custom_phrase_hint">Au moins %1$d caractères</string>
+    <string name="custom_phrase_help">Ce que tu devras taper pour demander une autre pause pendant l\'attente. Au moins %1$d caractères. La remplacer par une plus courte compte comme un assouplissement.</string>
+    <string name="custom_phrase_short">La phrase doit contenir au moins %1$d caractères.</string>
+    <string name="sites_title">Tes sites</string>
+    <string name="sites_detail">Bloqués dans le navigateur (avec son interrupteur), sous-domaines compris. En retirer un compte comme un assouplissement.</string>
+    <string name="sites_add">Ajouter un site</string>
+    <string name="sites_invalid">Ça ne ressemble pas à un site (par exemple : reddit.com).</string>
+    <string name="ok_save">Enregistrer</string>
+
+    <!-- Plus: resumen mensual, copia automática, meses, perfiles -->
+    <string name="cmpm_no_data">Pas de données du mois précédent pour comparer.</string>
+    <string name="cmpm_less">📉 %1$d %% de moins que le mois précédent (%2$s). Tu progresses !</string>
+    <string name="cmpm_more">📈 %1$d %% de plus que le mois précédent (%2$s).</string>
+    <string name="cmpm_same">➡️ À peu près pareil que le mois précédent (%1$s).</string>
+    <string name="monthly_title">Ton mois sur Instagram : %1$s</string>
+    <string name="monthly_blocks">Distractions évitées : %1$d</string>
+    <string name="autobackup_title">Sauvegarde automatique quotidienne</string>
+    <string name="autobackup_off">Désactivée.</string>
+    <string name="autobackup_on">Chaque jour dans « %1$s ». Dernière : %2$s</string>
+    <string name="autobackup_choose">Choisir un dossier</string>
+    <string name="autobackup_change">Changer de dossier</string>
+    <string name="autobackup_disable">Désactiver</string>
+    <string name="stats_months">Derniers mois</string>
+    <string name="stats_month_line">Instagram : %1$s · %2$d blocages · %3$d jours avec pause</string>
+    <string name="stats_export_csv">Exporter en CSV</string>
+    <string name="profiles_title">Profils</string>
+    <string name="profiles_detail">Pendant leurs horaires, ils ne font que renforcer le blocage : ils ajoutent des apps, retirent la limite quotidienne ou interdisent les pauses. Retirer un profil compte comme un assouplissement.</string>
+    <string name="profile_now">maintenant</string>
+    <string name="profile_opt_total">blocage total</string>
+    <string name="profile_opt_no_pauses">sans pause</string>
+    <string name="profile_add">Ajouter un profil</string>
+    <string name="profile_name_hint">Nom (par exemple : Travail)</string>
+    <string name="profile_default_name">Profil</string>
+    <string name="profile_what">Que bloquer dans ce profil ?</string>
+    <string name="profile_opt_total_long">Blocage total (sans limite quotidienne ni exceptions)</string>
+    <string name="profile_opt_no_pauses_long">Sans pause</string>
+    <string name="profile_no_pause">Un profil sans pause est en cours.</string>
 </resources>

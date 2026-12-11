@@ -8,10 +8,12 @@ import java.time.LocalDate
  * abrió cada app (para el aviso de "salud" de la detección) y días con pausa (racha).
  * Claves: "b:<fecha>:<CATEGORÍA>" = bloqueos, "s:<fecha>:<CATEGORÍA>" = app usada,
  * "p:<fecha>" = hubo pausa, "t:<fecha>:<CATEGORÍA>" = ms en esa app (ver [UsageTime]),
- * "w:<lunes>" = resumen semanal enviado. Se guardan 60 días.
+ * "w:<lunes>" = resumen semanal enviado, "m:<aaaa-mm>" = resumen mensual enviado.
+ * Se guardan 60 días (400 con Plus, para ver meses).
  */
 object Stats {
     private const val KEEP_DAYS = 60L
+    private const val KEEP_DAYS_PLUS = 400L
 
     private fun prefs(ctx: Context) =
         ctx.createDeviceProtectedStorageContext().getSharedPreferences("sinreels_stats", Context.MODE_PRIVATE)
@@ -49,6 +51,10 @@ object Stats {
         val k = "t:$day:${cat.name}"
         return if (p.contains(k)) p.getLong(k, 0) else null
     }
+
+    fun monthlySent(ctx: Context, month: java.time.YearMonth) = prefs(ctx).getBoolean("m:$month", false)
+    fun markMonthlySent(ctx: Context, month: java.time.YearMonth) =
+        prefs(ctx).edit().putBoolean("m:$month", true).apply()
 
     fun weeklySent(ctx: Context, monday: LocalDate) = prefs(ctx).getBoolean("w:$monday", false)
     fun markWeeklySent(ctx: Context, monday: LocalDate) =
@@ -115,7 +121,7 @@ object Stats {
         val t = today().toString()
         if (lastPrune == t) return
         lastPrune = t
-        val limit = today().minusDays(KEEP_DAYS)
+        val limit = today().minusDays(if (Premium.isUnlocked(ctx)) KEEP_DAYS_PLUS else KEEP_DAYS)
         val p = prefs(ctx)
         val old = p.all.keys.filter { k ->
             val d = k.split(":").getOrNull(1) ?: return@filter false
@@ -129,6 +135,49 @@ object Stats {
 
 /** Cálculos puros de estadísticas (tests en JVM). */
 object StatsMath {
+    /** Totales de un mes a partir de las claves guardadas: bloqueos y ms por categoría. */
+    data class Month(val month: java.time.YearMonth, val blocks: Int, val ms: Map<Category, Long>, val pauseDays: Int)
+
+    fun month(all: Map<String, *>, month: java.time.YearMonth): Month {
+        val pfx = month.toString() // "2026-12"
+        var blocks = 0
+        var pauses = 0
+        val ms = HashMap<Category, Long>()
+        all.forEach { (k, v) ->
+            val parts = k.split(":")
+            val date = parts.getOrNull(1) ?: return@forEach
+            if (!date.startsWith(pfx)) return@forEach
+            when (parts[0]) {
+                "b" -> blocks += (v as? Int ?: 0)
+                "p" -> if (v == true) pauses++
+                "t" -> Category.entries.firstOrNull { it.name == parts.getOrNull(2) }?.let { c ->
+                    ms[c] = (ms[c] ?: 0L) + (v as? Long ?: 0L)
+                }
+            }
+        }
+        return Month(month, blocks, ms, pauses)
+    }
+
+    /** CSV de un día por fila: fecha, bloqueos y minutos por app, y si hubo pausa. */
+    fun csv(all: Map<String, *>): String {
+        val days = all.keys.mapNotNull { k ->
+            val p = k.split(":")
+            if (p[0] in setOf("b", "t", "p") && p.size >= 2) p[1] else null
+        }.filter { runCatching { LocalDate.parse(it) }.isSuccess }.toSortedSet()
+        val cats = Category.entries
+        val sb = StringBuilder("date")
+        cats.forEach { sb.append(",blocks_").append(it.name.lowercase()) }
+        UsageTime.TRACKED.keys.forEach { sb.append(",minutes_").append(it.name.lowercase()) }
+        sb.append(",pause\n")
+        for (d in days) {
+            sb.append(d)
+            cats.forEach { sb.append(',').append(all["b:$d:${it.name}"] as? Int ?: 0) }
+            UsageTime.TRACKED.keys.forEach { sb.append(',').append(((all["t:$d:${it.name}"] as? Long) ?: 0L) / 60_000L) }
+            sb.append(',').append(if (all["p:$d"] == true) 1 else 0).append('\n')
+        }
+        return sb.toString()
+    }
+
     /** Días seguidos sin pedir pausa, contando hoy, desde que se instaló. */
     fun streak(today: LocalDate, pauseDays: Set<LocalDate>, since: LocalDate): Int {
         var n = 0

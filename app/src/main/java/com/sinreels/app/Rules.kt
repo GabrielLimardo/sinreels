@@ -98,6 +98,12 @@ data class Config(
     val dailyLimitMin: Int = 0,
     /** Para otra pausa durante la espera: 0 = frase fija; N = texto al azar de N palabras. */
     val phraseWords: Int = 0,
+    /** Plus: tu propia frase (sustituye a la fija; mínimo [Phrase.MIN_CUSTOM] letras). */
+    val customPhrase: String = "",
+    /** Plus: webs propias que se bloquean en el navegador (dominios, p. ej. "reddit.com"). */
+    val customSites: Set<String> = emptySet(),
+    /** Plus: perfiles con horario propio que endurecen el bloqueo en su franja. */
+    val profiles: List<Profile> = emptyList(),
 ) {
     val pauseOptions: List<Int> get() = PAUSE_PRESETS[maxPause] ?: PAUSE_PRESETS.getValue(15)
 
@@ -131,6 +137,10 @@ data class Config(
                     .takeIf { it in DAILY_LIMIT_CHOICES } ?: d.dailyLimitMin,
                 phraseWords = int("phrase_words", d.phraseWords)
                     .takeIf { it in Phrase.CHOICES } ?: d.phraseWords,
+                customPhrase = (m["custom_phrase"] as? String)?.takeIf { Phrase.validCustom(it) } ?: "",
+                customSites = (m["custom_sites"] as? Collection<*>)
+                    ?.mapNotNull { Sites.normalize(it?.toString()) }?.toSet() ?: emptySet(),
+                profiles = Profile.parseAll(m["profiles"] as? String),
             )
         }
 
@@ -171,6 +181,9 @@ object Rules {
             (old.igBlockExplore && !new.igBlockExplore) ||
             limitRelaxes(old.dailyLimitMin, new.dailyLimitMin) ||
             new.phraseWords < old.phraseWords ||
+            new.customPhrase.trim().length < old.customPhrase.trim().length ||
+            !new.customSites.containsAll(old.customSites) ||
+            !new.profiles.containsAll(old.profiles) ||
             scheduleRelaxes(old.schedule, new.schedule)
 
     /** 0 = sin límite (bloqueo total, lo más estricto). Pasar a límite o subirlo afloja. */
@@ -199,4 +212,88 @@ object Rules {
      */
     fun clockTampered(offsetNow: Long, baseline: Long?): Boolean =
         baseline != null && kotlin.math.abs(offsetNow - baseline) > 5 * 60_000L
+}
+
+/** Webs propias (Plus): normalizar lo que escribe el usuario y comprobar una dirección. */
+object Sites {
+    const val MAX = 30
+    private val DOMAIN = Regex("""^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$""")
+
+    /** "https://www.Reddit.com/r/x" -> "reddit.com"; null si no parece un dominio. */
+    fun normalize(input: String?): String? {
+        var t = input?.trim()?.lowercase() ?: return null
+        t = t.substringAfter("://")
+        t = t.substringBefore('/').substringBefore('?').substringBefore('#').substringBefore(':')
+        t = t.removePrefix("www.").removePrefix("m.").trimEnd('.')
+        return t.takeIf { DOMAIN.matches(it) }
+    }
+
+    /** Dominio de lo que muestra la barra de direcciones (con o sin "https://"). */
+    fun hostOf(url: String?): String? {
+        val t = url?.trim()?.lowercase()?.takeIf { it.isNotEmpty() && ' ' !in it } ?: return null
+        val host = t.substringAfter("://").substringBefore('/').substringBefore('?')
+            .substringBefore('#').substringBefore(':').trimEnd('.')
+        return host.takeIf { '.' in it }
+    }
+
+    fun matches(url: String?, sites: Set<String>): Boolean {
+        if (sites.isEmpty()) return false
+        val host = hostOf(url) ?: return false
+        return sites.any { host == it || host.endsWith(".$it") }
+    }
+}
+
+/**
+ * Perfil (Plus): en su franja horaria SOLO endurece la configuración base. Añade categorías,
+ * puede quitar el límite diario (bloqueo total, sin excepciones de Instagram) y puede
+ * prohibir las pausas. Crear uno es inmediato; quitarlo o cambiarlo cuenta como aflojar.
+ */
+data class Profile(
+    val name: String,
+    val range: TimeRange,
+    val categories: Set<Category> = emptySet(),
+    val noLimit: Boolean = false,
+    val noPauses: Boolean = false,
+) {
+    fun serialize(): String =
+        listOf(clean(name), "${range.days},${range.start},${range.end}",
+            categories.joinToString(",") { it.name }, if (noLimit) "1" else "0", if (noPauses) "1" else "0")
+            .joinToString("|")
+
+    companion object {
+        const val MAX = 8
+
+        fun clean(s: String) = s.replace(Regex("[|\\n\\r]"), " ").trim().take(30)
+
+        fun parse(s: String): Profile? {
+            val p = s.split("|")
+            if (p.size != 5 || p[0].isBlank()) return null
+            val r = p[1].split(",").mapNotNull { it.toIntOrNull() }
+            if (r.size != 3) return null
+            val cats = p[2].split(",").mapNotNull { n -> Category.entries.firstOrNull { it.name == n } }.toSet()
+            return Profile(p[0], TimeRange(r[0], r[1], r[2]), cats, p[3] == "1", p[4] == "1")
+        }
+
+        fun parseAll(s: String?): List<Profile> =
+            s.orEmpty().split("\n").mapNotNull { parse(it) }.take(MAX)
+
+        fun serializeAll(list: List<Profile>) = list.joinToString("\n") { it.serialize() }
+
+        /** Perfiles en marcha en ese momento ([day]: 0 = lunes). */
+        fun activeAt(list: List<Profile>, day: Int, minute: Int) = list.filter { it.range.covers(day, minute) }
+
+        /** La configuración que manda ahora: la base endurecida por los perfiles activos. */
+        fun effective(base: Config, active: List<Profile>): Config {
+            if (active.isEmpty()) return base
+            val total = active.any { it.noLimit }
+            return base.copy(
+                categories = base.categories + active.flatMap { it.categories },
+                dailyLimitMin = if (total) 0 else base.dailyLimitMin,
+                igAllowDirect = base.igAllowDirect && !total,
+                igAllowFollowedHome = base.igAllowFollowedHome && !total,
+            )
+        }
+
+        fun pausesBlocked(active: List<Profile>) = active.any { it.noPauses }
+    }
 }

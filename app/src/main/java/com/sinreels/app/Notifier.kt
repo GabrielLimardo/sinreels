@@ -89,7 +89,7 @@ object Notifier {
     private const val ID_WEEKLY = 3
 
     /** false si no hay permiso de avisos (se reintentará). */
-    fun weeklySummary(ctx: Context, title: String, text: String): Boolean {
+    fun weeklySummary(ctx: Context, title: String, text: String, id: Int = ID_WEEKLY): Boolean {
         if (ctx.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) !=
             PackageManager.PERMISSION_GRANTED
         ) return false
@@ -100,7 +100,7 @@ object Notifier {
         val open = PendingIntent.getActivity(
             ctx, 3, Intent(ctx, StatsActivity::class.java), PendingIntent.FLAG_IMMUTABLE
         )
-        nm.notify(ID_WEEKLY, Notification.Builder(ctx, CHANNEL_WEEKLY)
+        nm.notify(id, Notification.Builder(ctx, CHANNEL_WEEKLY)
             .setSmallIcon(R.drawable.ic_shield)
             .setContentTitle(title)
             .setContentText(text.lineSequence().first())

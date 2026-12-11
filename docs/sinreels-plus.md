@@ -4,20 +4,20 @@ SinReels es y seguirá siendo gratis: todo lo que tiene hoy (bloqueos, pausas, h
 excepciones de Instagram, estadísticas, resumen semanal, widget, copia de seguridad, 6 idiomas) **no
 pasará nunca a ser de pago**.
 
-**SinReels Plus** son funciones **extra y opcionales** que irán llegando en próximas versiones.
+**SinReels Plus** son funciones **extra y opcionales**. Se configuran en **Ajustes** y **Estadísticas**.
 
-## Qué incluirá Plus
+## Qué incluye Plus
 
 | Función | Para qué sirve |
 |---|---|
-| **Perfiles con horario propio** | Trabajo, estudio, noche o fin de semana, cada uno con sus bloqueos. Cambian solos según la hora. Endurecer es inmediato; aflojar sigue exigiendo una pausa. |
-| **Tus propias webs y apps** | Añadir dominios o apps que quieras bloquear, además de Reels, Shorts y TikTok. |
-| **Estadísticas de meses** | Historial largo, comparación entre meses y exportación a CSV. |
+| **Perfiles con horario propio** | Trabajo, estudio, noche o fin de semana. En su franja solo endurecen: añaden apps, quitan el límite diario (bloqueo total) o prohíben las pausas. Crear uno es inmediato; quitarlo exige una pausa. |
+| **Tus propias webs** | Añadir dominios (por ejemplo reddit.com) que se bloquean en el navegador, con subdominios incluidos. Quitar uno cuenta como aflojar. |
+| **Estadísticas de meses** | Hasta 400 días de historial, resumen de los últimos 6 meses y exportación a CSV. |
 | **Resumen mensual** | Una notificación al mes con tu evolución. |
-| **Copia de seguridad automática** | Se guarda sola, cada cierto tiempo, en la carpeta que elijas. |
-| **Tu propia frase para las pausas** | Escribe tu motivo o tu mantra en lugar de la frase fija. |
-| **Sesión de enfoque** | Todo bloqueado durante un rato, sin pausas. |
-| **Temas y widgets extra** | Más formas de ver tu estado en la pantalla de inicio. |
+| **Copia de seguridad automática** | Una vez al día, en la carpeta que elijas (siempre el mismo archivo). |
+| **Tu propia frase para las pausas** | Escribe tu motivo o tu mantra en lugar de la frase fija (mínimo 16 letras). |
+| **Sesión de enfoque** | Todo bloqueado de 15 min a 3 h, sin pausas ni límite diario. No se puede cortar antes. Botón en la pantalla principal. |
+| **Temas y widgets extra** | Próximamente. |
 
 ## Cuánto cuesta
 

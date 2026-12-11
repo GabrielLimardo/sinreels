@@ -51,6 +51,7 @@ class MainActivity : Activity() {
                 requestPause(BlockSettings.config(this).pauseOptions[i])
             }
         }
+        findViewById<Button>(R.id.btnFocus).setOnClickListener { askFocus() }
         findViewById<Button>(R.id.btnSettings).setOnClickListener {
             startActivity(Intent(this, SettingsActivity::class.java))
         }
@@ -131,6 +132,9 @@ class MainActivity : Activity() {
     /** La primera pausa es inmediata; durante la espera hay que escribir la frase. */
     private fun requestPause(minutes: Int) {
         when {
+            Focus.active(this) -> Toast.makeText(this, R.string.focus_no_pause, Toast.LENGTH_SHORT).show()
+            BlockSettings.pausesBlocked(this) ->
+                Toast.makeText(this, R.string.profile_no_pause, Toast.LENGTH_SHORT).show()
             !pause.canRequestPause() -> refresh()
             pause.needsPhrase() -> askPhrase(minutes)
             else -> beginPause(minutes, phraseConfirmed = false)
@@ -138,8 +142,10 @@ class MainActivity : Activity() {
     }
 
     private fun askPhrase(minutes: Int) {
-        val words = BlockSettings.config(this).phraseWords
-        val target = Phrase.target(words, lang = resources.configuration.locales[0].language)
+        val cfgP = BlockSettings.config(this)
+        val words = cfgP.phraseWords
+        val custom = if (Premium.isUnlocked(this)) cfgP.customPhrase else null
+        val target = Phrase.targetFor(words, custom, lang = resources.configuration.locales[0].language)
         val input = EditText(this).apply {
             hint = if (words == 0) target else getString(R.string.phrase_hint)
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS or
@@ -164,6 +170,28 @@ class MainActivity : Activity() {
                 }
             }
             .setNegativeButton(R.string.phrase_cancel, null)
+            .show()
+    }
+
+    /** Plus: sesión de enfoque. Endurece, así que se puede empezar siempre (salvo en pausa). */
+    private fun askFocus() {
+        if (!Premium.isUnlocked(this)) {
+            Toast.makeText(this, R.string.plus_needed, Toast.LENGTH_SHORT).show(); return
+        }
+        if (pause.status().state == PauseManager.State.PAUSED) {
+            Toast.makeText(this, R.string.focus_not_in_pause, Toast.LENGTH_SHORT).show(); return
+        }
+        val opts = FocusRules.CHOICES
+        AlertDialog.Builder(this)
+            .setTitle(R.string.focus_title)
+            .setItems(opts.map { Config.cooldownLabel(it) }.toTypedArray()) { _, i ->
+                AlertDialog.Builder(this)
+                    .setTitle(R.string.focus_title)
+                    .setMessage(getString(R.string.focus_confirm, Config.cooldownLabel(opts[i])))
+                    .setPositiveButton(R.string.focus_start) { _, _ -> Focus.start(this, opts[i]); refresh() }
+                    .setNegativeButton(R.string.phrase_cancel, null)
+                    .show()
+            }
             .show()
     }
 
@@ -213,6 +241,11 @@ class MainActivity : Activity() {
                 text(R.id.tvStatusDetail, getString(if (disconnected)
                     R.string.status_detail_disconnected else R.string.status_detail_enable))
             }
+            Focus.active(this) -> {
+                status.text = getString(R.string.focus_status, PauseManager.format(Focus.remainingMs(this)))
+                status.setTextColor(getColor(R.color.ok))
+                text(R.id.tvStatusDetail, getString(R.string.focus_status_detail))
+            }
             st.state == PauseManager.State.PAUSED -> {
                 status.text = getString(R.string.status_paused, PauseManager.format(st.remainingMs))
                 status.setTextColor(getColor(R.color.accent))
@@ -236,7 +269,9 @@ class MainActivity : Activity() {
             }
         }
 
-        show(R.id.pauseButtons, st.state != PauseManager.State.PAUSED)
+        val focusOn = Focus.active(this)
+        show(R.id.pauseButtons, st.state != PauseManager.State.PAUSED && !focusOn)
+        show(R.id.btnFocus, accOn && st.state != PauseManager.State.PAUSED && !focusOn)
         val cfg = BlockSettings.config(this)
         val cooldown = Config.cooldownLabel(cfg.cooldownMin)
         PAUSE_BUTTONS.forEachIndexed { i, id -> text(id, "${cfg.pauseOptions[i]} min") }

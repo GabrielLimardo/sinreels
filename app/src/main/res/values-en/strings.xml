@@ -205,9 +205,64 @@
         <item quantity="one">You already used Plus for free: %d day left.</item>
         <item quantity="other">You already used Plus for free: %d days left.</item>
     </plurals>
-    <string name="plus_coming_title">What Plus will include</string>
-    <string name="plus_coming_list">• Profiles with their own schedule (work, study, night)\n• Block your own websites and apps\n• Months of statistics and CSV export\n• Monthly summary\n• Automatic backup\n• Your own phrase for pauses\n• Focus session: everything blocked for a while, no pauses\n• Extra themes and widgets</string>
-    <string name="plus_coming_note">Coming in future versions. While Plus is free, you get them at no cost. What you already use (blocking, pauses, schedule, daily limit, statistics, widget…) stays free forever.</string>
+    <string name="plus_coming_title">What Plus includes</string>
+    <string name="plus_coming_list">• Profiles with their own schedule (work, study, night)\n• Block your own websites\n• Months of statistics and CSV export\n• Monthly summary\n• Daily automatic backup\n• Your own phrase for pauses\n• Focus session: everything blocked for a while, no pauses\n• Coming soon: extra themes and widgets</string>
+    <string name="plus_coming_note">While Plus is free, you get everything at no cost. What you already used (blocking, pauses, schedule, daily limit, statistics, widget…) stays free forever.</string>
     <string name="plus_intro_title">New: SinReels Plus</string>
-    <string name="plus_intro_text">Optional extra features are coming soon in SinReels Plus. For now they are free for everyone and, if it ever becomes paid, existing users will get 30 days of grace.</string>
+    <string name="plus_intro_text">SinReels Plus has optional extra features (Settings and Statistics). For now they are free for everyone and, if it ever becomes paid, existing users will get 30 days of grace.</string>
+
+    <!-- Plus: enfoque, frase propia y webs propias -->
+    <string name="hit_custom_site">A website from your list</string>
+    <string name="focus_btn">Focus session</string>
+    <string name="focus_no_pause">Focus session running: no pauses until it ends.</string>
+    <string name="focus_not_in_pause">End the pause before starting a focus session.</string>
+    <string name="focus_title">Focus session</string>
+    <string name="focus_confirm">For %1$s everything will be blocked (including what you turned off), with no pauses, no daily limit and no exceptions. It can\'t be stopped early.</string>
+    <string name="focus_start">Start</string>
+    <string name="focus_status">Focus: %1$s</string>
+    <string name="focus_status_detail">Everything blocked, no pauses.</string>
+    <string name="plus_needed">Available with SinReels Plus.</string>
+    <string name="plus_features_title">Plus features</string>
+    <string name="custom_phrase_title">Your phrase for pauses</string>
+    <string name="custom_phrase_none">You use the fixed phrase.</string>
+    <string name="custom_phrase_only_fixed">Only asked with the \"fixed phrase\" difficulty.</string>
+    <string name="custom_phrase_edit">Write my phrase</string>
+    <string name="custom_phrase_remove">Back to the fixed phrase</string>
+    <string name="custom_phrase_hint">At least %1$d letters</string>
+    <string name="custom_phrase_help">What you will have to type to ask for another pause during the wait. At least %1$d letters. Changing it to a shorter one counts as loosening.</string>
+    <string name="custom_phrase_short">The phrase must have at least %1$d letters.</string>
+    <string name="sites_title">Your websites</string>
+    <string name="sites_detail">Blocked in the browser (with its switch), subdomains included. Removing one counts as loosening.</string>
+    <string name="sites_add">Add website</string>
+    <string name="sites_invalid">That doesn\'t look like a website (for example: reddit.com).</string>
+    <string name="ok_save">Save</string>
+
+    <!-- Plus: resumen mensual, copia automática, meses, perfiles -->
+    <string name="cmpm_no_data">No data from the previous month to compare.</string>
+    <string name="cmpm_less">📉 %1$d %% less than the previous month (%2$s). You\'re improving!</string>
+    <string name="cmpm_more">📈 %1$d %% more than the previous month (%2$s).</string>
+    <string name="cmpm_same">➡️ About the same as the previous month (%1$s).</string>
+    <string name="monthly_title">Your month on Instagram: %1$s</string>
+    <string name="monthly_blocks">Distractions avoided: %1$d</string>
+    <string name="autobackup_title">Daily automatic backup</string>
+    <string name="autobackup_off">Off.</string>
+    <string name="autobackup_on">Every day in “%1$s”. Last: %2$s</string>
+    <string name="autobackup_choose">Choose folder</string>
+    <string name="autobackup_change">Change folder</string>
+    <string name="autobackup_disable">Turn off</string>
+    <string name="stats_months">Last months</string>
+    <string name="stats_month_line">Instagram: %1$s · %2$d blocks · %3$d days with a pause</string>
+    <string name="stats_export_csv">Export to CSV</string>
+    <string name="profiles_title">Profiles</string>
+    <string name="profiles_detail">During their hours they only make blocking stricter: they add apps, remove the daily limit or forbid pauses. Removing a profile counts as loosening.</string>
+    <string name="profile_now">now</string>
+    <string name="profile_opt_total">total block</string>
+    <string name="profile_opt_no_pauses">no pauses</string>
+    <string name="profile_add">Add profile</string>
+    <string name="profile_name_hint">Name (for example: Work)</string>
+    <string name="profile_default_name">Profile</string>
+    <string name="profile_what">What to block in this profile?</string>
+    <string name="profile_opt_total_long">Total block (no daily limit or exceptions)</string>
+    <string name="profile_opt_no_pauses_long">No pauses</string>
+    <string name="profile_no_pause">A no-pause profile is running.</string>
 </resources>

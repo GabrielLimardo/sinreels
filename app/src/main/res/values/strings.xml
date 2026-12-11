@@ -209,9 +209,64 @@
         <item quantity="many">Ya usabas Plus gratis: te quedan %d días.</item>
         <item quantity="other">Ya usabas Plus gratis: te quedan %d días.</item>
     </plurals>
-    <string name="plus_coming_title">Qué incluirá Plus</string>
-    <string name="plus_coming_list">• Perfiles con su propio horario (trabajo, estudio, noche)\n• Bloquear tus propias webs y apps\n• Estadísticas de meses y exportar a CSV\n• Resumen mensual\n• Copia de seguridad automática\n• Tu propia frase para las pausas\n• Sesión de enfoque: todo bloqueado un rato, sin pausas\n• Temas y widgets extra</string>
-    <string name="plus_coming_note">Llegarán en próximas versiones. Mientras Plus sea gratis, las tendrás sin pagar. Lo que ya usas (bloqueos, pausas, horario, límite diario, estadísticas, widget…) sigue gratis para siempre.</string>
+    <string name="plus_coming_title">Qué incluye Plus</string>
+    <string name="plus_coming_list">• Perfiles con su propio horario (trabajo, estudio, noche)\n• Bloquear tus propias webs\n• Estadísticas de meses y exportar a CSV\n• Resumen mensual\n• Copia de seguridad automática diaria\n• Tu propia frase para las pausas\n• Sesión de enfoque: todo bloqueado un rato, sin pausas\n• Próximamente: temas y widgets extra</string>
+    <string name="plus_coming_note">Mientras Plus sea gratis, lo tienes todo sin pagar. Lo que ya usabas (bloqueos, pausas, horario, límite diario, estadísticas, widget…) sigue gratis para siempre.</string>
     <string name="plus_intro_title">Novedad: SinReels Plus</string>
-    <string name="plus_intro_text">Pronto habrá funciones extra opcionales en SinReels Plus. Por ahora son gratis para todos y, si algún día pasa a ser de pago, quien ya lo usaba tendrá 30 días de margen.</string>
+    <string name="plus_intro_text">Hay funciones extra opcionales en SinReels Plus (Ajustes y Estadísticas). Por ahora son gratis para todos y, si algún día pasa a ser de pago, quien ya lo usaba tendrá 30 días de margen.</string>
+
+    <!-- Plus: enfoque, frase propia y webs propias -->
+    <string name="hit_custom_site">Una web de tu lista</string>
+    <string name="focus_btn">Sesión de enfoque</string>
+    <string name="focus_no_pause">Sesión de enfoque en marcha: sin pausas hasta que termine.</string>
+    <string name="focus_not_in_pause">Termina la pausa antes de empezar una sesión de enfoque.</string>
+    <string name="focus_title">Sesión de enfoque</string>
+    <string name="focus_confirm">Durante %1$s se bloqueará todo (también lo que tengas desactivado), sin pausas, sin límite diario y sin excepciones. No se puede cortar antes.</string>
+    <string name="focus_start">Empezar</string>
+    <string name="focus_status">Enfoque: %1$s</string>
+    <string name="focus_status_detail">Todo bloqueado, sin pausas.</string>
+    <string name="plus_needed">Disponible con SinReels Plus.</string>
+    <string name="plus_features_title">Funciones Plus</string>
+    <string name="custom_phrase_title">Tu frase para las pausas</string>
+    <string name="custom_phrase_none">Usas la frase fija.</string>
+    <string name="custom_phrase_only_fixed">Se pide solo con la dificultad \"frase fija\".</string>
+    <string name="custom_phrase_edit">Escribir mi frase</string>
+    <string name="custom_phrase_remove">Volver a la frase fija</string>
+    <string name="custom_phrase_hint">Al menos %1$d letras</string>
+    <string name="custom_phrase_help">Lo que tendrás que escribir para pedir otra pausa durante la espera. Al menos %1$d letras. Cambiarla por una más corta cuenta como aflojar.</string>
+    <string name="custom_phrase_short">La frase debe tener al menos %1$d letras.</string>
+    <string name="sites_title">Tus webs</string>
+    <string name="sites_detail">Se bloquean en el navegador (con su interruptor), con subdominios incluidos. Quitar una web cuenta como aflojar.</string>
+    <string name="sites_add">Añadir web</string>
+    <string name="sites_invalid">Eso no parece una web (por ejemplo: reddit.com).</string>
+    <string name="ok_save">Guardar</string>
+
+    <!-- Plus: resumen mensual, copia automática, meses, perfiles -->
+    <string name="cmpm_no_data">Sin datos del mes anterior para comparar.</string>
+    <string name="cmpm_less">📉 %1$d %% menos que el mes anterior (%2$s). ¡Vas mejorando!</string>
+    <string name="cmpm_more">📈 %1$d %% más que el mes anterior (%2$s).</string>
+    <string name="cmpm_same">➡️ Casi igual que el mes anterior (%1$s).</string>
+    <string name="monthly_title">Tu mes en Instagram: %1$s</string>
+    <string name="monthly_blocks">Distracciones evitadas: %1$d</string>
+    <string name="autobackup_title">Copia automática diaria</string>
+    <string name="autobackup_off">Desactivada.</string>
+    <string name="autobackup_on">Cada día en «%1$s». Última: %2$s</string>
+    <string name="autobackup_choose">Elegir carpeta</string>
+    <string name="autobackup_change">Cambiar carpeta</string>
+    <string name="autobackup_disable">Desactivar</string>
+    <string name="stats_months">Últimos meses</string>
+    <string name="stats_month_line">Instagram: %1$s · %2$d bloqueos · %3$d días con pausa</string>
+    <string name="stats_export_csv">Exportar a CSV</string>
+    <string name="profiles_title">Perfiles</string>
+    <string name="profiles_detail">En su horario solo endurecen el bloqueo: añaden apps, quitan el límite diario o prohíben las pausas. Quitar un perfil cuenta como aflojar.</string>
+    <string name="profile_now">ahora</string>
+    <string name="profile_opt_total">bloqueo total</string>
+    <string name="profile_opt_no_pauses">sin pausas</string>
+    <string name="profile_add">Añadir perfil</string>
+    <string name="profile_name_hint">Nombre (por ejemplo: Trabajo)</string>
+    <string name="profile_default_name">Perfil</string>
+    <string name="profile_what">¿Qué bloquear en este perfil?</string>
+    <string name="profile_opt_total_long">Bloqueo total (sin límite diario ni excepciones)</string>
+    <string name="profile_opt_no_pauses_long">Sin pausas</string>
+    <string name="profile_no_pause">Un perfil sin pausas está en marcha.</string>
 </resources>

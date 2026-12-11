@@ -130,6 +130,16 @@ object Phrase {
     fun target(words: Int, rnd: Random = Random.Default, lang: String = "es"): String =
         if (words <= 0) fixed(lang) else random(words, rnd, lang)
 
+    /** Plus: largo mínimo de la frase propia (como la fija en español: no puede ser más fácil). */
+    const val MIN_CUSTOM = 16
+    const val MAX_CUSTOM = 300
+
+    fun validCustom(s: String?): Boolean = s != null && s.trim().length in MIN_CUSTOM..MAX_CUSTOM
+
+    /** Con frase fija (0 palabras) y una frase propia válida, se pide la propia. */
+    fun targetFor(words: Int, custom: String?, rnd: Random = Random.Default, lang: String = "es"): String =
+        if (words <= 0 && validCustom(custom)) custom!!.trim() else target(words, rnd, lang)
+
     /** Da igual mayúsculas, espacios de más o un punto final. */
     fun matches(expected: String, typed: String): Boolean = normalize(expected) == normalize(typed)
 

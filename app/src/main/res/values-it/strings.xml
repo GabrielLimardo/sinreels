@@ -208,9 +208,64 @@
         <item quantity="many">Usavi già Plus gratis: ti restano %d giorni.</item>
         <item quantity="other">Usavi già Plus gratis: ti restano %d giorni.</item>
     </plurals>
-    <string name="plus_coming_title">Cosa includerà Plus</string>
-    <string name="plus_coming_list">• Profili con il proprio orario (lavoro, studio, notte)\n• Bloccare i tuoi siti e le tue app\n• Statistiche di mesi ed esportazione CSV\n• Riepilogo mensile\n• Backup automatico\n• La tua frase per le pause\n• Sessione di concentrazione: tutto bloccato per un po\', senza pause\n• Temi e widget extra</string>
-    <string name="plus_coming_note">Arriveranno nelle prossime versioni. Finché Plus è gratis, le avrai senza pagare. Quello che usi già (blocchi, pause, orario, limite giornaliero, statistiche, widget…) resta gratis per sempre.</string>
+    <string name="plus_coming_title">Cosa include Plus</string>
+    <string name="plus_coming_list">• Profili con il proprio orario (lavoro, studio, notte)\n• Bloccare i tuoi siti\n• Statistiche di mesi ed esportazione CSV\n• Riepilogo mensile\n• Backup automatico giornaliero\n• La tua frase per le pause\n• Sessione di concentrazione: tutto bloccato per un po\', senza pause\n• In arrivo: temi e widget extra</string>
+    <string name="plus_coming_note">Finché Plus è gratis, hai tutto senza pagare. Quello che usavi già (blocchi, pause, orario, limite giornaliero, statistiche, widget…) resta gratis per sempre.</string>
     <string name="plus_intro_title">Novità: SinReels Plus</string>
-    <string name="plus_intro_text">Presto arriveranno funzioni extra facoltative in SinReels Plus. Per ora sono gratis per tutti e, se un giorno diventerà a pagamento, chi lo usava già avrà 30 giorni di tempo.</string>
+    <string name="plus_intro_text">SinReels Plus ha funzioni extra facoltative (Impostazioni e Statistiche). Per ora sono gratis per tutti e, se un giorno diventerà a pagamento, chi lo usava già avrà 30 giorni di tempo.</string>
+
+    <!-- Plus: enfoque, frase propia y webs propias -->
+    <string name="hit_custom_site">Un sito della tua lista</string>
+    <string name="focus_btn">Sessione di concentrazione</string>
+    <string name="focus_no_pause">Sessione di concentrazione in corso: niente pause finché non finisce.</string>
+    <string name="focus_not_in_pause">Termina la pausa prima di iniziare una sessione di concentrazione.</string>
+    <string name="focus_title">Sessione di concentrazione</string>
+    <string name="focus_confirm">Per %1$s verrà bloccato tutto (anche ciò che hai disattivato), senza pause, senza limite giornaliero e senza eccezioni. Non si può interrompere prima.</string>
+    <string name="focus_start">Inizia</string>
+    <string name="focus_status">Concentrazione: %1$s</string>
+    <string name="focus_status_detail">Tutto bloccato, senza pause.</string>
+    <string name="plus_needed">Disponibile con SinReels Plus.</string>
+    <string name="plus_features_title">Funzioni Plus</string>
+    <string name="custom_phrase_title">La tua frase per le pause</string>
+    <string name="custom_phrase_none">Usi la frase fissa.</string>
+    <string name="custom_phrase_only_fixed">Viene chiesta solo con la difficoltà \"frase fissa\".</string>
+    <string name="custom_phrase_edit">Scrivi la mia frase</string>
+    <string name="custom_phrase_remove">Torna alla frase fissa</string>
+    <string name="custom_phrase_hint">Almeno %1$d caratteri</string>
+    <string name="custom_phrase_help">Ciò che dovrai scrivere per chiedere un\'altra pausa durante l\'attesa. Almeno %1$d caratteri. Cambiarla con una più corta conta come allentare.</string>
+    <string name="custom_phrase_short">La frase deve avere almeno %1$d caratteri.</string>
+    <string name="sites_title">I tuoi siti</string>
+    <string name="sites_detail">Vengono bloccati nel browser (con il suo interruttore), sottodomini inclusi. Toglierne uno conta come allentare.</string>
+    <string name="sites_add">Aggiungi sito</string>
+    <string name="sites_invalid">Non sembra un sito (per esempio: reddit.com).</string>
+    <string name="ok_save">Salva</string>
+
+    <!-- Plus: resumen mensual, copia automática, meses, perfiles -->
+    <string name="cmpm_no_data">Nessun dato del mese precedente da confrontare.</string>
+    <string name="cmpm_less">📉 %1$d %% in meno rispetto al mese precedente (%2$s). Stai migliorando!</string>
+    <string name="cmpm_more">📈 %1$d %% in più rispetto al mese precedente (%2$s).</string>
+    <string name="cmpm_same">➡️ Più o meno come il mese precedente (%1$s).</string>
+    <string name="monthly_title">Il tuo mese su Instagram: %1$s</string>
+    <string name="monthly_blocks">Distrazioni evitate: %1$d</string>
+    <string name="autobackup_title">Backup automatico giornaliero</string>
+    <string name="autobackup_off">Disattivato.</string>
+    <string name="autobackup_on">Ogni giorno in «%1$s». Ultimo: %2$s</string>
+    <string name="autobackup_choose">Scegli cartella</string>
+    <string name="autobackup_change">Cambia cartella</string>
+    <string name="autobackup_disable">Disattiva</string>
+    <string name="stats_months">Ultimi mesi</string>
+    <string name="stats_month_line">Instagram: %1$s · %2$d blocchi · %3$d giorni con pausa</string>
+    <string name="stats_export_csv">Esporta in CSV</string>
+    <string name="profiles_title">Profili</string>
+    <string name="profiles_detail">Nel loro orario rendono il blocco solo più severo: aggiungono app, tolgono il limite giornaliero o vietano le pause. Togliere un profilo conta come allentare.</string>
+    <string name="profile_now">ora</string>
+    <string name="profile_opt_total">blocco totale</string>
+    <string name="profile_opt_no_pauses">senza pause</string>
+    <string name="profile_add">Aggiungi profilo</string>
+    <string name="profile_name_hint">Nome (per esempio: Lavoro)</string>
+    <string name="profile_default_name">Profilo</string>
+    <string name="profile_what">Cosa bloccare in questo profilo?</string>
+    <string name="profile_opt_total_long">Blocco totale (senza limite giornaliero né eccezioni)</string>
+    <string name="profile_opt_no_pauses_long">Senza pause</string>
+    <string name="profile_no_pause">È attivo un profilo senza pause.</string>
 </resources>

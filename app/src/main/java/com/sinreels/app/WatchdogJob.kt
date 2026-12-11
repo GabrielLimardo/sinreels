@@ -24,6 +24,8 @@ class WatchdogJob : JobService() {
         // Tiempo de uso, resumen semanal y widget (rápido; todo local).
         runCatching { UsageTime.snapshot(this) }
         runCatching { WeeklySummary.maybeSend(this) }
+        runCatching { MonthlySummary.maybeSend(this) }
+        runCatching { AutoBackup.maybeRun(this) }
         StatusWidget.refresh(this)
         return false
     }

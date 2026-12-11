@@ -205,9 +205,64 @@
         <item quantity="one">Du hast Plus bereits kostenlos genutzt: noch %d Tag.</item>
         <item quantity="other">Du hast Plus bereits kostenlos genutzt: noch %d Tage.</item>
     </plurals>
-    <string name="plus_coming_title">Was Plus enthalten wird</string>
-    <string name="plus_coming_list">• Profile mit eigenem Zeitplan (Arbeit, Lernen, Nacht)\n• Eigene Websites und Apps sperren\n• Statistiken über Monate und CSV-Export\n• Monatliche Zusammenfassung\n• Automatische Sicherung\n• Dein eigener Satz für Pausen\n• Fokus-Sitzung: alles eine Weile gesperrt, ohne Pausen\n• Zusätzliche Designs und Widgets</string>
-    <string name="plus_coming_note">Kommt in künftigen Versionen. Solange Plus kostenlos ist, bekommst du alles ohne zu zahlen. Was du schon nutzt (Sperren, Pausen, Zeitplan, Tageslimit, Statistiken, Widget…) bleibt für immer kostenlos.</string>
+    <string name="plus_coming_title">Was Plus enthält</string>
+    <string name="plus_coming_list">• Profile mit eigenem Zeitplan (Arbeit, Lernen, Nacht)\n• Eigene Websites sperren\n• Statistiken über Monate und CSV-Export\n• Monatliche Zusammenfassung\n• Tägliche automatische Sicherung\n• Dein eigener Satz für Pausen\n• Fokus-Sitzung: alles eine Weile gesperrt, ohne Pausen\n• Demnächst: zusätzliche Designs und Widgets</string>
+    <string name="plus_coming_note">Solange Plus kostenlos ist, bekommst du alles ohne zu zahlen. Was du schon genutzt hast (Sperren, Pausen, Zeitplan, Tageslimit, Statistiken, Widget…) bleibt für immer kostenlos.</string>
     <string name="plus_intro_title">Neu: SinReels Plus</string>
-    <string name="plus_intro_text">Bald gibt es optionale Zusatzfunktionen in SinReels Plus. Vorerst sind sie für alle kostenlos, und falls es einmal kostenpflichtig wird, haben bisherige Nutzer 30 Tage Kulanz.</string>
+    <string name="plus_intro_text">SinReels Plus bietet optionale Zusatzfunktionen (Einstellungen und Statistiken). Vorerst sind sie für alle kostenlos, und falls es einmal kostenpflichtig wird, haben bisherige Nutzer 30 Tage Kulanz.</string>
+
+    <!-- Plus: enfoque, frase propia y webs propias -->
+    <string name="hit_custom_site">Eine Website aus deiner Liste</string>
+    <string name="focus_btn">Fokus-Sitzung</string>
+    <string name="focus_no_pause">Fokus-Sitzung läuft: keine Pausen bis zum Ende.</string>
+    <string name="focus_not_in_pause">Beende die Pause, bevor du eine Fokus-Sitzung startest.</string>
+    <string name="focus_title">Fokus-Sitzung</string>
+    <string name="focus_confirm">%1$s lang wird alles gesperrt (auch was du ausgeschaltet hast), ohne Pausen, ohne Tageslimit und ohne Ausnahmen. Sie kann nicht vorzeitig beendet werden.</string>
+    <string name="focus_start">Starten</string>
+    <string name="focus_status">Fokus: %1$s</string>
+    <string name="focus_status_detail">Alles gesperrt, keine Pausen.</string>
+    <string name="plus_needed">Mit SinReels Plus verfügbar.</string>
+    <string name="plus_features_title">Plus-Funktionen</string>
+    <string name="custom_phrase_title">Dein Satz für Pausen</string>
+    <string name="custom_phrase_none">Du nutzt den festen Satz.</string>
+    <string name="custom_phrase_only_fixed">Wird nur bei der Schwierigkeit „fester Satz“ verlangt.</string>
+    <string name="custom_phrase_edit">Meinen Satz schreiben</string>
+    <string name="custom_phrase_remove">Zurück zum festen Satz</string>
+    <string name="custom_phrase_hint">Mindestens %1$d Zeichen</string>
+    <string name="custom_phrase_help">Das musst du tippen, um während der Wartezeit eine weitere Pause zu bekommen. Mindestens %1$d Zeichen. Ein kürzerer Satz gilt als Lockern.</string>
+    <string name="custom_phrase_short">Der Satz muss mindestens %1$d Zeichen haben.</string>
+    <string name="sites_title">Deine Websites</string>
+    <string name="sites_detail">Werden im Browser gesperrt (mit dessen Schalter), Subdomains inklusive. Eine zu entfernen gilt als Lockern.</string>
+    <string name="sites_add">Website hinzufügen</string>
+    <string name="sites_invalid">Das sieht nicht wie eine Website aus (z. B. reddit.com).</string>
+    <string name="ok_save">Speichern</string>
+
+    <!-- Plus: resumen mensual, copia automática, meses, perfiles -->
+    <string name="cmpm_no_data">Keine Daten vom Vormonat zum Vergleichen.</string>
+    <string name="cmpm_less">📉 %1$d %% weniger als im Vormonat (%2$s). Du wirst besser!</string>
+    <string name="cmpm_more">📈 %1$d %% mehr als im Vormonat (%2$s).</string>
+    <string name="cmpm_same">➡️ Etwa gleich wie im Vormonat (%1$s).</string>
+    <string name="monthly_title">Dein Monat auf Instagram: %1$s</string>
+    <string name="monthly_blocks">Vermiedene Ablenkungen: %1$d</string>
+    <string name="autobackup_title">Tägliche automatische Sicherung</string>
+    <string name="autobackup_off">Aus.</string>
+    <string name="autobackup_on">Jeden Tag in „%1$s“. Zuletzt: %2$s</string>
+    <string name="autobackup_choose">Ordner wählen</string>
+    <string name="autobackup_change">Ordner ändern</string>
+    <string name="autobackup_disable">Ausschalten</string>
+    <string name="stats_months">Letzte Monate</string>
+    <string name="stats_month_line">Instagram: %1$s · %2$d Sperren · %3$d Tage mit Pause</string>
+    <string name="stats_export_csv">Als CSV exportieren</string>
+    <string name="profiles_title">Profile</string>
+    <string name="profiles_detail">In ihrer Zeit machen sie die Sperre nur strenger: Sie fügen Apps hinzu, entfernen das Tageslimit oder verbieten Pausen. Ein Profil zu entfernen gilt als Lockern.</string>
+    <string name="profile_now">jetzt</string>
+    <string name="profile_opt_total">Komplettsperre</string>
+    <string name="profile_opt_no_pauses">keine Pausen</string>
+    <string name="profile_add">Profil hinzufügen</string>
+    <string name="profile_name_hint">Name (z. B. Arbeit)</string>
+    <string name="profile_default_name">Profil</string>
+    <string name="profile_what">Was soll in diesem Profil gesperrt werden?</string>
+    <string name="profile_opt_total_long">Komplettsperre (ohne Tageslimit und Ausnahmen)</string>
+    <string name="profile_opt_no_pauses_long">Keine Pausen</string>
+    <string name="profile_no_pause">Ein Profil ohne Pausen ist aktiv.</string>
 </resources>

@@ -171,6 +171,8 @@ class SettingsActivity : Activity() {
 
         // SinReels Plus y donaciones
         list.addView(plusCard())
+        list.addView(plusFeaturesCard(c))
+        list.addView(profilesCard(c))
 
         // Copia de seguridad
         list.addView(card(getString(R.string.set_backup)).apply {
@@ -192,6 +194,25 @@ class SettingsActivity : Activity() {
                         .setType("*/*"), REQ_IMPORT)
                 }
             })
+            // Plus: copia automática diaria en una carpeta
+            addView(text(getString(R.string.autobackup_title), 15f, bold = true).apply { setPadding(0, dp(12), 0, 0) })
+            if (!Premium.isUnlocked(this@SettingsActivity)) {
+                addView(text(getString(R.string.plus_needed), 14f, muted = true))
+            } else {
+                val name = AutoBackup.folderName(this@SettingsActivity)
+                addView(text(
+                    if (name == null) getString(R.string.autobackup_off)
+                    else getString(R.string.autobackup_on, name, AutoBackup.lastDay(this@SettingsActivity) ?: "—"),
+                    14f, muted = true))
+                addView(Button(this@SettingsActivity).apply {
+                    text = getString(if (name == null) R.string.autobackup_choose else R.string.autobackup_change)
+                    setOnClickListener { startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT_TREE), REQ_TREE) }
+                })
+                if (name != null) addView(Button(this@SettingsActivity).apply {
+                    text = getString(R.string.autobackup_disable)
+                    setOnClickListener { AutoBackup.setFolder(this@SettingsActivity, null); render() }
+                })
+            }
         })
 
         // Cuando se bloquea algo (no cambia lo estricto: libre)
@@ -231,6 +252,11 @@ class SettingsActivity : Activity() {
                         Backup.Result.STATS_ONLY -> getString(R.string.backup_stats_only)
                         Backup.Result.INVALID -> getString(R.string.backup_invalid)
                     }
+                }
+                REQ_TREE -> {
+                    AutoBackup.setFolder(this, uri)
+                    if (AutoBackup.runNow(this)) getString(R.string.backup_saved)
+                    else getString(R.string.backup_failed, "")
                 }
                 else -> return
             }
@@ -341,6 +367,164 @@ class SettingsActivity : Activity() {
         }
     }
 
+    /** Funciones Plus que se configuran aquí: frase propia y webs propias. */
+    private fun plusFeaturesCard(c: Config) = card(getString(R.string.plus_features_title)).apply {
+        if (!Premium.isUnlocked(this@SettingsActivity)) {
+            addView(text(getString(R.string.plus_needed), 14f, muted = true))
+            return@apply
+        }
+        // Frase propia para las pausas
+        addView(text(getString(R.string.custom_phrase_title), 15f, bold = true))
+        addView(text(
+            if (c.customPhrase.isBlank()) getString(R.string.custom_phrase_none)
+            else "\"" + c.customPhrase + "\"",
+            14f, muted = true))
+        if (c.phraseWords != 0) addView(text(getString(R.string.custom_phrase_only_fixed), 13f, muted = true))
+        addView(Button(this@SettingsActivity).apply {
+            text = getString(R.string.custom_phrase_edit)
+            setOnClickListener { editCustomPhrase(c) }
+        })
+        if (c.customPhrase.isNotBlank()) addView(Button(this@SettingsActivity).apply {
+            text = getString(R.string.custom_phrase_remove)
+            setOnClickListener { apply(c.copy(customPhrase = "")) }
+        })
+
+        // Webs propias
+        addView(text(getString(R.string.sites_title), 15f, bold = true).apply { setPadding(0, dp(12), 0, 0) })
+        addView(text(getString(R.string.sites_detail), 13f, muted = true))
+        c.customSites.sorted().forEach { site ->
+            addView(LinearLayout(this@SettingsActivity).apply {
+                gravity = Gravity.CENTER_VERTICAL
+                addView(text(site, 15f).apply { layoutParams = LinearLayout.LayoutParams(0, -2, 1f) })
+                addView(Button(this@SettingsActivity).apply {
+                    text = getString(R.string.set_remove)
+                    setOnClickListener { apply(c.copy(customSites = c.customSites - site)) }
+                })
+            })
+        }
+        if (c.customSites.size < Sites.MAX) addView(Button(this@SettingsActivity).apply {
+            text = getString(R.string.sites_add)
+            setOnClickListener { addSite(c) }
+        })
+    }
+
+    /** Plus: perfiles con horario propio. Solo endurecen; quitarlos cuenta como aflojar. */
+    private fun profilesCard(c: Config) = card(getString(R.string.profiles_title)).apply {
+        if (!Premium.isUnlocked(this@SettingsActivity)) {
+            addView(text(getString(R.string.plus_needed), 14f, muted = true))
+            return@apply
+        }
+        addView(text(getString(R.string.profiles_detail), 13f, muted = true))
+        val active = BlockSettings.activeProfiles(this@SettingsActivity)
+        c.profiles.forEachIndexed { i, p ->
+            addView(LinearLayout(this@SettingsActivity).apply {
+                gravity = Gravity.CENTER_VERTICAL
+                addView(LinearLayout(this@SettingsActivity).apply {
+                    orientation = LinearLayout.VERTICAL
+                    layoutParams = LinearLayout.LayoutParams(0, -2, 1f)
+                    addView(text(p.name + if (p in active) " · " + getString(R.string.profile_now) else "", 15f, bold = true))
+                    addView(text(describeProfile(p), 13f, muted = true))
+                })
+                addView(Button(this@SettingsActivity).apply {
+                    text = getString(R.string.set_remove)
+                    setOnClickListener { apply(c.copy(profiles = c.profiles.filterIndexed { j, _ -> j != i })) }
+                })
+            })
+        }
+        if (c.profiles.size < Profile.MAX) addView(Button(this@SettingsActivity).apply {
+            text = getString(R.string.profile_add)
+            setOnClickListener { addProfile(c) }
+        })
+    }
+
+    private fun describeProfile(p: Profile): String {
+        val parts = mutableListOf(p.range.describe(this))
+        if (p.categories.isNotEmpty()) parts += p.categories.joinToString(", ") { it.shortName(this) }
+        if (p.noLimit) parts += getString(R.string.profile_opt_total)
+        if (p.noPauses) parts += getString(R.string.profile_opt_no_pauses)
+        return parts.joinToString(" · ")
+    }
+
+    /** Asistente: nombre → días → inicio → fin → qué añadir → opciones. */
+    private fun addProfile(c: Config) {
+        val input = android.widget.EditText(this).apply { hint = getString(R.string.profile_name_hint) }
+        AlertDialog.Builder(this)
+            .setTitle(R.string.profile_add)
+            .setView(input)
+            .setPositiveButton(R.string.phrase_continue) { _, _ ->
+                val name = Profile.clean(input.text.toString()).ifEmpty { getString(R.string.profile_default_name) }
+                val presets = listOf(
+                    TimeRange.WEEKDAYS to getString(R.string.days_weekdays),
+                    TimeRange.ALL_DAYS to getString(R.string.days_all),
+                    TimeRange.WEEKEND to getString(R.string.days_weekend),
+                )
+                AlertDialog.Builder(this)
+                    .setTitle(R.string.set_which_days)
+                    .setItems(presets.map { it.second }.toTypedArray()) { _, which ->
+                        pickTime(getString(R.string.set_start_at), 9 * 60) { start ->
+                            pickTime(getString(R.string.set_end_at), 18 * 60) { end ->
+                                pickProfileOptions(c, name, TimeRange(presets[which].first, start, end))
+                            }
+                        }
+                    }
+                    .show()
+            }
+            .setNegativeButton(R.string.phrase_cancel, null)
+            .show()
+    }
+
+    private fun pickProfileOptions(c: Config, name: String, range: TimeRange) {
+        val cats = Category.entries
+        val labels = cats.map { it.label(this) } + listOf(
+            getString(R.string.profile_opt_total_long), getString(R.string.profile_opt_no_pauses_long))
+        val checked = BooleanArray(labels.size) { i -> i < cats.size && cats[i] in c.categories }
+        AlertDialog.Builder(this)
+            .setTitle(R.string.profile_what)
+            .setMultiChoiceItems(labels.toTypedArray(), checked) { _, i, on -> checked[i] = on }
+            .setPositiveButton(R.string.ok_save) { _, _ ->
+                val chosen = cats.filterIndexed { i, _ -> checked[i] }.toSet()
+                val p = Profile(name, range, chosen, noLimit = checked[cats.size], noPauses = checked[cats.size + 1])
+                apply(c.copy(profiles = c.profiles + p))
+            }
+            .setNegativeButton(R.string.phrase_cancel, null)
+            .show()
+    }
+
+    private fun editCustomPhrase(c: Config) {
+        val input = android.widget.EditText(this).apply {
+            setText(c.customPhrase)
+            hint = getString(R.string.custom_phrase_hint, Phrase.MIN_CUSTOM)
+        }
+        AlertDialog.Builder(this)
+            .setTitle(R.string.custom_phrase_title)
+            .setMessage(getString(R.string.custom_phrase_help, Phrase.MIN_CUSTOM))
+            .setView(input)
+            .setPositiveButton(R.string.ok_save) { _, _ ->
+                val t = input.text.toString().trim()
+                if (!Phrase.validCustom(t)) {
+                    android.widget.Toast.makeText(this, getString(R.string.custom_phrase_short, Phrase.MIN_CUSTOM),
+                        android.widget.Toast.LENGTH_LONG).show()
+                } else apply(c.copy(customPhrase = t))
+            }
+            .setNegativeButton(R.string.phrase_cancel, null)
+            .show()
+    }
+
+    private fun addSite(c: Config) {
+        val input = android.widget.EditText(this).apply { hint = "reddit.com" }
+        AlertDialog.Builder(this)
+            .setTitle(R.string.sites_add)
+            .setView(input)
+            .setPositiveButton(R.string.ok_save) { _, _ ->
+                val d = Sites.normalize(input.text.toString())
+                if (d == null) {
+                    android.widget.Toast.makeText(this, R.string.sites_invalid, android.widget.Toast.LENGTH_SHORT).show()
+                } else apply(c.copy(customSites = c.customSites + d))
+            }
+            .setNegativeButton(R.string.phrase_cancel, null)
+            .show()
+    }
+
     // ---------------------------------------------------------------- piezas
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
 
@@ -378,5 +562,6 @@ class SettingsActivity : Activity() {
     companion object {
         private const val REQ_EXPORT = 51
         private const val REQ_IMPORT = 52
+        private const val REQ_TREE = 53
     }
 }

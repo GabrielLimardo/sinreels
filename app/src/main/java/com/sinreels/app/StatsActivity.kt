@@ -89,9 +89,50 @@ class StatsActivity : Activity() {
         }
         if (counts.sum() == 0) col.addView(text(getString(R.string.stats_none_yet), 15f, muted = true))
 
+        // --- Plus: últimos meses y exportar CSV ---
+        col.addView(text(getString(R.string.stats_months), 16f, bold = true).apply { setPadding(0, dp(22), 0, dp(6)) })
+        if (!Premium.isUnlocked(this)) {
+            col.addView(text(getString(R.string.plus_needed), 14f, muted = true))
+        } else {
+            val all = Stats.all(this)
+            val since = java.time.YearMonth.from(Stats.installDay(this))
+            val fmt = java.time.format.DateTimeFormatter.ofPattern("LLLL yyyy", Locale.getDefault())
+            (0L until 6L).map { java.time.YearMonth.now().minusMonths(it) }.filter { !it.isBefore(since) }.forEach { m ->
+                val s = StatsMath.month(all, m)
+                val ig = s.ms[Category.INSTAGRAM] ?: 0L
+                col.addView(text(m.format(fmt).replaceFirstChar { it.titlecase(Locale.getDefault()) }, 15f, bold = true))
+                col.addView(text(getString(R.string.stats_month_line, UsageMath.label(ig), s.blocks, s.pauseDays), 14f, muted = true)
+                    .apply { setPadding(0, 0, 0, dp(6)) })
+            }
+            col.addView(android.widget.Button(this).apply {
+                text = getString(R.string.stats_export_csv)
+                setOnClickListener {
+                    @Suppress("DEPRECATION")
+                    startActivityForResult(android.content.Intent(android.content.Intent.ACTION_CREATE_DOCUMENT)
+                        .addCategory(android.content.Intent.CATEGORY_OPENABLE)
+                        .setType("text/csv")
+                        .putExtra(android.content.Intent.EXTRA_TITLE, "sinreels-stats-$today.csv"), REQ_CSV)
+                }
+            })
+        }
+
         setContentView(ScrollView(this).apply { addView(col) })
         SystemBars.pad(this)
     }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: android.content.Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        val uri = data?.data ?: return
+        if (requestCode != REQ_CSV || resultCode != RESULT_OK) return
+        val ok = runCatching {
+            contentResolver.openOutputStream(uri, "wt")!!.use { it.write(StatsMath.csv(Stats.all(this)).toByteArray()) }
+        }.isSuccess
+        android.widget.Toast.makeText(this, if (ok) getString(R.string.backup_saved) else getString(R.string.backup_failed, ""),
+            android.widget.Toast.LENGTH_SHORT).show()
+    }
+
+    private companion object { const val REQ_CSV = 61 }
 
     /** Barras simples dibujadas a mano (sin librerías). */
     private class BarChart(ctx: Context, val days: List<LocalDate>, val values: List<Int>) : View(ctx) {
