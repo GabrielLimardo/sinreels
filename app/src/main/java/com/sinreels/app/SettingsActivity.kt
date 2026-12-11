@@ -52,7 +52,7 @@ class SettingsActivity : Activity() {
         val c = BlockSettings.config(this)
         val relaxOk = BlockSettings.canRelax(this)
 
-        list.addView(text(getString(R.string.settings_title), 26f, bold = true))
+        list.addView(text(getString(R.string.settings_title), 26f, bold = true).apply { heading(this) })
         list.addView(text(
             getString(if (relaxOk) R.string.set_relax_ok else R.string.set_relax_locked),
             14f, muted = true,
@@ -107,12 +107,9 @@ class SettingsActivity : Activity() {
                         addView(text(r.describe(this@SettingsActivity), 15f).apply {
                             layoutParams = LinearLayout.LayoutParams(0, -2, 1f)
                         })
-                        addView(Button(this@SettingsActivity).apply {
-                            text = getString(R.string.set_remove)
-                            setOnClickListener {
-                                apply(c.copy(schedule = c.schedule.copy(
-                                    ranges = c.schedule.ranges.filterIndexed { j, _ -> j != i })))
-                            }
+                        addView(removeButton(r.describe(this@SettingsActivity)) {
+                            apply(c.copy(schedule = c.schedule.copy(
+                                ranges = c.schedule.ranges.filterIndexed { j, _ -> j != i })))
                         })
                     })
                 }
@@ -168,6 +165,9 @@ class SettingsActivity : Activity() {
                 }
             })
         })
+
+        // Detección: reglas importadas e informe de fallos (gratis)
+        list.addView(detectionCard())
 
         // SinReels Plus y donaciones
         list.addView(plusCard())
@@ -253,6 +253,13 @@ class SettingsActivity : Activity() {
                         Backup.Result.INVALID -> getString(R.string.backup_invalid)
                     }
                 }
+                REQ_RULES -> {
+                    val json = contentResolver.openInputStream(uri)!!.use { it.readBytes().toString(Charsets.UTF_8) }
+                    when (DetectionRulesStore.import(this, json)) {
+                        DetectionRulesStore.Result.OK -> getString(R.string.detect_imported)
+                        DetectionRulesStore.Result.INVALID -> getString(R.string.detect_invalid)
+                    }
+                }
                 REQ_TREE -> {
                     AutoBackup.setFolder(this, uri)
                     if (AutoBackup.runNow(this)) getString(R.string.backup_saved)
@@ -333,6 +340,40 @@ class SettingsActivity : Activity() {
     private fun phraseShort(words: Int): String =
         if (words == 0) getString(R.string.phrase_short_fixed) else getString(R.string.phrase_short_random, words)
 
+    /** Reglas de detección (solo suman) e informe de fallos. */
+    private fun detectionCard() = card(getString(R.string.detect_title)).apply {
+        val extra = Detector.extraRules.takeIf { !it.isEmpty } ?: DetectionRulesStore.load(this@SettingsActivity)
+        addView(text(
+            if (extra.isEmpty) getString(R.string.detect_builtin)
+            else getString(R.string.detect_extra, extra.count, extra.version),
+            14f, muted = true))
+        addView(Button(this@SettingsActivity).apply {
+            text = getString(R.string.detect_import)
+            setOnClickListener {
+                startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT)
+                    .addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"), REQ_RULES)
+            }
+        })
+        if (!extra.isEmpty) addView(Button(this@SettingsActivity).apply {
+            text = getString(R.string.detect_clear)
+            setOnClickListener {
+                if (!BlockSettings.canRelax(this@SettingsActivity)) {
+                    AlertDialog.Builder(this@SettingsActivity).setTitle(R.string.relax_title)
+                        .setMessage(R.string.relax_text).setPositiveButton(R.string.ok_got_it, null).show()
+                } else { DetectionRulesStore.clear(this@SettingsActivity); render() }
+            }
+        })
+        addView(text(getString(R.string.report_detail), 13f, muted = true).apply { setPadding(0, dp(10), 0, 0) })
+        addView(Button(this@SettingsActivity).apply {
+            text = getString(R.string.report_btn)
+            setOnClickListener {
+                Report.arm(this@SettingsActivity)
+                AlertDialog.Builder(this@SettingsActivity).setTitle(R.string.report_btn)
+                    .setMessage(R.string.report_howto).setPositiveButton(R.string.ok_got_it, null).show()
+            }
+        })
+    }
+
     /** Estado de Plus (solo extras; lo básico es gratis siempre) y donaciones. */
     private fun plusCard() = card(getString(R.string.plus_title)).apply {
         val st = Premium.state(this@SettingsActivity)
@@ -396,16 +437,33 @@ class SettingsActivity : Activity() {
             addView(LinearLayout(this@SettingsActivity).apply {
                 gravity = Gravity.CENTER_VERTICAL
                 addView(text(site, 15f).apply { layoutParams = LinearLayout.LayoutParams(0, -2, 1f) })
-                addView(Button(this@SettingsActivity).apply {
-                    text = getString(R.string.set_remove)
-                    setOnClickListener { apply(c.copy(customSites = c.customSites - site)) }
-                })
+                addView(removeButton(site) { apply(c.copy(customSites = c.customSites - site)) })
             })
         }
         if (c.customSites.size < Sites.MAX) addView(Button(this@SettingsActivity).apply {
             text = getString(R.string.sites_add)
             setOnClickListener { addSite(c) }
         })
+
+        // Color del tema (solo estético: no afloja nada)
+        addView(text(getString(R.string.theme_title), 15f, bold = true).apply { setPadding(0, dp(12), 0, 0) })
+        val names = resources.getStringArray(R.array.theme_names)
+        val current = ThemeColor.key(this@SettingsActivity)
+        val keys = listOf<String?>(null) + ThemeRules.OPTIONS.map { it.key }
+        addView(Button(this@SettingsActivity).apply {
+            text = getString(R.string.theme_btn, names[keys.indexOf(current).coerceAtLeast(0)])
+            setOnClickListener {
+                AlertDialog.Builder(this@SettingsActivity)
+                    .setTitle(R.string.theme_title)
+                    .setSingleChoiceItems(names, keys.indexOf(current).coerceAtLeast(0)) { d, which ->
+                        ThemeColor.set(this@SettingsActivity, keys[which])
+                        d.dismiss()
+                        render()
+                    }
+                    .show()
+            }
+        })
+        addView(text(getString(R.string.theme_widget_hint), 13f, muted = true))
     }
 
     /** Plus: perfiles con horario propio. Solo endurecen; quitarlos cuenta como aflojar. */
@@ -425,10 +483,7 @@ class SettingsActivity : Activity() {
                     addView(text(p.name + if (p in active) " · " + getString(R.string.profile_now) else "", 15f, bold = true))
                     addView(text(describeProfile(p), 13f, muted = true))
                 })
-                addView(Button(this@SettingsActivity).apply {
-                    text = getString(R.string.set_remove)
-                    setOnClickListener { apply(c.copy(profiles = c.profiles.filterIndexed { j, _ -> j != i })) }
-                })
+                addView(removeButton(p.name) { apply(c.copy(profiles = c.profiles.filterIndexed { j, _ -> j != i })) })
             })
         }
         if (c.profiles.size < Profile.MAX) addView(Button(this@SettingsActivity).apply {
@@ -526,6 +581,17 @@ class SettingsActivity : Activity() {
     }
 
     // ---------------------------------------------------------------- piezas
+    private fun heading(v: View) {
+        if (android.os.Build.VERSION.SDK_INT >= 28) v.isAccessibilityHeading = true
+    }
+
+    /** Botón "Quitar" con contexto para TalkBack ("Quitar reddit.com", no solo "Quitar"). */
+    private fun removeButton(what: String, onClick: () -> Unit) = Button(this).apply {
+        text = getString(R.string.set_remove)
+        contentDescription = getString(R.string.a11y_remove, what)
+        setOnClickListener { onClick() }
+    }
+
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
 
     private fun text(s: String, size: Float, bold: Boolean = false, muted: Boolean = false) =
@@ -545,7 +611,8 @@ class SettingsActivity : Activity() {
         setBackgroundResource(R.drawable.card_bg)
         setPadding(dp(18), dp(16), dp(18), dp(16))
         layoutParams = LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(14) }
-        addView(text(title, 17f, bold = true).apply { setPadding(0, 0, 0, dp(6)) })
+        // Accesibilidad: TalkBack puede saltar de tarjeta en tarjeta por los títulos.
+        addView(text(title, 17f, bold = true).apply { setPadding(0, 0, 0, dp(6)); heading(this) })
     }
 
     /** Interruptor secundario (sangrado, texto más pequeño). */
@@ -563,5 +630,6 @@ class SettingsActivity : Activity() {
         private const val REQ_EXPORT = 51
         private const val REQ_IMPORT = 52
         private const val REQ_TREE = 53
+        private const val REQ_RULES = 54
     }
 }

@@ -1,0 +1,22 @@
+{
+ "sinreels_fixture": 1,
+ "pkg": "com.instagram.android",
+ "app_version": "sintético",
+ "expect": "INSTAGRAM_REELS",
+ "deep": true,
+ "ig_explore": false,
+ "note": "ID renombrado: lo cubre el respaldo 'clips_viewer' (deep)",
+ "tree": {
+  "id": "root",
+  "children": [
+   {
+    "id": "com.instagram.android:id/clips_viewer_pager_2025",
+    "children": [
+     {
+      "id": "com.instagram.android:id/x"
+     }
+    ]
+   }
+  ]
+ }
+}

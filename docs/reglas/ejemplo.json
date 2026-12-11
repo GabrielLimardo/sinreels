@@ -1,0 +1,9 @@
+{
+  "sinreels_rules": 1,
+  "version": 1,
+  "instagram_reel_ids": ["clips_viewer_view_pager_v2"],
+  "instagram_fallback": [],
+  "youtube_shorts_ids": [],
+  "youtube_fallback": [],
+  "url_patterns": []
+}

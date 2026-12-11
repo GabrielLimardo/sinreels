@@ -36,7 +36,11 @@ class StatsActivity : Activity() {
             TextView(this).apply {
                 text = s; textSize = size
                 setTextColor(getColor(if (muted) R.color.muted else R.color.text))
-                if (bold) setTypeface(typeface, android.graphics.Typeface.BOLD)
+                if (bold) {
+                    setTypeface(typeface, android.graphics.Typeface.BOLD)
+                    // Accesibilidad: los títulos en negrita son encabezados para TalkBack.
+                    if (android.os.Build.VERSION.SDK_INT >= 28) isAccessibilityHeading = true
+                }
             }
 
         val today = LocalDate.now()
@@ -136,7 +140,15 @@ class StatsActivity : Activity() {
 
     /** Barras simples dibujadas a mano (sin librerías). */
     private class BarChart(ctx: Context, val days: List<LocalDate>, val values: List<Int>) : View(ctx) {
-        private val bar = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = ctx.getColor(R.color.accent) }
+        init {
+            // Accesibilidad: el gráfico se lee como texto ("lunes: 3, martes: 0, ...").
+            importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_YES
+            contentDescription = days.indices.joinToString(", ") { i ->
+                days[i].dayOfWeek.getDisplayName(TextStyle.FULL, Locale.getDefault()) + ": " + values[i]
+            }
+        }
+
+        private val bar = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = ThemeColor.bars(ctx) }
         private val label = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = ctx.getColor(R.color.muted); textSize = 12 * ctx.resources.displayMetrics.scaledDensity
             textAlign = Paint.Align.CENTER

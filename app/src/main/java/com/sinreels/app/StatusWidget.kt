@@ -23,6 +23,7 @@ class StatusWidget : AppWidgetProvider() {
             val ids = runCatching { mgr.getAppWidgetIds(ComponentName(ctx, StatusWidget::class.java)) }
                 .getOrNull() ?: return
             if (ids.isNotEmpty()) update(ctx, mgr, ids)
+            StatsWidget.refresh(ctx)
         }
 
         private fun update(ctx: Context, mgr: AppWidgetManager, ids: IntArray) {
@@ -39,7 +40,7 @@ class StatusWidget : AppWidgetProvider() {
                 else -> ctx.getString(R.string.st_protected) to R.color.ok
             }
             v.setTextViewText(R.id.wStatus, status)
-            v.setTextColor(R.id.wStatus, ctx.getColor(color))
+            v.setTextColor(R.id.wStatus, if (color == R.color.ok) ThemeColor.main(ctx) else ctx.getColor(color))
             val streak = Stats.streak(ctx)
             v.setTextViewText(R.id.wLine1, ctx.resources.getQuantityString(R.plurals.streak_no_pause, streak, streak))
             val limit = BlockSettings.config(ctx).dailyLimitMin

@@ -102,6 +102,15 @@
             android:taskAffinity=".blockcard"
             android:theme="@style/AppTheme.Card" />
 
+        <!-- "Informar de un fallo": captura transparente y "Compartir" -->
+        <activity
+            android:name=".ReportActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:noHistory="true"
+            android:taskAffinity=".report"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
         <service
             android:name=".BlockerService"
             android:directBootAware="true"
@@ -150,6 +159,19 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_status_info" />
+        </receiver>
+
+        <!-- Plus: widget de estadísticas -->
+        <receiver
+            android:name=".StatsWidget"
+            android:exported="false"
+            android:label="@string/widget_stats_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_stats_info" />
         </receiver>
 
         <!-- Botón en el panel de ajustes rápidos -->

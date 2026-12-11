@@ -1,0 +1,47 @@
+{
+ "sinreels_fixture": 1,
+ "pkg": "com.instagram.android",
+ "app_version": "sintético",
+ "expect": "INSTAGRAM_REELS",
+ "deep": true,
+ "ig_explore": false,
+ "note": "Pestaña Reels con el reproductor",
+ "tree": {
+  "id": "root",
+  "children": [
+   {
+    "id": "com.instagram.android:id/clips_viewer_view_pager",
+    "children": [
+     {
+      "id": "com.instagram.android:id/clips_video_container"
+     }
+    ]
+   },
+   {
+    "id": "com.instagram.android:id/tab_bar",
+    "children": [
+     {
+      "id": "com.instagram.android:id/feed_tab",
+      "desc": "home",
+      "selected": false
+     },
+     {
+      "id": "com.instagram.android:id/search_tab",
+      "desc": "search and explore",
+      "selected": false
+     },
+     {
+      "id": "com.instagram.android:id/clips_tab",
+      "desc": "reels",
+      "selected": true
+     },
+     {
+      "id": "com.instagram.android:id/direct_tab",
+      "desc": "message",
+      "selected": false
+     }
+    ]
+   }
+  ]
+ }
+}

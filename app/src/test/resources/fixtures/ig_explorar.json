@@ -1,0 +1,44 @@
+{
+ "sinreels_fixture": 1,
+ "pkg": "com.instagram.android",
+ "app_version": "sintético",
+ "expect": "INSTAGRAM_EXPLORE",
+ "deep": true,
+ "ig_explore": true,
+ "note": "Explorar con 'Bloquear también Explorar' activado",
+ "tree": {
+  "id": "root",
+  "children": [
+   {
+    "id": "com.instagram.android:id/action_bar_search_edit_text",
+    "editable": true,
+    "hint": true
+   },
+   {
+    "id": "com.instagram.android:id/tab_bar",
+    "children": [
+     {
+      "id": "com.instagram.android:id/feed_tab",
+      "desc": "home",
+      "selected": false
+     },
+     {
+      "id": "com.instagram.android:id/search_tab",
+      "desc": "search and explore",
+      "selected": true
+     },
+     {
+      "id": "com.instagram.android:id/clips_tab",
+      "desc": "reels",
+      "selected": false
+     },
+     {
+      "id": "com.instagram.android:id/direct_tab",
+      "desc": "message",
+      "selected": false
+     }
+    ]
+   }
+  ]
+ }
+}

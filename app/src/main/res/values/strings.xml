@@ -210,7 +210,7 @@
         <item quantity="other">Ya usabas Plus gratis: te quedan %d días.</item>
     </plurals>
     <string name="plus_coming_title">Qué incluye Plus</string>
-    <string name="plus_coming_list">• Perfiles con su propio horario (trabajo, estudio, noche)\n• Bloquear tus propias webs\n• Estadísticas de meses y exportar a CSV\n• Resumen mensual\n• Copia de seguridad automática diaria\n• Tu propia frase para las pausas\n• Sesión de enfoque: todo bloqueado un rato, sin pausas\n• Próximamente: temas y widgets extra</string>
+    <string name="plus_coming_list">• Perfiles con su propio horario (trabajo, estudio, noche)\n• Bloquear tus propias webs\n• Estadísticas de meses y exportar a CSV\n• Resumen mensual\n• Copia de seguridad automática diaria\n• Tu propia frase para las pausas\n• Sesión de enfoque: todo bloqueado un rato, sin pausas\n• Color del tema y widget de estadísticas</string>
     <string name="plus_coming_note">Mientras Plus sea gratis, lo tienes todo sin pagar. Lo que ya usabas (bloqueos, pausas, horario, límite diario, estadísticas, widget…) sigue gratis para siempre.</string>
     <string name="plus_intro_title">Novedad: SinReels Plus</string>
     <string name="plus_intro_text">Hay funciones extra opcionales en SinReels Plus (Ajustes y Estadísticas). Por ahora son gratis para todos y, si algún día pasa a ser de pago, quien ya lo usaba tendrá 30 días de margen.</string>
@@ -269,4 +269,44 @@
     <string name="profile_opt_total_long">Bloqueo total (sin límite diario ni excepciones)</string>
     <string name="profile_opt_no_pauses_long">Sin pausas</string>
     <string name="profile_no_pause">Un perfil sin pausas está en marcha.</string>
+
+    <!-- Detección: reglas importadas e informe de fallos -->
+    <string name="detect_title">Detección</string>
+    <string name="detect_builtin">Usa las reglas integradas de esta versión.</string>
+    <string name="detect_extra">Reglas integradas + %1$d importadas (versión %2$d).</string>
+    <string name="detect_import">Importar reglas de detección</string>
+    <string name="detect_clear">Quitar reglas importadas</string>
+    <string name="detect_imported">Reglas importadas. Solo añaden: nunca quitan nada.</string>
+    <string name="detect_invalid">Ese archivo no es un archivo de reglas válido de SinReels.</string>
+    <string name="report_detail">¿Un Reel o Short no se bloquea, o se bloquea algo que no debería? Puedes enviar un resumen de esa pantalla sin datos personales.</string>
+    <string name="report_btn">Informar de un fallo</string>
+    <string name="report_howto">1. Abre la pantalla que falla (por ejemplo, el Reel que no se bloqueó).\n2. Baja las notificaciones y pulsa \"Guardar resumen\" en el aviso de SinReels.\n3. Elige con qué compartirlo (correo, GitHub…).\n\nEl resumen solo lleva los nombres internos de la pantalla: nada de usuarios, mensajes ni textos.</string>
+    <string name="report_channel">Informe de fallos</string>
+    <string name="report_armed_title">Informar de un fallo: listo</string>
+    <string name="report_armed_text">Abre la pantalla que falla y pulsa \"Guardar resumen\".</string>
+    <string name="report_capture">Guardar resumen</string>
+    <string name="report_nothing">No hay ninguna app vigilada en pantalla (¿está activo SinReels?).</string>
+    <string name="report_subject">SinReels: fallo de detección</string>
+    <string name="report_intro">Resumen sin datos personales de una pantalla. Puedes pegarlo en https://github.com/GabrielLimardo/sinreels/issues</string>
+    <string name="report_share">Compartir resumen</string>
+    <!-- Accesibilidad -->
+    <string name="a11y_remove">Quitar %1$s</string>
+
+    <!-- Plus: color del tema y widget de estadísticas -->
+    <string name="ws_streak">Racha</string>
+    <string name="ws_today">Hoy</string>
+    <string name="ws_week">7 días</string>
+    <string name="widget_stats_description">Plus: racha y bloqueos de hoy y de la semana</string>
+    <string name="widget_stats_label">SinReels: estadísticas</string>
+    <string name="theme_title">Color del tema</string>
+    <string name="theme_btn">Color: %1$s</string>
+    <string name="theme_widget_hint">Cambia el color de \"Protegido\", los widgets y las barras. Los avisos siguen en rojo.</string>
+    <string-array name="theme_names">
+        <item>De siempre</item>
+        <item>Verde</item>
+        <item>Azul</item>
+        <item>Violeta</item>
+        <item>Ámbar</item>
+        <item>Rosa</item>
+    </string-array>
 </resources>

@@ -206,7 +206,7 @@
         <item quantity="other">Du hast Plus bereits kostenlos genutzt: noch %d Tage.</item>
     </plurals>
     <string name="plus_coming_title">Was Plus enthält</string>
-    <string name="plus_coming_list">• Profile mit eigenem Zeitplan (Arbeit, Lernen, Nacht)\n• Eigene Websites sperren\n• Statistiken über Monate und CSV-Export\n• Monatliche Zusammenfassung\n• Tägliche automatische Sicherung\n• Dein eigener Satz für Pausen\n• Fokus-Sitzung: alles eine Weile gesperrt, ohne Pausen\n• Demnächst: zusätzliche Designs und Widgets</string>
+    <string name="plus_coming_list">• Profile mit eigenem Zeitplan (Arbeit, Lernen, Nacht)\n• Eigene Websites sperren\n• Statistiken über Monate und CSV-Export\n• Monatliche Zusammenfassung\n• Tägliche automatische Sicherung\n• Dein eigener Satz für Pausen\n• Fokus-Sitzung: alles eine Weile gesperrt, ohne Pausen\n• Designfarbe und Statistik-Widget</string>
     <string name="plus_coming_note">Solange Plus kostenlos ist, bekommst du alles ohne zu zahlen. Was du schon genutzt hast (Sperren, Pausen, Zeitplan, Tageslimit, Statistiken, Widget…) bleibt für immer kostenlos.</string>
     <string name="plus_intro_title">Neu: SinReels Plus</string>
     <string name="plus_intro_text">SinReels Plus bietet optionale Zusatzfunktionen (Einstellungen und Statistiken). Vorerst sind sie für alle kostenlos, und falls es einmal kostenpflichtig wird, haben bisherige Nutzer 30 Tage Kulanz.</string>
@@ -265,4 +265,44 @@
     <string name="profile_opt_total_long">Komplettsperre (ohne Tageslimit und Ausnahmen)</string>
     <string name="profile_opt_no_pauses_long">Keine Pausen</string>
     <string name="profile_no_pause">Ein Profil ohne Pausen ist aktiv.</string>
+
+    <!-- Detección: reglas importadas e informe de fallos -->
+    <string name="detect_title">Erkennung</string>
+    <string name="detect_builtin">Nutzt die eingebauten Regeln dieser Version.</string>
+    <string name="detect_extra">Eingebaute Regeln + %1$d importierte (Version %2$d).</string>
+    <string name="detect_import">Erkennungsregeln importieren</string>
+    <string name="detect_clear">Importierte Regeln entfernen</string>
+    <string name="detect_imported">Regeln importiert. Sie fügen nur hinzu und entfernen nie etwas.</string>
+    <string name="detect_invalid">Diese Datei ist keine gültige SinReels-Regeldatei.</string>
+    <string name="report_detail">Ein Reel oder Short wird nicht gesperrt, oder etwas wird gesperrt, das nicht sollte? Du kannst eine Zusammenfassung dieses Bildschirms ohne persönliche Daten senden.</string>
+    <string name="report_btn">Fehler melden</string>
+    <string name="report_howto">1. Öffne den Bildschirm mit dem Fehler (z. B. das Reel, das nicht gesperrt wurde).\n2. Ziehe die Benachrichtigungen herunter und tippe bei SinReels auf „Zusammenfassung speichern“.\n3. Wähle, womit du sie teilst (E-Mail, GitHub…).\n\nDie Zusammenfassung enthält nur interne Namen des Bildschirms: keine Nutzer, Nachrichten oder Texte.</string>
+    <string name="report_channel">Fehlerberichte</string>
+    <string name="report_armed_title">Fehler melden: bereit</string>
+    <string name="report_armed_text">Öffne den Bildschirm mit dem Fehler und tippe auf „Zusammenfassung speichern“.</string>
+    <string name="report_capture">Zusammenfassung speichern</string>
+    <string name="report_nothing">Keine überwachte App auf dem Bildschirm (ist SinReels aktiv?).</string>
+    <string name="report_subject">SinReels: Erkennungsfehler</string>
+    <string name="report_intro">Zusammenfassung eines Bildschirms ohne persönliche Daten. Du kannst sie hier einfügen: https://github.com/GabrielLimardo/sinreels/issues</string>
+    <string name="report_share">Zusammenfassung teilen</string>
+    <!-- Accesibilidad -->
+    <string name="a11y_remove">%1$s entfernen</string>
+
+    <!-- Plus: color del tema y widget de estadísticas -->
+    <string name="ws_streak">Serie</string>
+    <string name="ws_today">Heute</string>
+    <string name="ws_week">7 Tage</string>
+    <string name="widget_stats_description">Plus: Serie und Sperren heute und diese Woche</string>
+    <string name="widget_stats_label">SinReels: Statistik</string>
+    <string name="theme_title">Designfarbe</string>
+    <string name="theme_btn">Farbe: %1$s</string>
+    <string name="theme_widget_hint">Ändert die Farbe von \"Geschützt\", der Widgets und der Balken. Warnungen bleiben rot.</string>
+    <string-array name="theme_names">
+        <item>Standard</item>
+        <item>Grün</item>
+        <item>Blau</item>
+        <item>Violett</item>
+        <item>Bernstein</item>
+        <item>Rosa</item>
+    </string-array>
 </resources>

@@ -243,7 +243,7 @@ class MainActivity : Activity() {
             }
             Focus.active(this) -> {
                 status.text = getString(R.string.focus_status, PauseManager.format(Focus.remainingMs(this)))
-                status.setTextColor(getColor(R.color.ok))
+                status.setTextColor(ThemeColor.main(this))
                 text(R.id.tvStatusDetail, getString(R.string.focus_status_detail))
             }
             st.state == PauseManager.State.PAUSED -> {
@@ -254,7 +254,7 @@ class MainActivity : Activity() {
             else -> {
                 val inHours = BlockSettings.activeNow(this)
                 status.text = getString(if (inHours) R.string.st_protected else R.string.st_off_hours)
-                status.setTextColor(getColor(if (inHours) R.color.ok else R.color.muted))
+                status.setTextColor(if (inHours) ThemeColor.main(this) else getColor(R.color.muted))
                 val cfg0 = BlockSettings.config(this)
                 val limitLine = if (cfg0.dailyLimitMin > 0) {
                     val used = DailyBudget.usedMs(this)

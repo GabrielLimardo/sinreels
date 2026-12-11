@@ -1,0 +1,18 @@
+{
+ "sinreels_fixture": 1,
+ "pkg": "com.android.chrome",
+ "app_version": "sintético",
+ "expect": "NONE",
+ "deep": true,
+ "ig_explore": false,
+ "note": "Web normal",
+ "tree": {
+  "id": "root",
+  "children": [
+   {
+    "id": "com.android.chrome:id/url_bar",
+    "text": "es.wikipedia.org/wiki/"
+   }
+  ]
+ }
+}

@@ -209,7 +209,7 @@
         <item quantity="other">Tu utilisais déjà Plus gratuitement : il te reste %d jours.</item>
     </plurals>
     <string name="plus_coming_title">Ce qu\'inclut Plus</string>
-    <string name="plus_coming_list">• Profils avec leur propre horaire (travail, études, nuit)\n• Bloquer tes propres sites\n• Statistiques sur plusieurs mois et export CSV\n• Résumé mensuel\n• Sauvegarde automatique quotidienne\n• Ta propre phrase pour les pauses\n• Session de concentration : tout bloqué un moment, sans pause\n• Bientôt : thèmes et widgets en plus</string>
+    <string name="plus_coming_list">• Profils avec leur propre horaire (travail, études, nuit)\n• Bloquer tes propres sites\n• Statistiques sur plusieurs mois et export CSV\n• Résumé mensuel\n• Sauvegarde automatique quotidienne\n• Ta propre phrase pour les pauses\n• Session de concentration : tout bloqué un moment, sans pause\n• Couleur du thème et widget de statistiques</string>
     <string name="plus_coming_note">Tant que Plus est gratuit, tu as tout sans payer. Ce que tu utilisais déjà (blocages, pauses, horaire, limite quotidienne, statistiques, widget…) reste gratuit pour toujours.</string>
     <string name="plus_intro_title">Nouveau : SinReels Plus</string>
     <string name="plus_intro_text">SinReels Plus propose des fonctions supplémentaires facultatives (Réglages et Statistiques). Pour l\'instant, elles sont gratuites pour tout le monde et, si un jour cela devient payant, ceux qui l\'utilisaient déjà auront 30 jours de délai.</string>
@@ -268,4 +268,44 @@
     <string name="profile_opt_total_long">Blocage total (sans limite quotidienne ni exceptions)</string>
     <string name="profile_opt_no_pauses_long">Sans pause</string>
     <string name="profile_no_pause">Un profil sans pause est en cours.</string>
+
+    <!-- Detección: reglas importadas e informe de fallos -->
+    <string name="detect_title">Détection</string>
+    <string name="detect_builtin">Utilise les règles intégrées de cette version.</string>
+    <string name="detect_extra">Règles intégrées + %1$d importées (version %2$d).</string>
+    <string name="detect_import">Importer des règles de détection</string>
+    <string name="detect_clear">Retirer les règles importées</string>
+    <string name="detect_imported">Règles importées. Elles ne font qu\'ajouter : elles ne retirent jamais rien.</string>
+    <string name="detect_invalid">Ce fichier n\'est pas un fichier de règles SinReels valide.</string>
+    <string name="report_detail">Un Reel ou un Short n\'est pas bloqué, ou quelque chose est bloqué à tort ? Tu peux envoyer un résumé de cet écran sans données personnelles.</string>
+    <string name="report_btn">Signaler un problème</string>
+    <string name="report_howto">1. Ouvre l\'écran qui pose problème (par exemple, le Reel qui n\'a pas été bloqué).\n2. Descends les notifications et touche « Enregistrer le résumé » dans l\'avis de SinReels.\n3. Choisis avec quoi le partager (e-mail, GitHub…).\n\nLe résumé ne contient que les noms internes de l\'écran : ni utilisateurs, ni messages, ni textes.</string>
+    <string name="report_channel">Signalements</string>
+    <string name="report_armed_title">Signaler un problème : prêt</string>
+    <string name="report_armed_text">Ouvre l\'écran qui pose problème et touche « Enregistrer le résumé ».</string>
+    <string name="report_capture">Enregistrer le résumé</string>
+    <string name="report_nothing">Aucune app surveillée à l\'écran (SinReels est-il activé ?).</string>
+    <string name="report_subject">SinReels : problème de détection</string>
+    <string name="report_intro">Résumé d\'un écran sans données personnelles. Tu peux le coller sur https://github.com/GabrielLimardo/sinreels/issues</string>
+    <string name="report_share">Partager le résumé</string>
+    <!-- Accesibilidad -->
+    <string name="a11y_remove">Retirer %1$s</string>
+
+    <!-- Plus: color del tema y widget de estadísticas -->
+    <string name="ws_streak">Série</string>
+    <string name="ws_today">Aujourd\'hui</string>
+    <string name="ws_week">7 jours</string>
+    <string name="widget_stats_description">Plus : série et blocages du jour et de la semaine</string>
+    <string name="widget_stats_label">SinReels : statistiques</string>
+    <string name="theme_title">Couleur du thème</string>
+    <string name="theme_btn">Couleur : %1$s</string>
+    <string name="theme_widget_hint">Change la couleur de \"Protégé\", des widgets et des barres. Les alertes restent rouges.</string>
+    <string-array name="theme_names">
+        <item>Par défaut</item>
+        <item>Vert</item>
+        <item>Bleu</item>
+        <item>Violet</item>
+        <item>Ambre</item>
+        <item>Rose</item>
+    </string-array>
 </resources>

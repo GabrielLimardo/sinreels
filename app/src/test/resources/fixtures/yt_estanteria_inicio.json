@@ -1,0 +1,22 @@
+{
+ "sinreels_fixture": 1,
+ "pkg": "com.google.android.youtube",
+ "app_version": "sintético",
+ "expect": "NONE",
+ "deep": true,
+ "ig_explore": false,
+ "note": "Estantería de Shorts del inicio: no se bloquea",
+ "tree": {
+  "id": "root",
+  "children": [
+   {
+    "id": "com.google.android.youtube:id/results",
+    "children": [
+     {
+      "id": "com.google.android.youtube:id/reel_shelf"
+     }
+    ]
+   }
+  ]
+ }
+}

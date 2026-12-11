@@ -209,7 +209,7 @@
         <item quantity="other">Usavi già Plus gratis: ti restano %d giorni.</item>
     </plurals>
     <string name="plus_coming_title">Cosa include Plus</string>
-    <string name="plus_coming_list">• Profili con il proprio orario (lavoro, studio, notte)\n• Bloccare i tuoi siti\n• Statistiche di mesi ed esportazione CSV\n• Riepilogo mensile\n• Backup automatico giornaliero\n• La tua frase per le pause\n• Sessione di concentrazione: tutto bloccato per un po\', senza pause\n• In arrivo: temi e widget extra</string>
+    <string name="plus_coming_list">• Profili con il proprio orario (lavoro, studio, notte)\n• Bloccare i tuoi siti\n• Statistiche di mesi ed esportazione CSV\n• Riepilogo mensile\n• Backup automatico giornaliero\n• La tua frase per le pause\n• Sessione di concentrazione: tutto bloccato per un po\', senza pause\n• Colore del tema e widget delle statistiche</string>
     <string name="plus_coming_note">Finché Plus è gratis, hai tutto senza pagare. Quello che usavi già (blocchi, pause, orario, limite giornaliero, statistiche, widget…) resta gratis per sempre.</string>
     <string name="plus_intro_title">Novità: SinReels Plus</string>
     <string name="plus_intro_text">SinReels Plus ha funzioni extra facoltative (Impostazioni e Statistiche). Per ora sono gratis per tutti e, se un giorno diventerà a pagamento, chi lo usava già avrà 30 giorni di tempo.</string>
@@ -268,4 +268,44 @@
     <string name="profile_opt_total_long">Blocco totale (senza limite giornaliero né eccezioni)</string>
     <string name="profile_opt_no_pauses_long">Senza pause</string>
     <string name="profile_no_pause">È attivo un profilo senza pause.</string>
+
+    <!-- Detección: reglas importadas e informe de fallos -->
+    <string name="detect_title">Rilevamento</string>
+    <string name="detect_builtin">Usa le regole integrate di questa versione.</string>
+    <string name="detect_extra">Regole integrate + %1$d importate (versione %2$d).</string>
+    <string name="detect_import">Importa regole di rilevamento</string>
+    <string name="detect_clear">Rimuovi regole importate</string>
+    <string name="detect_imported">Regole importate. Aggiungono soltanto: non tolgono mai nulla.</string>
+    <string name="detect_invalid">Questo file non è un file di regole valido di SinReels.</string>
+    <string name="report_detail">Un Reel o uno Short non viene bloccato, o viene bloccato qualcosa che non dovrebbe? Puoi inviare un riepilogo di quella schermata senza dati personali.</string>
+    <string name="report_btn">Segnala un problema</string>
+    <string name="report_howto">1. Apri la schermata che non funziona (per esempio, il Reel che non è stato bloccato).\n2. Abbassa le notifiche e tocca \"Salva riepilogo\" nell\'avviso di SinReels.\n3. Scegli con cosa condividerlo (email, GitHub…).\n\nIl riepilogo contiene solo i nomi interni della schermata: niente utenti, messaggi o testi.</string>
+    <string name="report_channel">Segnalazioni</string>
+    <string name="report_armed_title">Segnala un problema: pronto</string>
+    <string name="report_armed_text">Apri la schermata che non funziona e tocca \"Salva riepilogo\".</string>
+    <string name="report_capture">Salva riepilogo</string>
+    <string name="report_nothing">Nessuna app controllata sullo schermo (SinReels è attivo?).</string>
+    <string name="report_subject">SinReels: problema di rilevamento</string>
+    <string name="report_intro">Riepilogo di una schermata senza dati personali. Puoi incollarlo su https://github.com/GabrielLimardo/sinreels/issues</string>
+    <string name="report_share">Condividi riepilogo</string>
+    <!-- Accesibilidad -->
+    <string name="a11y_remove">Rimuovi %1$s</string>
+
+    <!-- Plus: color del tema y widget de estadísticas -->
+    <string name="ws_streak">Serie</string>
+    <string name="ws_today">Oggi</string>
+    <string name="ws_week">7 giorni</string>
+    <string name="widget_stats_description">Plus: serie e blocchi di oggi e della settimana</string>
+    <string name="widget_stats_label">SinReels: statistiche</string>
+    <string name="theme_title">Colore del tema</string>
+    <string name="theme_btn">Colore: %1$s</string>
+    <string name="theme_widget_hint">Cambia il colore di \"Protetto\", dei widget e delle barre. Gli avvisi restano rossi.</string>
+    <string-array name="theme_names">
+        <item>Predefinito</item>
+        <item>Verde</item>
+        <item>Blu</item>
+        <item>Viola</item>
+        <item>Ambra</item>
+        <item>Rosa</item>
+    </string-array>
 </resources>

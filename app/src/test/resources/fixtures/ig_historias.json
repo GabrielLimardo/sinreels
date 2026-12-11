@@ -1,0 +1,22 @@
+{
+ "sinreels_fixture": 1,
+ "pkg": "com.instagram.android",
+ "app_version": "sintético",
+ "expect": "NONE",
+ "deep": true,
+ "ig_explore": false,
+ "note": "En Instagram reel_viewer son las Historias: no se bloquean",
+ "tree": {
+  "id": "root",
+  "children": [
+   {
+    "id": "com.instagram.android:id/reel_viewer_root",
+    "children": [
+     {
+      "id": "com.instagram.android:id/reel_viewer_media_container"
+     }
+    ]
+   }
+  ]
+ }
+}

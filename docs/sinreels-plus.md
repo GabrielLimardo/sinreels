@@ -17,7 +17,8 @@ pasará nunca a ser de pago**.
 | **Copia de seguridad automática** | Una vez al día, en la carpeta que elijas (siempre el mismo archivo). |
 | **Tu propia frase para las pausas** | Escribe tu motivo o tu mantra en lugar de la frase fija (mínimo 16 letras). |
 | **Sesión de enfoque** | Todo bloqueado de 15 min a 3 h, sin pausas ni límite diario. No se puede cortar antes. Botón en la pantalla principal. |
-| **Temas y widgets extra** | Próximamente. |
+| **Color del tema** | Elige el color de "Protegido", los widgets y las barras de estadísticas (verde, azul, violeta, ámbar o rosa). Los avisos siguen en rojo. |
+| **Widget de estadísticas** | Racha, bloqueos de hoy y de los últimos 7 días en la pantalla de inicio. |
 
 ## Cuánto cuesta
 

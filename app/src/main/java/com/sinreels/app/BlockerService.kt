@@ -38,6 +38,7 @@ class BlockerService : AccessibilityService() {
         running = true
         Log.i(TAG, "conectado #${System.identityHashCode(this)}")
         Notifier.cancelDisabledWarning(this)
+        DetectionRulesStore.apply(this)
         WatchdogJob.schedule(this)
         // Si Android reinicia el servicio con un vídeo corto ya en pantalla (sin eventos
         // nuevos), se revisa enseguida: así sigue bloqueando o descontando del límite.
@@ -382,7 +383,28 @@ class BlockerService : AccessibilityService() {
         super.onDestroy()
     }
 
+    /** Resumen anónimo de la app vigilada que hay en pantalla (o null si no hay ninguna). */
+    private fun capture(version: String): String? {
+        val roots = mutableListOf<AccessibilityNodeInfo>()
+        rootInActiveWindow?.let { roots.add(it) }
+        runCatching { windows.mapNotNullTo(roots) { it.root } }
+        val cfg = BlockSettings.config(this)
+        for (root in roots) {
+            val pkg = root.packageName?.toString() ?: continue
+            if (pkg == packageName || !Detector.isWatched(pkg) || pkg in Detector.LAUNCHER_PACKAGES ||
+                pkg in Detector.SETTINGS_PACKAGES) continue
+            val node = A11yNode(root)
+            val hit = Detector.check(pkg, node, deep = true, igExplore = cfg.igBlockExplore)
+            val appVersion = runCatching { packageManager.getPackageInfo(pkg, 0).versionName }.getOrNull()
+            return ScreenJson.report(pkg, appVersion, version, hit, node)
+        }
+        return null
+    }
+
     companion object {
+        /** Para el botón "Guardar resumen" del informe de fallos. */
+        fun captureReport(version: String): String? = runCatching { live?.capture(version) }.getOrNull()
+
         @Volatile var running = false
         private val IG_GATE = IgReelGate()
         @Volatile private var live: BlockerService? = null

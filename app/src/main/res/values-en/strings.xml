@@ -206,7 +206,7 @@
         <item quantity="other">You already used Plus for free: %d days left.</item>
     </plurals>
     <string name="plus_coming_title">What Plus includes</string>
-    <string name="plus_coming_list">• Profiles with their own schedule (work, study, night)\n• Block your own websites\n• Months of statistics and CSV export\n• Monthly summary\n• Daily automatic backup\n• Your own phrase for pauses\n• Focus session: everything blocked for a while, no pauses\n• Coming soon: extra themes and widgets</string>
+    <string name="plus_coming_list">• Profiles with their own schedule (work, study, night)\n• Block your own websites\n• Months of statistics and CSV export\n• Monthly summary\n• Daily automatic backup\n• Your own phrase for pauses\n• Focus session: everything blocked for a while, no pauses\n• Theme color and stats widget</string>
     <string name="plus_coming_note">While Plus is free, you get everything at no cost. What you already used (blocking, pauses, schedule, daily limit, statistics, widget…) stays free forever.</string>
     <string name="plus_intro_title">New: SinReels Plus</string>
     <string name="plus_intro_text">SinReels Plus has optional extra features (Settings and Statistics). For now they are free for everyone and, if it ever becomes paid, existing users will get 30 days of grace.</string>
@@ -265,4 +265,44 @@
     <string name="profile_opt_total_long">Total block (no daily limit or exceptions)</string>
     <string name="profile_opt_no_pauses_long">No pauses</string>
     <string name="profile_no_pause">A no-pause profile is running.</string>
+
+    <!-- Detección: reglas importadas e informe de fallos -->
+    <string name="detect_title">Detection</string>
+    <string name="detect_builtin">Uses the built-in rules of this version.</string>
+    <string name="detect_extra">Built-in rules + %1$d imported (version %2$d).</string>
+    <string name="detect_import">Import detection rules</string>
+    <string name="detect_clear">Remove imported rules</string>
+    <string name="detect_imported">Rules imported. They only add: they never remove anything.</string>
+    <string name="detect_invalid">That file is not a valid SinReels rules file.</string>
+    <string name="report_detail">A Reel or Short isn\'t blocked, or something is blocked that shouldn\'t be? You can send a summary of that screen with no personal data.</string>
+    <string name="report_btn">Report a problem</string>
+    <string name="report_howto">1. Open the screen that fails (for example, the Reel that wasn\'t blocked).\n2. Pull down notifications and tap \"Save summary\" on the SinReels notice.\n3. Choose how to share it (email, GitHub…).\n\nThe summary only contains the screen\'s internal names: no users, messages or texts.</string>
+    <string name="report_channel">Problem reports</string>
+    <string name="report_armed_title">Report a problem: ready</string>
+    <string name="report_armed_text">Open the screen that fails and tap \"Save summary\".</string>
+    <string name="report_capture">Save summary</string>
+    <string name="report_nothing">No watched app on screen (is SinReels on?).</string>
+    <string name="report_subject">SinReels: detection problem</string>
+    <string name="report_intro">Summary of a screen with no personal data. You can paste it at https://github.com/GabrielLimardo/sinreels/issues</string>
+    <string name="report_share">Share summary</string>
+    <!-- Accesibilidad -->
+    <string name="a11y_remove">Remove %1$s</string>
+
+    <!-- Plus: color del tema y widget de estadísticas -->
+    <string name="ws_streak">Streak</string>
+    <string name="ws_today">Today</string>
+    <string name="ws_week">7 days</string>
+    <string name="widget_stats_description">Plus: streak and blocks today and this week</string>
+    <string name="widget_stats_label">SinReels: stats</string>
+    <string name="theme_title">Theme color</string>
+    <string name="theme_btn">Color: %1$s</string>
+    <string name="theme_widget_hint">Changes the color of \"Protected\", the widgets and the bars. Warnings stay red.</string>
+    <string-array name="theme_names">
+        <item>Default</item>
+        <item>Green</item>
+        <item>Blue</item>
+        <item>Violet</item>
+        <item>Amber</item>
+        <item>Pink</item>
+    </string-array>
 </resources>

@@ -1,0 +1,22 @@
+{
+ "sinreels_fixture": 1,
+ "pkg": "com.google.android.youtube",
+ "app_version": "sintético",
+ "expect": "YOUTUBE_SHORTS",
+ "deep": true,
+ "ig_explore": false,
+ "note": "Reproductor de Shorts",
+ "tree": {
+  "id": "root",
+  "children": [
+   {
+    "id": "com.google.android.youtube:id/reel_watch_player",
+    "children": [
+     {
+      "id": "com.google.android.youtube:id/reel_player_overlay"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -78,7 +78,7 @@ object Detector {
 
     // Fragmentos de ID de vista que solo aparecen cuando el reproductor de Reels está en pantalla.
     // (Ojo: en Instagram "reel_viewer" son las Historias, por eso no se usa.)
-    private val INSTAGRAM_REEL_IDS = listOf(
+    private val BUILTIN_IG_REEL_IDS = listOf(
         "clips_viewer_view_pager",
         "clips_viewer_container",
         "clips_video_container",
@@ -88,11 +88,11 @@ object Detector {
 
     // Respaldo: fragmentos más amplios por si una actualización renombra los IDs de arriba
     // (p. ej. "clips_viewer_view_pager_v2"). Solo se buscan al cambiar de pantalla.
-    private val INSTAGRAM_FALLBACK = listOf("clips_viewer", "clips_video", "clips_ufi", "clips_media")
-    private val YOUTUBE_FALLBACK = listOf("reel_player", "reel_watch", "shorts_player", "shorts_video")
+    private val BUILTIN_IG_FALLBACK = listOf("clips_viewer", "clips_video", "clips_ufi", "clips_media")
+    private val BUILTIN_YT_FALLBACK = listOf("reel_player", "reel_watch", "shorts_player", "shorts_video")
 
     // En YouTube, la estantería de Shorts del inicio ("reel_shelf") no se bloquea; solo el reproductor.
-    private val YOUTUBE_SHORTS_IDS = listOf(
+    private val BUILTIN_YT_SHORTS_IDS = listOf(
         "reel_recycler",
         "reel_player_page_container",
         "reel_watch_player",
@@ -108,7 +108,7 @@ object Detector {
         "com.kiwibrowser.browser", "org.chromium.chrome",
     )
 
-    private val BLOCKED_URL_PATTERNS = listOf(
+    private val BUILTIN_URL_PATTERNS = listOf(
         Regex("""(^|[/.])tiktok\.com"""),
         Regex("""instagram\.com/(reels?|reel)/"""),
         Regex("""instagram\.com/reels"""),
@@ -161,6 +161,26 @@ object Detector {
      * versión "full": Google Play no permite usar accesibilidad para eso.
      */
     @Volatile var protectSettings = true
+
+    // --- Reglas efectivas: las integradas + las importadas (que solo suman; ver DetectionRules) ---
+    @Volatile private var INSTAGRAM_REEL_IDS = BUILTIN_IG_REEL_IDS
+    @Volatile private var INSTAGRAM_FALLBACK = BUILTIN_IG_FALLBACK
+    @Volatile private var YOUTUBE_SHORTS_IDS = BUILTIN_YT_SHORTS_IDS
+    @Volatile private var YOUTUBE_FALLBACK = BUILTIN_YT_FALLBACK
+    @Volatile private var BLOCKED_URL_PATTERNS = BUILTIN_URL_PATTERNS
+
+    /** Reglas importadas en este momento (vacío = solo las integradas). */
+    @Volatile var extraRules: DetectionRules = DetectionRules.EMPTY
+        private set
+
+    fun setExtraRules(r: DetectionRules) {
+        extraRules = r
+        INSTAGRAM_REEL_IDS = (BUILTIN_IG_REEL_IDS + r.igReelIds).distinct()
+        INSTAGRAM_FALLBACK = (BUILTIN_IG_FALLBACK + r.igFallback).distinct()
+        YOUTUBE_SHORTS_IDS = (BUILTIN_YT_SHORTS_IDS + r.ytShortsIds).distinct()
+        YOUTUBE_FALLBACK = (BUILTIN_YT_FALLBACK + r.ytFallback).distinct()
+        BLOCKED_URL_PATTERNS = BUILTIN_URL_PATTERNS + r.urlPatterns.mapNotNull { runCatching { Regex(it) }.getOrNull() }
+    }
 
     /** Plus: webs propias (las fija el servicio desde Ajustes; vacío sin Plus). */
     @Volatile var customSites: Set<String> = emptySet()
@@ -238,6 +258,17 @@ object Detector {
         "folgen", "ebenfalls folgen", "segui", "segui anche tu", "suivre", "suivre en retour", "seguir de volta")
     // Nombre de usuario: al menos una letra (si no, "108" Me gusta pasaría por un autor).
     private val USERNAME = Regex("""^(?=[a-z0-9._]*[a-z])[a-z0-9._]{2,30}$""")
+
+    /**
+     * Para el informe de fallos: devuelve la etiqueta solo si es una palabra conocida y pública
+     * (pestañas, "Seguir"...). Cualquier otro texto (nombres, mensajes) se descarta.
+     */
+    fun safeLabel(s: CharSequence?): String? {
+        val t = s?.toString()?.lowercase()?.trim() ?: return null
+        val known = IG_HOME_WORDS + IG_DIRECT_WORDS + IG_REELS_TAB_WORDS + IG_SEARCH_WORDS +
+            FACEBOOK_TAB_WORDS + SNAPCHAT_TAB_WORDS + FOLLOW_WORDS
+        return t.takeIf { known.any { w -> t == w || t.startsWith("$w ") } }
+    }
 
     /** Pantalla de Instagram sin Reel: ¿inicio, un chat o algo más? */
     fun igPlace(root: ScreenNode): IgPlace = when {
