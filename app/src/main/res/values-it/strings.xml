@@ -192,4 +192,20 @@
     <string name="sensitive_channel">App che chiedono di chiudere l\'accessibilità</string>
     <string name="sensitive_notice_title">SinReels spento per poco</string>
     <string name="sensitive_notice_text">Si riaccende da solo quando esci dall\'app.</string>
+
+    <!-- SinReels Plus y donaciones -->
+    <string name="plus_title">SinReels Plus</string>
+    <string name="plus_included">Incluso in questa versione.</string>
+    <string name="plus_owned">Acquistato. Grazie per il tuo sostegno a SinReels!</string>
+    <string name="plus_free_all">Per ora, incluso gratis per tutti.</string>
+    <string name="plus_locked">Acquisto unico, senza abbonamento. Le funzioni di base restano sempre gratis.</string>
+    <string name="plus_buy">Acquista Plus (%1$s)</string>
+    <string name="donate_note">SinReels ti è utile? Puoi fare una donazione. Non sblocca nulla: aiuta a mantenerla senza pubblicità.</string>
+    <string name="donate_btn">Dona %1$s</string>
+    <string name="store_thanks">Grazie per il tuo sostegno!</string>
+    <plurals name="plus_grace">
+        <item quantity="one">Usavi già Plus gratis: ti resta %d giorno.</item>
+        <item quantity="many">Usavi già Plus gratis: ti restano %d giorni.</item>
+        <item quantity="other">Usavi già Plus gratis: ti restano %d giorni.</item>
+    </plurals>
 </resources>

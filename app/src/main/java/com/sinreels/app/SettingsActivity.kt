@@ -36,7 +36,14 @@ class SettingsActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
+        Store.onChange = { if (!isFinishing) render() }
+        Store.refresh(this)
         render()
+    }
+
+    override fun onPause() {
+        super.onPause()
+        Store.onChange = null
     }
 
     // ---------------------------------------------------------------- pantalla
@@ -161,6 +168,9 @@ class SettingsActivity : Activity() {
                 }
             })
         })
+
+        // SinReels Plus y donaciones
+        list.addView(plusCard())
 
         // Copia de seguridad
         list.addView(card(getString(R.string.set_backup)).apply {
@@ -296,6 +306,37 @@ class SettingsActivity : Activity() {
 
     private fun phraseShort(words: Int): String =
         if (words == 0) getString(R.string.phrase_short_fixed) else getString(R.string.phrase_short_random, words)
+
+    /** Estado de Plus (solo extras; lo básico es gratis siempre) y donaciones. */
+    private fun plusCard() = card(getString(R.string.plus_title)).apply {
+        val st = Premium.state(this@SettingsActivity)
+        val grace = Premium.graceDaysLeft(this@SettingsActivity)
+        val status = when {
+            BuildConfig.PREMIUM_FREE -> getString(R.string.plus_included)
+            st.owned -> getString(R.string.plus_owned)
+            st.active != true -> getString(R.string.plus_free_all)
+            grace > 0 -> resources.getQuantityString(R.plurals.plus_grace, grace, grace)
+            else -> getString(R.string.plus_locked)
+        }
+        addView(text(status, 14f, muted = true))
+        val offer = Store.plusOffer()
+        if (offer != null && !st.owned && st.active == true) {
+            addView(Button(this@SettingsActivity).apply {
+                text = getString(R.string.plus_buy, offer.price)
+                setOnClickListener { Store.buy(this@SettingsActivity, offer.id) }
+            })
+        }
+        val donations = Store.donations()
+        if (donations.isNotEmpty()) {
+            addView(text(getString(R.string.donate_note), 14f, muted = true).apply { setPadding(0, dp(10), 0, 0) })
+            donations.forEach { d ->
+                addView(Button(this@SettingsActivity).apply {
+                    text = getString(R.string.donate_btn, d.price)
+                    setOnClickListener { Store.buy(this@SettingsActivity, d.id) }
+                })
+            }
+        }
+    }
 
     // ---------------------------------------------------------------- piezas
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()

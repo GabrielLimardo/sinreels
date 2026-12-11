@@ -190,4 +190,19 @@
     <string name="sensitive_channel">Apps that ask to close accessibility</string>
     <string name="sensitive_notice_title">SinReels briefly off</string>
     <string name="sensitive_notice_text">It turns back on by itself when you leave the app.</string>
+
+    <!-- SinReels Plus y donaciones -->
+    <string name="plus_title">SinReels Plus</string>
+    <string name="plus_included">Included in this version.</string>
+    <string name="plus_owned">Purchased. Thanks for supporting SinReels!</string>
+    <string name="plus_free_all">For now, included for free for everyone.</string>
+    <string name="plus_locked">One-time purchase, no subscription. The basics stay free forever.</string>
+    <string name="plus_buy">Buy Plus (%1$s)</string>
+    <string name="donate_note">Is SinReels useful to you? You can donate. It unlocks nothing: it helps keep it ad-free.</string>
+    <string name="donate_btn">Donate %1$s</string>
+    <string name="store_thanks">Thanks for your support!</string>
+    <plurals name="plus_grace">
+        <item quantity="one">You already used Plus for free: %d day left.</item>
+        <item quantity="other">You already used Plus for free: %d days left.</item>
+    </plurals>
 </resources>

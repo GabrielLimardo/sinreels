@@ -190,4 +190,19 @@
     <string name="sensitive_channel">Apps, die das Schließen der Bedienungshilfen verlangen</string>
     <string name="sensitive_notice_title">SinReels kurz aus</string>
     <string name="sensitive_notice_text">Schaltet sich von selbst wieder ein, wenn du die App verlässt.</string>
+
+    <!-- SinReels Plus y donaciones -->
+    <string name="plus_title">SinReels Plus</string>
+    <string name="plus_included">In dieser Version enthalten.</string>
+    <string name="plus_owned">Gekauft. Danke, dass du SinReels unterstützt!</string>
+    <string name="plus_free_all">Vorerst für alle kostenlos enthalten.</string>
+    <string name="plus_locked">Einmalkauf, kein Abo. Die Grundfunktionen bleiben immer kostenlos.</string>
+    <string name="plus_buy">Plus kaufen (%1$s)</string>
+    <string name="donate_note">Hilft dir SinReels? Du kannst spenden. Es schaltet nichts frei: Es hilft, die App werbefrei zu halten.</string>
+    <string name="donate_btn">%1$s spenden</string>
+    <string name="store_thanks">Danke für deine Unterstützung!</string>
+    <plurals name="plus_grace">
+        <item quantity="one">Du hast Plus bereits kostenlos genutzt: noch %d Tag.</item>
+        <item quantity="other">Du hast Plus bereits kostenlos genutzt: noch %d Tage.</item>
+    </plurals>
 </resources>

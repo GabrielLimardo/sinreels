@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Versión play: Play Billing habla con la app de Play Store por IPC; no necesita internet.
+  Se quita cualquier permiso de red que pudiera añadir una biblioteca, para mantener la
+  promesa de privacidad ("SinReels no tiene permiso de internet").
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
+</manifest>

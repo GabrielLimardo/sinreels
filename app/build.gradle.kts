@@ -60,7 +60,7 @@ android {
         create("play") {
             dimension = "dist"
             buildConfigField("boolean", "ANTI_TAMPER", "false")
-            // En Google Play premium es una compra única opcional (Play Billing, pendiente).
+            // En Google Play, Plus se activa desde la Play Console (producto "plus"); ver Store.kt.
             buildConfigField("boolean", "PREMIUM_FREE", "false")
             signingConfig = signingConfigs.findByName("upload")
         }
@@ -83,6 +83,8 @@ android {
 }
 
 dependencies {
+    // Solo en la versión play: compras de SinReels Plus y donaciones (sin internet ni backend).
+    "playImplementation"("com.android.billingclient:billing:8.3.0")
     testImplementation("junit:junit:4.13.2")
     // org.json real en los tests de JVM (en Android ya viene incluido).
     testImplementation("org.json:json:20240303")
