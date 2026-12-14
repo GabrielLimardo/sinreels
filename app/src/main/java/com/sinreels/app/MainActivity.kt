@@ -148,6 +148,7 @@ class MainActivity : Activity() {
         val target = Phrase.targetFor(words, custom, lang = resources.configuration.locales[0].language)
         val input = EditText(this).apply {
             hint = if (words == 0) target else getString(R.string.phrase_hint)
+            gravity = android.view.Gravity.CENTER_HORIZONTAL
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS or
                 InputType.TYPE_TEXT_FLAG_MULTI_LINE
             // Sin copiar y pegar: hay que escribirlo.
@@ -171,6 +172,13 @@ class MainActivity : Activity() {
             }
             .setNegativeButton(R.string.phrase_cancel, null)
             .show()
+            .also { d ->
+                // Mensaje y frase centrados.
+                d.findViewById<android.widget.TextView>(android.R.id.message)?.apply {
+                    gravity = android.view.Gravity.CENTER_HORIZONTAL
+                    textAlignment = android.view.View.TEXT_ALIGNMENT_CENTER
+                }
+            }
     }
 
     /** Plus: sesión de enfoque. Endurece, así que se puede empezar siempre (salvo en pausa). */
