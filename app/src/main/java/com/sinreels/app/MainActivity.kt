@@ -159,10 +159,44 @@ class MainActivity : Activity() {
         }
         val ask = if (words == 0) getString(R.string.phrase_ask_fixed, minutes)
             else getString(R.string.phrase_ask_random, minutes, words)
+        val d = resources.displayMetrics.density
+        fun px(v: Int) = (v * d).toInt()
+        fun label(text: String, sp: Float, bold: Boolean = false, alpha: Float = 1f) = TextView(this).apply {
+            this.text = text
+            textSize = sp
+            gravity = android.view.Gravity.CENTER
+            textAlignment = View.TEXT_ALIGNMENT_CENTER
+            this.alpha = alpha
+            if (bold) setTypeface(typeface, android.graphics.Typeface.BOLD)
+        }
+        val card = label(target, 20f, bold = true).apply {
+            setPadding(px(16), px(14), px(16), px(14))
+            background = android.graphics.drawable.GradientDrawable().apply {
+                cornerRadius = px(14).toFloat()
+                setColor(0x22808080)
+            }
+        }
+        input.setPadding(px(12), px(12), px(12), px(12))
+        val content = android.widget.LinearLayout(this).apply {
+            orientation = android.widget.LinearLayout.VERTICAL
+            setPadding(px(24), px(24), px(24), px(8))
+            fun gap(h: Int) = addView(View(this@MainActivity), android.widget.LinearLayout.LayoutParams(1, px(h)))
+            addView(label(getString(R.string.phrase_title), 20f, bold = true))
+            gap(10)
+            addView(label(ask, 15f, alpha = 0.8f))
+            gap(16)
+            addView(card, android.widget.LinearLayout.LayoutParams(
+                android.widget.LinearLayout.LayoutParams.MATCH_PARENT,
+                android.widget.LinearLayout.LayoutParams.WRAP_CONTENT))
+            gap(12)
+            addView(input, android.widget.LinearLayout.LayoutParams(
+                android.widget.LinearLayout.LayoutParams.MATCH_PARENT,
+                android.widget.LinearLayout.LayoutParams.WRAP_CONTENT))
+            gap(8)
+            addView(label(getString(R.string.phrase_starts), 13f, alpha = 0.6f))
+        }
         AlertDialog.Builder(this)
-            .setTitle(R.string.phrase_title)
-            .setMessage(ask + "\n\n\"" + target + "\"\n\n" + getString(R.string.phrase_starts))
-            .setView(input)
+            .setView(content)
             .setPositiveButton(R.string.phrase_continue) { _, _ ->
                 if (Phrase.matches(target, input.text.toString())) {
                     beginPause(minutes, phraseConfirmed = true)
@@ -172,13 +206,6 @@ class MainActivity : Activity() {
             }
             .setNegativeButton(R.string.phrase_cancel, null)
             .show()
-            .also { d ->
-                // Mensaje y frase centrados.
-                d.findViewById<android.widget.TextView>(android.R.id.message)?.apply {
-                    gravity = android.view.Gravity.CENTER_HORIZONTAL
-                    textAlignment = android.view.View.TEXT_ALIGNMENT_CENTER
-                }
-            }
     }
 
     /** Plus: sesión de enfoque. Endurece, así que se puede empezar siempre (salvo en pausa). */
