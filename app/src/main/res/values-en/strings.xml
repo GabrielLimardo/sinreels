@@ -193,6 +193,7 @@
 
     <!-- SinReels Plus y donaciones -->
     <string name="plus_title">SinReels Plus</string>
+    <string name="terms_link">Terms and refunds</string>
     <string name="plus_included">Included in this version.</string>
     <string name="plus_owned">Purchased. Thanks for supporting SinReels!</string>
     <string name="plus_free_all">For now, included for free for everyone.</string>

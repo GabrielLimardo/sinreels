@@ -396,6 +396,14 @@ class SettingsActivity : Activity() {
                 setOnClickListener { Store.buy(this@SettingsActivity, offer.id) }
             })
         }
+        addView(Button(this@SettingsActivity).apply {
+            text = getString(R.string.terms_link)
+            setOnClickListener {
+                try {
+                    startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://gabriellimardo.github.io/sinreels/terms.html")))
+                } catch (e: Exception) { }
+            }
+        })
         val donations = Store.donations()
         if (donations.isNotEmpty()) {
             addView(text(getString(R.string.donate_note), 14f, muted = true).apply { setPadding(0, dp(10), 0, 0) })
