@@ -313,6 +313,8 @@ Las opiniones, revisiones y mejoras son bienvenidas:
 - Respeta la regla de oro: aflojar el bloqueo solo debe poder hacerse durante una pausa.
 
 ## Licencia
+[Términos y reembolsos](terms.html) · [Privacidad](privacy-policy.html) · [Licencias de terceros](docs/licencias.md)
+
 [GPL-3.0](LICENSE). Puedes usar, estudiar y modificar SinReels; las versiones modificadas que distribuyas deben seguir siendo de código abierto bajo la misma licencia.
 
 ---
