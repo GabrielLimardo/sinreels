@@ -22,6 +22,7 @@ class WatchdogJob : JobService() {
             !BlockerService.running -> Notifier.showDisabledWarning(this, disconnected = true)
         }
         // Tiempo de uso, resumen semanal y widget (rápido; todo local).
+        runCatching { SensitiveApps.publishShortcuts(this) }
         runCatching { UsageTime.snapshot(this) }
         runCatching { WeeklySummary.maybeSend(this) }
         runCatching { MonthlySummary.maybeSend(this) }

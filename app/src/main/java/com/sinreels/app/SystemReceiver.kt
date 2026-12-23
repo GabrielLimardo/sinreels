@@ -16,6 +16,7 @@ class SystemReceiver : BroadcastReceiver() {
             Intent.ACTION_LOCKED_BOOT_COMPLETED, Intent.ACTION_BOOT_COMPLETED -> {
                 PauseManager.get(context).status() // aplica las reglas de reinicio
                 SensitiveApps.onBoot(context)      // nunca seguir apagado tras reiniciar
+                runCatching { SensitiveApps.publishShortcuts(context) }
                 Focus.checkpoint(context)          // el tiempo apagado no cuenta
                 WatchdogJob.schedule(context)
             }

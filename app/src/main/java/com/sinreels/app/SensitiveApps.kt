@@ -27,10 +27,10 @@ import android.util.Log
 import android.widget.Toast
 
 /**
- * Atajos "Abrir Klarna" (ver [SensitiveRules]). Solo existen si SinReels puede volver a
+ * Apagado al abrir Klarna y atajo "Abrir Klarna" (ver [SensitiveRules]). Solo existen si SinReels puede volver a
  * encenderse solo: necesita WRITE_SECURE_SETTINGS (se da una vez por adb, solo en la
  * versión "full") y "Acceso a uso" (para saber cuándo sales de la app). Si falta algo,
- * no hay atajo y desactivar SinReels sigue exigiendo una pausa.
+ * no hay atajo ni apagado automático, y desactivar SinReels sigue exigiendo una pausa.
  */
 object SensitiveApps {
     private const val TAG = "SinReels"
@@ -38,6 +38,10 @@ object SensitiveApps {
     private const val K_TARGET = "target"
     private const val K_START = "start_elapsed"
     private const val K_START_WALL = "start_wall"
+    private const val K_END = "end_elapsed"
+    private const val K_END_LIMIT = "end_by_limit"
+
+    @Volatile private var lastAuto: Long? = null
 
     private fun prefs(ctx: Context) = ctx.createDeviceProtectedStorageContext()
         .getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -78,8 +82,30 @@ object SensitiveApps {
         return true
     }
 
+    /**
+     * El servicio vio abrirse [pkg] desde su icono: se hace lo mismo que con el atajo. Solo se
+     * usa el nombre del paquete; nunca se lee la pantalla de estas apps.
+     */
+    fun onOpened(ctx: Context, pkg: String) {
+        val now = SystemClock.elapsedRealtime()
+        val p = prefs(ctx)
+        val sinceEnd = if (p.contains(K_END)) now - p.getLong(K_END, 0L) else null
+        if (!SensitiveRules.shouldAutoStart(pkg, lastAuto?.let { now - it }, sinceEnd)) return
+        if (!available(ctx, pkg)) return
+        lastAuto = now
+        val restart = SensitiveRules.shouldRestartApp(p.getBoolean(K_END_LIMIT, false), sinceEnd)
+        runCatching {
+            ctx.startActivity(
+                Intent(ctx, SensitiveLaunchActivity::class.java)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    .putExtra(SensitiveLaunchActivity.EXTRA_PKG, pkg)
+                    .putExtra(SensitiveLaunchActivity.EXTRA_RESTART, restart)
+            )
+        }.onFailure { Log.i(TAG, "no se pudo apagar para $pkg: $it") }
+    }
+
     /** Vuelve a encender SinReels y termina la sesión. */
-    fun reenable(ctx: Context) {
+    fun reenable(ctx: Context, byLimit: Boolean = false) {
         val cr = ctx.contentResolver
         runCatching {
             val cur = Settings.Secure.getString(cr, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES)
@@ -87,7 +113,10 @@ object SensitiveApps {
                 SensitiveRules.withService(cur, me(ctx)))
             Settings.Secure.putInt(cr, Settings.Secure.ACCESSIBILITY_ENABLED, 1)
         }.onFailure { Log.i(TAG, "no se pudo reactivar: $it") }
-        clear(ctx)
+        prefs(ctx).edit().clear()
+            .putLong(K_END, SystemClock.elapsedRealtime())
+            .putBoolean(K_END_LIMIT, byLimit)
+            .commit()
         Log.i(TAG, "reactivado")
     }
 
@@ -100,7 +129,10 @@ object SensitiveApps {
         val elapsed = SystemClock.elapsedRealtime() - p.getLong(K_START, 0L)
         val fg = lastForeground(ctx, p.getLong(K_START_WALL, 0L))
         val action = SensitiveRules.decide(elapsed, target, fg?.first, fg?.second, ctx.packageName)
-        if (action == SensitiveRules.Action.REENABLE) { reenable(ctx); return false }
+        if (action == SensitiveRules.Action.REENABLE) {
+            reenable(ctx, byLimit = elapsed >= SensitiveRules.MAX_MS && fg?.first == target)
+            return false
+        }
         return true
     }
 
@@ -123,6 +155,7 @@ object SensitiveApps {
 
     /** Atajos al mantener pulsado el icono de SinReels (y que se pueden fijar en el inicio). */
     fun publishShortcuts(ctx: Context) {
+        BlockerService.refreshSensitiveApps() // los permisos pueden haber cambiado
         if (Build.VERSION.SDK_INT < 25) return
         val sm = ctx.getSystemService(ShortcutManager::class.java) ?: return
         val list = SensitiveRules.PACKAGES.filterKeys { available(ctx, it) }.map { (pkg, name) ->
@@ -155,16 +188,35 @@ class SensitiveLaunchActivity : Activity() {
             return
         }
         Toast.makeText(this, getString(R.string.sensitive_started, name), Toast.LENGTH_SHORT).show()
-        // Un instante para que Android desconecte el servicio antes de que la app lo compruebe.
-        Handler(Looper.getMainLooper()).postDelayed({
-            packageManager.getLaunchIntentForPackage(pkg)?.let {
-                startActivity(it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        // Se abre la app solo cuando Android ya desconectó el servicio (Klarna lo comprueba al
+        // arrancar). Un retardo fijo fallaba a veces si el sistema tardaba en desconectarlo.
+        val restart = intent.getBooleanExtra(EXTRA_RESTART, false)
+        val handler = Handler(Looper.getMainLooper())
+        val t0 = SystemClock.elapsedRealtime()
+        val launch = object : Runnable {
+            override fun run() {
+                val waited = SystemClock.elapsedRealtime() - t0
+                if (BlockerService.running && waited < SensitiveRules.UNBIND_WAIT_MS) {
+                    handler.postDelayed(this, 100)
+                    return
+                }
+                // Margen extra para que el gestor de accesibilidad actualice su estado.
+                handler.postDelayed({
+                    val flags = Intent.FLAG_ACTIVITY_NEW_TASK or
+                        (if (restart) Intent.FLAG_ACTIVITY_CLEAR_TASK else 0)
+                    packageManager.getLaunchIntentForPackage(pkg)?.let { startActivity(it.addFlags(flags)) }
+                    finish()
+                }, SensitiveRules.SETTLE_MS)
             }
-            finish()
-        }, 600)
+        }
+        handler.postDelayed(launch, 300)
     }
 
-    companion object { const val EXTRA_PKG = "pkg" }
+    companion object {
+        const val EXTRA_PKG = "pkg"
+        /** Abrir la app desde cero (ya estaba abierta y vio SinReels activo). */
+        const val EXTRA_RESTART = "restart"
+    }
 }
 
 /**

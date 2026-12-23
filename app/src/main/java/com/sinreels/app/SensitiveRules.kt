@@ -2,8 +2,8 @@ package com.sinreels.app
 
 /**
  * Apps que se niegan a funcionar con un servicio de accesibilidad activo (p. ej. Klarna).
- * El atajo "Abrir Klarna" apaga SinReels, abre la app y lo vuelve a encender en cuanto
- * sales de ella. Lógica pura (testeable en la JVM); la parte de Android está en [SensitiveApps].
+ * Al abrir Klarna (desde su icono o con el atajo "Abrir Klarna"), SinReels se apaga, abre la
+ * app y se vuelve a encender en cuanto sales de ella. Lógica pura (testeable en la JVM); la parte de Android está en [SensitiveApps].
  */
 object SensitiveRules {
     /** Paquete -> nombre visible. Solo apps verificadas que lo piden. */
@@ -14,11 +14,38 @@ object SensitiveRules {
     /** Tope duro: pase lo que pase, a los 15 min SinReels vuelve a estar encendido. */
     const val MAX_MS = 15 * 60_000L
     /** Tiempo que se le da a la app para abrirse antes de exigir que esté en primer plano. */
-    const val GRACE_MS = 8_000L
+    const val GRACE_MS = 20_000L
+    /** Máximo que se espera a que Android desconecte SinReels antes de abrir la app. */
+    const val UNBIND_WAIT_MS = 3_000L
+    /** Pausa extra tras la desconexión, antes de abrir la app. */
+    const val SETTLE_MS = 500L
     /** Cada cuánto se mira qué app está delante. */
     const val POLL_MS = 2_000L
 
+    /** Tiempo mínimo entre dos apagados automáticos (una apertura genera varios eventos). */
+    const val AUTO_DEBOUNCE_MS = 5_000L
+    /** Tras volver a encenderse, ignora los últimos eventos de la app que se está cerrando. */
+    const val AUTO_COOLDOWN_MS = 2_000L
+    /** Tras el tope de 15 min, durante este rato no se reinicia la app (podrías estar pagando). */
+    const val KEEP_STATE_MS = 5 * 60_000L
+
     enum class Action { KEEP_OFF, REENABLE }
+
+    /**
+     * ¿Apagar SinReels porque se acaba de ver [pkg]? Tiempos en ms desde el último apagado
+     * automático y desde la última vez que se volvió a encender (null si no consta).
+     */
+    fun shouldAutoStart(pkg: String, sinceAutoMs: Long?, sinceEndMs: Long?): Boolean =
+        pkg in PACKAGES &&
+            (sinceAutoMs == null || sinceAutoMs !in 0 until AUTO_DEBOUNCE_MS) &&
+            (sinceEndMs == null || sinceEndMs !in 0 until AUTO_COOLDOWN_MS)
+
+    /**
+     * ¿Abrir la app desde cero? Sí, para que repita su comprobación de accesibilidad; no si
+     * SinReels se encendió hace poco por el tope de tiempo y seguías dentro de ella.
+     */
+    fun shouldRestartApp(endedByLimit: Boolean, sinceEndMs: Long?): Boolean =
+        !(endedByLimit && sinceEndMs != null && sinceEndMs in 0 until KEEP_STATE_MS)
 
     /**
      * ¿Seguir apagado? [fgPkg]/[fgClass]: última app que pasó a primer plano desde que empezó

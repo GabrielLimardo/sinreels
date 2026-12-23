@@ -38,6 +38,7 @@ class BlockerService : AccessibilityService() {
         running = true
         Log.i(TAG, "conectado #${System.identityHashCode(this)}")
         Notifier.cancelDisabledWarning(this)
+        SensitiveApps.publishShortcuts(this) // vuelve a publicar el atajo si se perdió
         DetectionRulesStore.apply(this)
         WatchdogJob.schedule(this)
         // Si Android reinicia el servicio con un vídeo corto ya en pantalla (sin eventos
@@ -48,10 +49,32 @@ class BlockerService : AccessibilityService() {
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
         event ?: return
         val pkg = event.packageName?.toString() ?: return
+        // Klarna y similares: apagarse sin leer nada de su pantalla.
+        if (pkg in SensitiveRules.PACKAGES) {
+            if (event.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) SensitiveApps.onOpened(this, pkg)
+            return
+        }
         // Ignora todo lo que no vigilamos: ahorra batería y no carga al sistema.
         if (pkg == packageName || !Detector.isWatched(pkg)) return
         val isNewScreen = event.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED
         handler.post { onEvent(pkg, isNewScreen) }
+    }
+
+    /**
+     * Pide a Android que avise también al abrir Klarna, solo si SinReels puede apagarse y
+     * volver a encenderse solo. No va en accessibility_config.xml para que ni la versión
+     * "play" ni quien no dio los permisos vigilen una app de pagos.
+     */
+    private fun watchSensitiveApps() {
+        runCatching {
+            val info = serviceInfo ?: return
+            val base = info.packageNames?.toSet() ?: return
+            val wanted = base - SensitiveRules.PACKAGES.keys +
+                SensitiveRules.PACKAGES.keys.filter { SensitiveApps.available(this, it) }
+            if (wanted == base) return
+            info.packageNames = wanted.toTypedArray()
+            serviceInfo = info
+        }.onFailure { Log.i(TAG, "no se pudo vigilar apps sensibles: $it") }
     }
 
     /** Se ejecuta en el hilo de trabajo. */
@@ -404,6 +427,9 @@ class BlockerService : AccessibilityService() {
     companion object {
         /** Para el botón "Guardar resumen" del informe de fallos. */
         fun captureReport(version: String): String? = runCatching { live?.capture(version) }.getOrNull()
+
+        /** Los permisos pueden haber cambiado: revisa si hay que atender a Klarna. */
+        fun refreshSensitiveApps() { live?.watchSensitiveApps() }
 
         @Volatile var running = false
         private val IG_GATE = IgReelGate()

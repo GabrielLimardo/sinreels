@@ -46,6 +46,25 @@ class SensitiveRulesTest {
         assertEquals(KEEP_OFF, d(20_000, "es.bancosantander.apps"))
     }
 
+    @Test fun abrirKlarnaApagaSolo() {
+        assertEquals(true, SensitiveRules.shouldAutoStart(klarna, null, null))
+        assertEquals(true, SensitiveRules.shouldAutoStart(klarna, 60_000, 60_000))
+        assertEquals(true, SensitiveRules.shouldAutoStart(klarna, -5, -5)) // móvil reiniciado
+        assertEquals(false, SensitiveRules.shouldAutoStart(Detector.INSTAGRAM, null, null))
+    }
+
+    @Test fun apagadoAutomaticoNoEntraEnBucle() {
+        assertEquals(false, SensitiveRules.shouldAutoStart(klarna, 1_000, null)) // varios eventos seguidos
+        assertEquals(false, SensitiveRules.shouldAutoStart(klarna, 60_000, 500)) // la app se está cerrando
+    }
+
+    @Test fun reiniciaKlarnaSalvoTrasElTope() {
+        assertEquals(true, SensitiveRules.shouldRestartApp(false, null))
+        assertEquals(true, SensitiveRules.shouldRestartApp(false, 3_000))
+        assertEquals(false, SensitiveRules.shouldRestartApp(true, 3_000))
+        assertEquals(true, SensitiveRules.shouldRestartApp(true, SensitiveRules.KEEP_STATE_MS))
+    }
+
     @Test fun listaDeServicios() {
         val me = "com.sinreels.app/com.sinreels.app.BlockerService"
         val ms = "com.microsoft.appmanager/com.microsoft.mmx.A11yService"
