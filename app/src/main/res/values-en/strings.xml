@@ -191,6 +191,21 @@
     <string name="sensitive_notice_title">SinReels briefly off</string>
     <string name="sensitive_notice_text">It turns back on by itself when you leave the app.</string>
 
+    <!-- Apps elegidas que apagan SinReels (solo full) -->
+    <string name="sens_title">Apps that turn SinReels off</string>
+    <string name="sens_detail">Some apps (banks, payments) will not open while an accessibility service is on. Pick which ones: SinReels turns off when you open them and back on when you leave.</string>
+    <string name="sens_klarna">Klarna (always included)</string>
+    <string name="sens_missing_secure">Disabled: the secure settings permission is missing (given once via adb).</string>
+    <string name="sens_missing_usage">Disabled: Usage access is missing.</string>
+    <string name="sens_missing_both">Disabled: the secure settings permission (given once via adb) and Usage access are missing.</string>
+    <string name="sens_add">Add apps</string>
+    <string name="sens_loading">Loading apps…</string>
+    <string name="sens_none">There are no more apps to add.</string>
+    <string name="sens_limit">Maximum %1$d apps.</string>
+    <string name="sens_pick_title">Choose apps</string>
+    <string name="sens_pick_ok">Add</string>
+    <string name="sens_note">Adding an app is only possible during a pause; removing one, always. Each one will flicker when opened and SinReels does not block while you use it. Instagram, TikTok, YouTube, Facebook, Snapchat, browsers and Settings cannot be chosen.</string>
+
     <!-- SinReels Plus y donaciones -->
     <string name="plus_title">SinReels Plus</string>
     <string name="terms_link">Terms and refunds</string>

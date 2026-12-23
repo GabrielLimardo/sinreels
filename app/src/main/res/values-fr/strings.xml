@@ -193,6 +193,21 @@
     <string name="sensitive_notice_title">SinReels éteint un instant</string>
     <string name="sensitive_notice_text">Il se rallume tout seul quand tu quittes l\'app.</string>
 
+    <!-- Apps elegidas que apagan SinReels (solo full) -->
+    <string name="sens_title">Applis qui éteignent SinReels</string>
+    <string name="sens_detail">Certaines applis (banques, paiements) ne s\'ouvrent pas si un service d\'accessibilité est actif. Choisissez lesquelles : SinReels s\'éteint à leur ouverture et se rallume quand vous les quittez.</string>
+    <string name="sens_klarna">Klarna (toujours incluse)</string>
+    <string name="sens_missing_secure">Désactivé : il manque l\'autorisation des paramètres sécurisés (donnée une fois via adb).</string>
+    <string name="sens_missing_usage">Désactivé : il manque l\'accès à l\'utilisation.</string>
+    <string name="sens_missing_both">Désactivé : il manque l\'autorisation des paramètres sécurisés (donnée une fois via adb) et l\'accès à l\'utilisation.</string>
+    <string name="sens_add">Ajouter des applis</string>
+    <string name="sens_loading">Chargement des applis…</string>
+    <string name="sens_none">Il n\'y a plus d\'applis à ajouter.</string>
+    <string name="sens_limit">Maximum %1$d applis.</string>
+    <string name="sens_pick_title">Choisir les applis</string>
+    <string name="sens_pick_ok">Ajouter</string>
+    <string name="sens_note">Ajouter une appli n\'est possible que pendant une pause ; la retirer, toujours. À l\'ouverture de chacune, un clignotement apparaît et, tant que vous l\'utilisez, SinReels ne bloque pas. Instagram, TikTok, YouTube, Facebook, Snapchat, les navigateurs et les Paramètres ne peuvent pas être choisis.</string>
+
     <!-- SinReels Plus y donaciones -->
     <string name="plus_title">SinReels Plus</string>
     <string name="terms_link">Conditions et remboursements</string>

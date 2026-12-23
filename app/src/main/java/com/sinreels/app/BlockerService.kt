@@ -50,7 +50,7 @@ class BlockerService : AccessibilityService() {
         event ?: return
         val pkg = event.packageName?.toString() ?: return
         // Klarna y similares: apagarse sin leer nada de su pantalla.
-        if (pkg in SensitiveRules.PACKAGES) {
+        if (pkg in SensitiveApps.packages(this)) {
             if (event.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) SensitiveApps.onOpened(this, pkg)
             return
         }
@@ -69,8 +69,8 @@ class BlockerService : AccessibilityService() {
         runCatching {
             val info = serviceInfo ?: return
             val base = info.packageNames?.toSet() ?: return
-            val wanted = base - SensitiveRules.PACKAGES.keys +
-                SensitiveRules.PACKAGES.keys.filter { SensitiveApps.available(this, it) }
+            val all = SensitiveApps.packages(this)
+            val wanted = base - all + all.filter { SensitiveApps.available(this, it) }
             if (wanted == base) return
             info.packageNames = wanted.toTypedArray()
             serviceInfo = info

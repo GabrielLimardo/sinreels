@@ -166,6 +166,9 @@ class SettingsActivity : Activity() {
             })
         })
 
+        // Apps que apagan SinReels (solo versión full)
+        if (BuildConfig.ANTI_TAMPER) list.addView(sensitiveCard(c))
+
         // Detección: reglas importadas e informe de fallos (gratis)
         list.addView(detectionCard())
 
@@ -339,6 +342,118 @@ class SettingsActivity : Activity() {
 
     private fun phraseShort(words: Int): String =
         if (words == 0) getString(R.string.phrase_short_fixed) else getString(R.string.phrase_short_random, words)
+
+    /** Apps (además de Klarna) que piden cerrar la accesibilidad. Añadir afloja: solo en pausa. */
+    private fun sensitiveCard(c: Config) = card(getString(R.string.sens_title)).apply {
+        val ctx = this@SettingsActivity
+        val noSecure = !SensitiveApps.canWriteSecure(ctx)
+        val noUsage = !UsageTime.hasPermission(ctx)
+        addView(text(getString(R.string.sens_detail), 14f, muted = true))
+        val missing = when {
+            noSecure && noUsage -> R.string.sens_missing_both
+            noSecure -> R.string.sens_missing_secure
+            noUsage -> R.string.sens_missing_usage
+            else -> 0
+        }
+        if (missing != 0) addView(text(getString(missing), 14f).apply { setPadding(0, dp(8), 0, 0) })
+        addView(text(getString(R.string.sens_klarna), 15f).apply { setPadding(0, dp(10), 0, 0) })
+        c.sensitiveApps.sortedBy { SensitiveApps.label(ctx, it).lowercase() }.forEach { pkg ->
+            val name = SensitiveApps.label(ctx, pkg)
+            addView(LinearLayout(ctx).apply {
+                gravity = Gravity.CENTER_VERTICAL
+                addView(text(name, 15f).apply { layoutParams = LinearLayout.LayoutParams(0, -2, 1f) })
+                addView(removeButton(name) { apply(c.copy(sensitiveApps = c.sensitiveApps - pkg)) })
+            })
+        }
+        addView(Button(ctx).apply {
+            text = getString(R.string.sens_add)
+            isEnabled = missing == 0 && c.sensitiveApps.size < SensitiveRules.MAX_EXTRA
+            setOnClickListener { pickSensitiveApps(c) }
+        })
+        if (c.sensitiveApps.size >= SensitiveRules.MAX_EXTRA) {
+            addView(text(getString(R.string.sens_limit, SensitiveRules.MAX_EXTRA), 13f, muted = true))
+        }
+        addView(text(getString(R.string.sens_note), 13f, muted = true).apply { setPadding(0, dp(6), 0, 0) })
+    }
+
+    /** Lista (con icono, orden alfabético, varias a la vez) de las apps instaladas que se pueden añadir. */
+    private fun pickSensitiveApps(c: Config) {
+        val loading = AlertDialog.Builder(this).setMessage(R.string.sens_loading).setCancelable(true).show()
+        Thread {
+            val pm = packageManager
+            val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+            val apps = runCatching {
+                pm.queryIntentActivities(intent, 0)
+                    .map { it.activityInfo.packageName to it }
+                    .filter { (pkg, _) -> SensitiveRules.isChoosable(pkg) && pkg !in c.sensitiveApps }
+                    .distinctBy { it.first }
+                    .map { (pkg, ri) -> Triple(pkg, ri.loadLabel(pm).toString(), ri.loadIcon(pm)) }
+                    .sortedBy { it.second.lowercase() }
+            }.getOrDefault(emptyList())
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                loading.dismiss()
+                if (apps.isEmpty()) {
+                    AlertDialog.Builder(this).setMessage(R.string.sens_none)
+                        .setPositiveButton(R.string.ok_got_it, null).show()
+                    return@runOnUiThread
+                }
+                showSensitivePicker(c, apps)
+            }
+        }.start()
+    }
+
+    private fun showSensitivePicker(c: Config, apps: List<Triple<String, String, android.graphics.drawable.Drawable>>) {
+        val room = SensitiveRules.MAX_EXTRA - c.sensitiveApps.size
+        val chosen = linkedSetOf<String>()
+        val adapter = object : android.widget.BaseAdapter() {
+            override fun getCount() = apps.size
+            override fun getItem(i: Int) = apps[i]
+            override fun getItemId(i: Int) = i.toLong()
+            override fun getView(i: Int, convert: View?, parent: android.view.ViewGroup): View {
+                val (pkg, name, icon) = apps[i]
+                return LinearLayout(this@SettingsActivity).apply {
+                    gravity = Gravity.CENTER_VERTICAL
+                    setPadding(dp(16), dp(8), dp(16), dp(8))
+                    addView(android.widget.ImageView(context).apply {
+                        setImageDrawable(icon)
+                        importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+                        layoutParams = LinearLayout.LayoutParams(dp(36), dp(36)).apply { rightMargin = dp(14) }
+                    })
+                    addView(TextView(context).apply {
+                        text = name; textSize = 16f
+                        layoutParams = LinearLayout.LayoutParams(0, -2, 1f)
+                    })
+                    addView(android.widget.CheckBox(context).apply {
+                        isChecked = pkg in chosen
+                        isClickable = false; isFocusable = false
+                        importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+                    })
+                }
+            }
+        }
+        val lv = android.widget.ListView(this).apply {
+            this.adapter = adapter
+            setOnItemClickListener { _, _, i, _ ->
+                val pkg = apps[i].first
+                if (!chosen.remove(pkg)) {
+                    if (chosen.size >= room) {
+                        android.widget.Toast.makeText(context, getString(R.string.sens_limit, SensitiveRules.MAX_EXTRA),
+                            android.widget.Toast.LENGTH_SHORT).show()
+                    } else chosen.add(pkg)
+                }
+                adapter.notifyDataSetChanged()
+            }
+        }
+        AlertDialog.Builder(this)
+            .setTitle(R.string.sens_pick_title)
+            .setView(lv)
+            .setPositiveButton(R.string.sens_pick_ok) { _, _ ->
+                if (chosen.isNotEmpty()) apply(c.copy(sensitiveApps = c.sensitiveApps + chosen))
+            }
+            .setNegativeButton(R.string.phrase_cancel, null)
+            .show()
+    }
 
     /** Reglas de detección (solo suman) e informe de fallos. */
     private fun detectionCard() = card(getString(R.string.detect_title)).apply {

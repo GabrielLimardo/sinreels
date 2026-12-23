@@ -193,6 +193,21 @@
     <string name="sensitive_notice_title">SinReels spento per poco</string>
     <string name="sensitive_notice_text">Si riaccende da solo quando esci dall\'app.</string>
 
+    <!-- Apps elegidas que apagan SinReels (solo full) -->
+    <string name="sens_title">App che spengono SinReels</string>
+    <string name="sens_detail">Alcune app (banche, pagamenti) non si aprono se è attivo un servizio di accessibilità. Scegli quali: SinReels si spegne quando le apri e si riaccende quando esci.</string>
+    <string name="sens_klarna">Klarna (sempre inclusa)</string>
+    <string name="sens_missing_secure">Disattivato: manca il permesso per le impostazioni protette (si concede una volta con adb).</string>
+    <string name="sens_missing_usage">Disattivato: manca l\'accesso ai dati di utilizzo.</string>
+    <string name="sens_missing_both">Disattivato: mancano il permesso per le impostazioni protette (si concede una volta con adb) e l\'accesso ai dati di utilizzo.</string>
+    <string name="sens_add">Aggiungi app</string>
+    <string name="sens_loading">Caricamento app…</string>
+    <string name="sens_none">Non ci sono altre app da aggiungere.</string>
+    <string name="sens_limit">Massimo %1$d app.</string>
+    <string name="sens_pick_title">Scegli le app</string>
+    <string name="sens_pick_ok">Aggiungi</string>
+    <string name="sens_note">Aggiungere un\'app è possibile solo durante una pausa; rimuoverla, sempre. All\'apertura di ciascuna vedrai un lampeggio e, mentre la usi, SinReels non blocca. Non si possono scegliere Instagram, TikTok, YouTube, Facebook, Snapchat, browser e Impostazioni.</string>
+
     <!-- SinReels Plus y donaciones -->
     <string name="plus_title">SinReels Plus</string>
     <string name="terms_link">Termini e rimborsi</string>

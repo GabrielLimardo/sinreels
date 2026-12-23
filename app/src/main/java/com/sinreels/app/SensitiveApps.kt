@@ -42,6 +42,31 @@ object SensitiveApps {
     private const val K_END_LIMIT = "end_by_limit"
 
     @Volatile private var lastAuto: Long? = null
+    @Volatile private var cache: Set<String>? = null
+
+    /**
+     * Klarna + las apps elegidas (estas solo en la versión full). Se guarda en memoria porque
+     * onAccessibilityEvent lo consulta en cada evento; se invalida al cambiar el ajuste.
+     */
+    fun packages(ctx: Context): Set<String> = cache ?: SensitiveRules.allPackages(
+        if (BuildConfig.ANTI_TAMPER) BlockSettings.config(ctx).sensitiveApps else emptySet()
+    ).also { cache = it }
+
+    /** Solo las elegidas por el usuario (sin Klarna). */
+    fun extra(ctx: Context): Set<String> = packages(ctx) - SensitiveRules.PACKAGES.keys
+
+    /** Cambió la lista elegida: nueva caché, nueva vigilancia y nuevos atajos. */
+    fun onListChanged(ctx: Context) {
+        cache = null
+        runCatching { publishShortcuts(ctx) }
+    }
+
+    /** Nombre visible: el fijo (Klarna) o el que da Android. */
+    fun label(ctx: Context, pkg: String): String =
+        SensitiveRules.PACKAGES[pkg] ?: runCatching {
+            val pm = ctx.packageManager
+            pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0)).toString()
+        }.getOrDefault(pkg)
 
     private fun prefs(ctx: Context) = ctx.createDeviceProtectedStorageContext()
         .getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -53,7 +78,7 @@ object SensitiveApps {
         ctx.packageManager.getLaunchIntentForPackage(pkg) != null
 
     fun available(ctx: Context, pkg: String) =
-        BuildConfig.ANTI_TAMPER && pkg in SensitiveRules.PACKAGES && canWriteSecure(ctx) &&
+        BuildConfig.ANTI_TAMPER && pkg in packages(ctx) && canWriteSecure(ctx) &&
             UsageTime.hasPermission(ctx) && isInstalled(ctx, pkg)
 
     /** Hay una sesión en curso (SinReels apagado a propósito). */
@@ -90,7 +115,7 @@ object SensitiveApps {
         val now = SystemClock.elapsedRealtime()
         val p = prefs(ctx)
         val sinceEnd = if (p.contains(K_END)) now - p.getLong(K_END, 0L) else null
-        if (!SensitiveRules.shouldAutoStart(pkg, lastAuto?.let { now - it }, sinceEnd)) return
+        if (!SensitiveRules.shouldAutoStart(pkg, lastAuto?.let { now - it }, sinceEnd, extra(ctx))) return
         if (!available(ctx, pkg)) return
         lastAuto = now
         val restart = SensitiveRules.shouldRestartApp(p.getBoolean(K_END_LIMIT, false), sinceEnd)
@@ -158,7 +183,9 @@ object SensitiveApps {
         BlockerService.refreshSensitiveApps() // los permisos pueden haber cambiado
         if (Build.VERSION.SDK_INT < 25) return
         val sm = ctx.getSystemService(ShortcutManager::class.java) ?: return
-        val list = SensitiveRules.PACKAGES.filterKeys { available(ctx, it) }.map { (pkg, name) ->
+        val max = sm.maxShortcutCountPerActivity.coerceAtLeast(1)
+        val list = packages(ctx).filter { available(ctx, it) }.take(max).map { pkg ->
+            val name = label(ctx, pkg)
             ShortcutInfo.Builder(ctx, "sensitive_$pkg")
                 .setShortLabel(ctx.getString(R.string.sensitive_open, name))
                 .setLongLabel(ctx.getString(R.string.sensitive_open_long, name))
@@ -181,7 +208,7 @@ class SensitiveLaunchActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val pkg = intent.getStringExtra(EXTRA_PKG).orEmpty()
-        val name = SensitiveRules.PACKAGES[pkg]
+        val name = if (pkg in SensitiveApps.packages(this)) SensitiveApps.label(this, pkg) else null
         if (name == null || !SensitiveApps.start(this, pkg)) {
             Toast.makeText(this, R.string.sensitive_unavailable, Toast.LENGTH_LONG).show()
             finish()

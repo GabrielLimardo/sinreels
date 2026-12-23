@@ -16,6 +16,11 @@
 
     <queries>
         <package android:name="com.myklarnamobile" />
+        <!-- Para elegir en Ajustes qué apps apagan SinReels: solo las que tienen icono (sin QUERY_ALL_PACKAGES). -->
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
     </queries>
 
     <application>

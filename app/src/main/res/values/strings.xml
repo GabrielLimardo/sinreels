@@ -194,6 +194,21 @@
     <string name="sensitive_notice_title">SinReels apagado un momento</string>
     <string name="sensitive_notice_text">Se vuelve a encender solo al salir de la app.</string>
 
+    <!-- Apps elegidas que apagan SinReels (solo full) -->
+    <string name="sens_title">Apps que apagan SinReels</string>
+    <string name="sens_detail">Algunas apps (bancos, pagos) no se abren si hay un servicio de accesibilidad activo. Elige cuáles: SinReels se apaga al abrirlas y se vuelve a encender al salir.</string>
+    <string name="sens_klarna">Klarna (siempre incluida)</string>
+    <string name="sens_missing_secure">Desactivado: falta el permiso de ajustes seguros (se da una vez por adb).</string>
+    <string name="sens_missing_usage">Desactivado: falta el Acceso a uso.</string>
+    <string name="sens_missing_both">Desactivado: faltan el permiso de ajustes seguros (se da una vez por adb) y el Acceso a uso.</string>
+    <string name="sens_add">Añadir apps</string>
+    <string name="sens_loading">Cargando apps…</string>
+    <string name="sens_none">No hay más apps para añadir.</string>
+    <string name="sens_limit">Máximo %1$d apps.</string>
+    <string name="sens_pick_title">Elige las apps</string>
+    <string name="sens_pick_ok">Añadir</string>
+    <string name="sens_note">Añadir una app solo se puede durante una pausa; quitarla, siempre. Al abrir cada una verás un parpadeo y, mientras la usas, SinReels no bloquea. No se puede elegir Instagram, TikTok, YouTube, Facebook, Snapchat, navegadores ni Ajustes.</string>
+
     <!-- SinReels Plus y donaciones -->
     <string name="plus_title">SinReels Plus</string>
     <string name="terms_link">Términos y reembolsos</string>

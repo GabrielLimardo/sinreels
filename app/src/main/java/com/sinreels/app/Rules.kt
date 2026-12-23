@@ -104,6 +104,8 @@ data class Config(
     val customSites: Set<String> = emptySet(),
     /** Plus: perfiles con horario propio que endurecen el bloqueo en su franja. */
     val profiles: List<Profile> = emptyList(),
+    /** Solo versión full: apps (además de Klarna) que apagan SinReels al abrirse. Añadir afloja. */
+    val sensitiveApps: Set<String> = emptySet(),
 ) {
     val pauseOptions: List<Int> get() = PAUSE_PRESETS[maxPause] ?: PAUSE_PRESETS.getValue(15)
 
@@ -141,6 +143,7 @@ data class Config(
                 customSites = (m["custom_sites"] as? Collection<*>)
                     ?.mapNotNull { Sites.normalize(it?.toString()) }?.toSet() ?: emptySet(),
                 profiles = Profile.parseAll(m["profiles"] as? String),
+                sensitiveApps = SensitiveRules.sanitize(m["sensitive_apps"] as? Collection<*>),
             )
         }
 
@@ -184,6 +187,7 @@ object Rules {
             new.customPhrase.trim().length < old.customPhrase.trim().length ||
             !new.customSites.containsAll(old.customSites) ||
             !new.profiles.containsAll(old.profiles) ||
+            !old.sensitiveApps.containsAll(new.sensitiveApps) ||
             scheduleRelaxes(old.schedule, new.schedule)
 
     /** 0 = sin límite (bloqueo total, lo más estricto). Pasar a límite o subirlo afloja. */

@@ -46,6 +46,10 @@ object BlockSettings {
         prefs(ctx).edit().apply {
             values.forEach { (k, v) ->
                 if (k.startsWith("clock_")) return@forEach
+                if (k == "sensitive_apps") { // nunca guardar apps prohibidas
+                    putStringSet(k, SensitiveRules.sanitize(v as? Collection<*>))
+                    return@forEach
+                }
                 when (v) {
                     is Boolean -> putBoolean(k, v)
                     is Int -> putInt(k, v)
@@ -56,10 +60,12 @@ object BlockSettings {
             }
         }.commit()
         cached = null
+        SensitiveApps.onListChanged(ctx)
     }
 
     /** Guarda sin comprobar: quien llama decide si el cambio está permitido ([canRelax]). */
     fun save(ctx: Context, c: Config) {
+        val listChanged = config(ctx).sensitiveApps != c.sensitiveApps
         cached = c
         prefs(ctx).edit()
             .putStringSet("categories", c.categories.map { it.name }.toSet())
@@ -74,7 +80,9 @@ object BlockSettings {
             .putString("custom_phrase", c.customPhrase)
             .putStringSet("custom_sites", c.customSites)
             .putString("profiles", Profile.serializeAll(c.profiles))
+            .putStringSet("sensitive_apps", c.sensitiveApps)
             .apply()
+        if (listChanged) SensitiveApps.onListChanged(ctx)
     }
 
     /** Aflojar solo durante una pausa (o antes de activar el bloqueador, en la configuración). */

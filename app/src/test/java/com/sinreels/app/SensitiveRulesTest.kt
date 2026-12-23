@@ -76,4 +76,71 @@ class SensitiveRulesTest {
         assertEquals(me, SensitiveRules.withService(null, me))
         assertEquals("", SensitiveRules.withoutService(null, me))
     }
+
+    // ---- apps elegidas por el usuario
+    private val bank = "es.bancosantander.apps"
+
+    @Test fun appsProhibidasNoSePuedenElegir() {
+        listOf(
+            "com.sinreels.app", Detector.INSTAGRAM, "com.instagram.lite", "com.zhiliaoapp.musically",
+            "com.google.android.youtube", "com.facebook.katana", "com.facebook.lite", Detector.SNAPCHAT,
+            "com.android.chrome", "org.mozilla.firefox", "com.sec.android.app.launcher",
+            "com.android.settings", "com.google.android.permissioncontroller", "com.google.android.packageinstaller",
+        ).forEach { assertEquals(it, false, SensitiveRules.isChoosable(it)) }
+        assertEquals(true, SensitiveRules.isChoosable(bank))
+        assertEquals(false, SensitiveRules.isChoosable(klarna)) // ya va fija
+        assertEquals(false, SensitiveRules.isChoosable("no es un paquete"))
+    }
+
+    @Test fun leerElAjusteQuitaLoProhibido() {
+        val c = Config.fromMap(mapOf("sensitive_apps" to setOf(bank, Detector.INSTAGRAM, "com.sinreels.app", "x y", klarna)))
+        assertEquals(setOf(bank), c.sensitiveApps)
+        assertEquals(emptySet<String>(), Config.fromMap(emptyMap<String, Any>()).sensitiveApps)
+    }
+
+    @Test fun topeDeAppsElegidas() {
+        val many = (1..40).map { "com.banco.app$it" }
+        assertEquals(SensitiveRules.MAX_EXTRA, SensitiveRules.sanitize(many).size)
+    }
+
+    @Test fun klarnaSiempreVaPrimeroEnLaLista() {
+        assertEquals(listOf(klarna, bank), SensitiveRules.allPackages(setOf(bank, Detector.INSTAGRAM)).toList())
+    }
+
+    @Test fun anadirAppAflojaYQuitarlaEndurece() {
+        val base = Config()
+        val con = base.copy(sensitiveApps = setOf(bank))
+        assertEquals(true, Rules.isRelaxing(base, con))
+        assertEquals(false, Rules.isRelaxing(con, base))
+        assertEquals(false, Rules.isRelaxing(con, con))
+        assertEquals(true, Rules.isRelaxing(con, con.copy(sensitiveApps = setOf("com.otro.banco"))))
+        assertEquals(false, Rules.isRelaxing(con, con.copy(sensitiveApps = emptySet())))
+    }
+
+    @Test fun importarCopiaConAppNuevaCuentaComoAflojar() {
+        val data = Backup.decode(Backup.encode(
+            mapOf("sensitive_apps" to setOf(bank, Detector.INSTAGRAM)), emptyMap<String, Any>(), emptyMap<String, Any>()))!!
+        val incoming = Config.fromMap(data.settings)
+        assertEquals(setOf(bank), incoming.sensitiveApps)
+        assertEquals(true, Rules.isRelaxing(Config(), incoming))
+        assertEquals(false, Rules.isRelaxing(incoming, Config.fromMap(emptyMap<String, Any>())))
+    }
+
+    @Test fun arrancaSoloConAppElegida() {
+        val extra = setOf(bank)
+        assertEquals(true, SensitiveRules.shouldAutoStart(bank, null, null, extra))
+        assertEquals(false, SensitiveRules.shouldAutoStart(bank, null, null)) // no elegida
+        assertEquals(false, SensitiveRules.shouldAutoStart(bank, 1_000, null, extra)) // antirrebote
+        assertEquals(false, SensitiveRules.shouldAutoStart(bank, 60_000, 500, extra))
+        assertEquals(true, SensitiveRules.shouldAutoStart(klarna, null, null, extra))
+        // aunque alguien la meta en el conjunto, una prohibida nunca arranca
+        assertEquals(false, SensitiveRules.shouldAutoStart(Detector.INSTAGRAM, null, null, setOf(Detector.INSTAGRAM)))
+    }
+
+    @Test fun reactivaAlSalirDeLaAppElegida() {
+        assertEquals(KEEP_OFF, SensitiveRules.decide(20_000, bank, bank, null, own))
+        assertEquals(REENABLE, SensitiveRules.decide(20_000, bank, Detector.INSTAGRAM, null, own))
+        assertEquals(REENABLE, SensitiveRules.decide(20_000, bank, "com.sec.android.app.launcher", null, own))
+        assertEquals(REENABLE, SensitiveRules.decide(SensitiveRules.MAX_MS, bank, bank, null, own))
+    }
 }
